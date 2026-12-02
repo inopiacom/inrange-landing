@@ -18,18 +18,24 @@
 (function () {
   var APP_STORE_LIVE = true;
   var APP_STORE_URL = 'https://apps.apple.com/app/id6788735095';
+  // B-0743: App Analytics campaign attribution. pt = Inopia's provider token,
+  // ct = one value per placement (max 40 chars), listed in the B-0743 report.
+  var PROVIDER_TOKEN = '1622438';
+  function storeLink(ct) {
+    return APP_STORE_URL + '?pt=' + PROVIDER_TOKEN + '&ct=' + encodeURIComponent(ct || 'site-other') + '&mt=8';
+  }
 
   var root = document.documentElement;
   root.setAttribute('data-appstore', APP_STORE_LIVE ? 'live' : 'soon');
-  window.INRANGE_APPSTORE = { live: APP_STORE_LIVE, url: APP_STORE_URL };
+  window.INRANGE_APPSTORE = { live: APP_STORE_LIVE, url: APP_STORE_URL, link: storeLink };
 
   // Invite pages call this after they have written their own copy. It turns
   // their TestFlight badge into Apple's official App Store badge.
-  window.INRANGE_APPSTORE.useStoreBadge = function (anchorId) {
+  window.INRANGE_APPSTORE.useStoreBadge = function (anchorId, ct) {
     if (!APP_STORE_LIVE) return;
     var a = document.getElementById(anchorId);
     if (!a) return;
-    a.href = APP_STORE_URL;
+    a.href = storeLink(ct);
     a.setAttribute('aria-label', 'Download inRange on the App Store');
     a.innerHTML = '<img src="/assets/badges/download-on-the-app-store-black-en.svg" ' +
       'alt="Download on the App Store" style="height:48px;width:auto" />';

@@ -86,7 +86,7 @@
         <p class="step-body">
           <span id="install-body">Download it from the App Store. Tap the button below and sign in with your Apple ID.</span>
         </p>
-        <a class="store-badge" id="store-badge" href="https://apps.apple.com/app/id6788735095"
+        <a class="store-badge" id="store-badge" href="https://apps.apple.com/app/id6788735095?pt=1622438&amp;ct=invite-accept&amp;mt=8"
            aria-label="Download inRange on the App Store">
           <img src="/assets/badges/download-on-the-app-store-black-en.svg" alt="Download on the App Store" style="height:48px;width:auto" />
         </a>
@@ -140,7 +140,7 @@
       if (STORE && STORE.live) {
         document.getElementById("install-body").textContent =
           "Download it from the App Store. Tap the button below and sign in with your Apple ID.";
-        STORE.useStoreBadge("store-badge");
+        STORE.useStoreBadge("store-badge", "invite-accept");
       }
 
       var display = document.getElementById("token-display");

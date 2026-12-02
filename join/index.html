@@ -34,7 +34,7 @@
         inRange is a gamified diabetes companion — with fun challenges, a friendly AI coach and
         support from the people who care about you.
       </p>
-      <a class="join-cta" id="install-cta" href="https://apps.apple.com/app/id6788735095">
+      <a class="join-cta" id="install-cta" href="https://apps.apple.com/app/id6788735095?pt=1622438&amp;ct=invite-join&amp;mt=8">
         Get inRange on the App Store
       </a>
       <ol class="join-steps" id="steps">
@@ -104,7 +104,7 @@
         c.steps[0] = sv ? "Installera inRange från TestFlight." : "Install inRange from TestFlight.";
       }
       document.getElementById("install-cta").textContent = c.cta;
-      document.getElementById("install-cta").href = (STORE && !STORE.live) ? TESTFLIGHT : "https://apps.apple.com/app/id6788735095";
+      document.getElementById("install-cta").href = (STORE && !STORE.live) ? TESTFLIGHT : (STORE ? STORE.link("invite-join") : "https://apps.apple.com/app/id6788735095?pt=1622438&ct=invite-join&mt=8");
       var stepsEl = document.getElementById("steps");
       stepsEl.innerHTML = "";
       c.steps.forEach(function (s) {
