@@ -1,0 +1,15 @@
+# GitHub Pages builds this site with Jekyll ONLY to keep repo-internal files off the
+# public site (B-0749, 2026-12-04). No templates are used: files without front matter
+# are copied byte-for-byte, so nothing on the site changes except what is excluded here.
+# Jekyll skips dot-directories by default; .well-known must stay public (universal links,
+# security.txt), so it is included explicitly.
+include:
+  - .well-known
+exclude:
+  - README.md
+  - wrangler.toml
+  - tools/
+  - "*.py"
+  - PROPOSED-*.md
+  - .claude/
+  - _headers
