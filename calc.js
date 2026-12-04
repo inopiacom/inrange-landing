@@ -69,6 +69,8 @@
     }
   };
   window.INRANGE_CALC = C; // exposed for the verification probe
+  // Usage count only (tool name), never the values: see m.js.
+  var track = function (tool) { if (window.INRANGE_TRACK) window.INRANGE_TRACK(tool); };
 
   // ---- mg/dL <-> mmol/L converter -------------------------------------
   var mg = $('conv-mg'), mm = $('conv-mmol');
@@ -78,6 +80,7 @@
       if (lock) return; var v = num(mg.value); lock = true;
       mm.value = isNaN(v) ? '' : C.toMmol(v).toFixed(1); lock = false;
     });
+    [mg, mm].forEach(function (el) { el.addEventListener('change', function () { if (!isNaN(num(el.value))) track('unit-glucose'); }); });
     mm.addEventListener('input', function () {
       if (lock) return; var v = num(mm.value); lock = true;
       mg.value = isNaN(v) ? '' : String(Math.round(C.toMg(v))); lock = false;
@@ -94,6 +97,7 @@
       if (lock2) return; var v = num(am.value); lock2 = true;
       ap.value = isNaN(v) ? '' : C.ifccToPct(v).toFixed(1); lock2 = false;
     });
+    [ap, am].forEach(function (el) { el.addEventListener('change', function () { if (!isNaN(num(el.value))) track('unit-a1c'); }); });
   }
 
   // ---- GMI calculator ----------------------------------------------------
@@ -114,6 +118,7 @@
       $('gmi-adag').textContent = nf(C.adagA1c(mgv), 1);
       $('gmi-mean-other').textContent = unit === 'mmol' ? nf(mgv, 0) + ' mg/dL' : nf(mmv, 1) + ' mmol/L';
       $('gmi-out').hidden = false;
+      track('gmi');
     });
   }
   var ef = $('eag-form');
@@ -127,6 +132,7 @@
       $('eag-mg').textContent = nf(g, 0);
       $('eag-mmol').textContent = nf(C.toMmol(g), 1);
       $('eag-out').hidden = false;
+      track('eag');
     });
   }
 
@@ -168,6 +174,7 @@
         bar.children[i].style.width = pc(k) + '%';
       });
       $('tir-out').hidden = false;
+      track('tir');
     });
   }
   function hm(h) {
