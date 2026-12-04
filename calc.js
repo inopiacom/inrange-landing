@@ -69,6 +69,57 @@
     }
   };
   window.INRANGE_CALC = C; // exposed for the verification probe
+  // CSV import for the time in range calculator. The file is read with FileReader in
+  // this tab only; nothing is uploaded. Picks the glucose column by header name
+  // (sgv, glucose, "historic glucose", glukos ...) or, for headerless exports such as
+  // Nightscout entries.csv, the column whose values look most like glucose readings.
+  C.parseCsv = function (txt) {
+    var lines = String(txt).replace(/\r/g, '').split('\n').filter(function (l) { return l.trim(); });
+    if (!lines.length) return null;
+    var sample = lines.slice(0, 20).join('\n');
+    var delim = ['\t', ';', ','].map(function (d) { return [d, sample.split(d).length]; })
+      .sort(function (x, y) { return y[1] - x[1]; })[0][0];
+    var rows = lines.map(function (l) { return l.split(delim).map(function (c) { return c.trim().replace(/^"|"$/g, ''); }); });
+    var isNum = function (c) { return /^-?\d+([.,]\d+)?$/.test(c); };
+    var hIdx = -1;
+    for (var i = 0; i < Math.min(rows.length, 15); i++) {
+      // A header row is followed by data rows of the same width (skips title lines such as "Glucose Data,Generated on,…").
+      if (rows[i + 1] && rows[i + 1].length === rows[i].length &&
+          rows[i].some(function (c) { return /glucose|glukos|sgv|blood ?sugar|blodsocker/i.test(c); })) { hIdx = i; break; }
+    }
+    var col = -1, name = '', unit = '';
+    if (hIdx >= 0) {
+      var h = rows[hIdx], prefs = [/^sgv$/i, /historic glucose|historisk glukos/i, /glucose value|glukosvärde/i, /^glucose|^glukos/i, /glucose|glukos|blood ?sugar|blodsocker/i];
+      for (var p = 0; p < prefs.length && col < 0; p++) {
+        for (var j = 0; j < h.length; j++) { if (prefs[p].test(h[j])) { col = j; break; } }
+      }
+      if (col >= 0) { name = h[col]; unit = /mmol/i.test(name) ? 'mmol' : (/mg/i.test(name) ? 'mgdl' : ''); }
+    }
+    var body = rows.slice(hIdx + 1);
+    if (col < 0) {
+      var width = Math.max.apply(null, body.slice(0, 200).map(function (r) { return r.length; }));
+      var best = -1, bestScore = 0;
+      for (var k = 0; k < width; k++) {
+        var vals = body.slice(0, 500).map(function (r) { return r[k]; }).filter(function (c) { return c !== undefined && isNum(c); })
+          .map(function (c) { return parseFloat(c.replace(',', '.')); });
+        var ok = vals.filter(function (v) { return v >= 1.1 && v <= 600; }).length;
+        if (ok > bestScore && ok >= body.slice(0, 500).length * 0.5) { best = k; bestScore = ok; }
+      }
+      col = best; name = col >= 0 ? '#' + (col + 1) : '';
+    }
+    if (col < 0) return null;
+    var values = [], ignored = 0;
+    body.forEach(function (r) {
+      var c = r[col];
+      if (c === undefined || c === '') return;
+      if (isNum(c)) values.push(parseFloat(c.replace(',', '.'))); else ignored++;
+    });
+    if (!unit) {
+      var sorted = values.slice().sort(function (x, y) { return x - y; });
+      unit = sorted.length && sorted[Math.floor(sorted.length / 2)] < 33.3 ? 'mmol' : 'mgdl';
+    }
+    return { values: values, ignored: ignored, column: name, unit: unit };
+  };
   // Usage count only (tool name), never the values: see m.js.
   var track = function (tool) { if (window.INRANGE_TRACK) window.INRANGE_TRACK(tool); };
 
@@ -139,6 +190,26 @@
   // ---- Time in range ------------------------------------------------------
   var tf = $('tir-form');
   if (tf) {
+    var file = $('tir-file');
+    if (file) {
+      file.addEventListener('change', function () {
+        var f = file.files && file.files[0], msg = $('tir-file-msg');
+        if (!f) return;
+        if (f.size > 20 * 1024 * 1024) { msg.textContent = text(tf, 'file-big'); return; }
+        var rd = new FileReader();
+        rd.onload = function () {
+          var r = C.parseCsv(rd.result);
+          if (!r || r.values.length < 2) { msg.textContent = text(tf, 'file-none'); return; }
+          $('tir-unit').value = r.unit;
+          $('tir-readings').value = r.values.map(function (v) { return String(v).replace('.', lang === 'sv' && r.unit === 'mmol' ? ',' : '.'); }).join('\n');
+          msg.textContent = text(tf, 'file-ok').replace('{n}', nf(r.values.length, 0)).replace('{col}', r.column)
+            .replace('{unit}', r.unit === 'mmol' ? 'mmol/L' : 'mg/dL');
+          track('tir-csv');
+          tf.requestSubmit ? tf.requestSubmit() : tf.dispatchEvent(new Event('submit', { cancelable: true }));
+        };
+        rd.readAsText(f);
+      });
+    }
     tf.addEventListener('submit', function (e) {
       e.preventDefault();
       var unit = $('tir-unit').value, msg = $('tir-msg');

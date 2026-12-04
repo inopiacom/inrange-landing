@@ -135,7 +135,7 @@
 }
   </script>
   <script src="/m.js" defer></script>
-  <script src="/calc.js?v=2" defer></script>
+  <script src="/calc.js?v=3" defer></script>
 </head>
 <body>
   <div class="bg-gradient"></div>
@@ -159,7 +159,7 @@
 
 <section class="calc" aria-labelledby="calc-h">
   <h2 id="calc-h">Räkna ut time in range från värden</h2>
-  <form id="tir-form" novalidate data-err="Klistra in minst två glukosvärden i vald enhet." data-ignored="{n} värde(n) hoppades över eftersom de inte är rimliga glukosvärden i vald enhet." data-yes="✓ uppfyllt" data-no="✗ ej uppfyllt">
+  <form id="tir-form" novalidate data-file-ok="Läste {n} värden ({unit}) från kolumnen ”{col}”." data-file-none="Hittade ingen glukoskolumn i filen. Kopiera in glukosvärdena i rutan i stället." data-file-big="Filen är större än 20 MB." data-err="Klistra in minst två glukosvärden i vald enhet." data-ignored="{n} värde(n) hoppades över eftersom de inte är rimliga glukosvärden i vald enhet." data-yes="✓ uppfyllt" data-no="✗ ej uppfyllt">
     <div class="field">
       <label for="tir-unit">Enhet</label>
       <select id="tir-unit"><option value="mmol">mmol/L (Sverige)</option><option value="mgdl">mg/dL (USA)</option></select>
@@ -168,6 +168,12 @@
       <label for="tir-readings">Glukosvärden</label>
       <textarea id="tir-readings" inputmode="decimal" spellcheck="false" placeholder="t.ex.&#10;6,2&#10;8,1&#10;10,6&#10;5,4"></textarea>
       <small>Ett värde per rad, eller åtskilda med mellanslag eller semikolon. Decimalkomma fungerar (6,2). Värdena antas komma med jämna mellanrum, som CGM-värden gör.</small>
+    </div>
+    <div class="field">
+      <label for="tir-file">Eller öppna en CSV-export</label>
+      <input id="tir-file" type="file" accept=".csv,.txt,.tsv,text/csv,text/plain,text/tab-separated-values" />
+      <small>Fungerar med CSV-exporter från CGM-program och Nightscout. Filen läses i din webbläsare och laddas aldrig upp.</small>
+      <p class="privacy-note" id="tir-file-msg" role="status" aria-live="polite"></p>
     </div>
     <button class="btn btn-primary" type="submit">Räkna</button>
     <p class="msg" id="tir-msg" role="status" aria-live="polite"></p>
@@ -192,7 +198,7 @@
     </table></div>
     <p class="fine-print">Konsensus rekommenderar minst 14 dagars CGM-data där sensorn varit aktiv minst 70&nbsp;% av tiden. Andra mål gäller för äldre, personer med högre risk och under graviditet.</p>
   </div>
-  <p class="privacy-note">🔒 Räknas helt i din webbläsare. Inget du skriver skickas, sparas eller spåras.</p>
+  <p class="privacy-note">🔒 Räknas helt i din webbläsare: dina värden och filer skickas eller sparas aldrig. Vi räknar bara, anonymt och utan cookies, att en kalkylator användes.</p>
 </section>
 
 <section class="calc" aria-labelledby="hours-h">

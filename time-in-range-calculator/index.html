@@ -151,7 +151,7 @@
 }
   </script>
   <script src="/m.js" defer></script>
-  <script src="/calc.js?v=2" defer></script>
+  <script src="/calc.js?v=3" defer></script>
 </head>
 <body>
   <div class="bg-gradient"></div>
@@ -175,7 +175,7 @@
 
 <section class="calc" aria-labelledby="calc-h">
   <h2 id="calc-h">Calculate time in range from readings</h2>
-  <form id="tir-form" novalidate data-err="Paste at least two glucose readings in the selected unit." data-ignored="{n} value(s) were ignored because they were not plausible glucose readings in the selected unit." data-yes="✓ met" data-no="✗ not met">
+  <form id="tir-form" novalidate data-file-ok="Read {n} readings ({unit}) from column “{col}”." data-file-none="Could not find a glucose column in that file. Copy the glucose values into the box instead." data-file-big="That file is larger than 20 MB." data-err="Paste at least two glucose readings in the selected unit." data-ignored="{n} value(s) were ignored because they were not plausible glucose readings in the selected unit." data-yes="✓ met" data-no="✗ not met">
     <div class="field">
       <label for="tir-unit">Unit</label>
       <select id="tir-unit"><option value="mgdl">mg/dL (US)</option><option value="mmol">mmol/L (Europe, Canada, Australia)</option></select>
@@ -184,6 +184,12 @@
       <label for="tir-readings">Glucose readings</label>
       <textarea id="tir-readings" inputmode="decimal" spellcheck="false" placeholder="e.g.&#10;112&#10;145&#10;190&#10;98"></textarea>
       <small>One value per line, or separated by spaces, commas or semicolons. Copy the glucose column from your CGM or Nightscout CSV export. Readings are assumed to be evenly spaced, as CGM readings are.</small>
+    </div>
+    <div class="field">
+      <label for="tir-file">Or open a CSV export</label>
+      <input id="tir-file" type="file" accept=".csv,.txt,.tsv,text/csv,text/plain,text/tab-separated-values" />
+      <small>Works with CGM and Nightscout CSV exports. The file is read in your browser and never uploaded.</small>
+      <p class="privacy-note" id="tir-file-msg" role="status" aria-live="polite"></p>
     </div>
     <button class="btn btn-primary" type="submit">Calculate</button>
     <p class="msg" id="tir-msg" role="status" aria-live="polite"></p>
@@ -208,7 +214,7 @@
     </table></div>
     <p class="fine-print">For a meaningful picture the consensus recommends at least 14 days of CGM data with the sensor active at least 70% of the time. Targets differ for older or higher-risk adults and in pregnancy.</p>
   </div>
-  <p class="privacy-note">🔒 Runs entirely in your browser. Nothing you type is sent, stored or tracked.</p>
+  <p class="privacy-note">🔒 Runs entirely in your browser: your readings and files are never sent or stored. We only count, anonymously and without cookies, that a calculator was used.</p>
 </section>
 
 <section class="calc" aria-labelledby="hours-h">
