@@ -6,8 +6,10 @@
   'use strict';
   if (location.hostname !== 'getinrange.ai' && location.hostname !== 'www.getinrange.ai') return;
   var U = 'https://inopia.com/irs/c.php';
+  // On the 404 page the missing path is recorded as /404/<path>, so broken inbound links show up in stats.
+  var path = (document.documentElement.getAttribute('data-page') === '404' ? '/404' : '') + location.pathname;
   function send(o) {
-    o.p = location.pathname;
+    o.p = path;
     try {
       var b = new Blob([JSON.stringify(o)], { type: 'text/plain' });
       if (!(navigator.sendBeacon && navigator.sendBeacon(U, b))) {
