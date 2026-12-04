@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GMI vs A1C: Why Your CGM Estimate and Lab A1C Differ | inRange</title>
+  <meta name="description" content="GMI (glucose management indicator) estimates A1C from CGM mean glucose. Learn the formula, why GMI and lab A1C often differ, the 2026 updated GMI, and how eAG relates — with sources." />
+  <link rel="canonical" href="https://getinrange.ai/guides/gmi-vs-a1c/" />
+  <meta name="theme-color" content="#faf5ee" />
+  <meta name="color-scheme" content="light" />
+  <meta name="apple-itunes-app" content="app-id=6788735095" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="inRange" />
+  <meta property="og:title" content="GMI vs A1C" />
+  <meta property="og:description" content="GMI (glucose management indicator) estimates A1C from CGM mean glucose. Learn the formula, why GMI and lab A1C often differ, the 2026 updated GMI, and how eAG relates — with sources." />
+  <meta property="og:url" content="https://getinrange.ai/guides/gmi-vs-a1c/" />
+  <meta property="og:image" content="https://getinrange.ai/og/gmi-vs-a1c.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GMI vs A1C" />
+  <meta name="twitter:description" content="GMI (glucose management indicator) estimates A1C from CGM mean glucose. Learn the formula, why GMI and lab A1C often differ, the 2026 updated GMI, and how eAG relates — with sources." />
+  <meta name="twitter:image" content="https://getinrange.ai/og/gmi-vs-a1c.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Nunito:wght@800;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Nunito:wght@800;900&amp;display=swap" /></noscript>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/content.css?v=2" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "inRange",
+     "item": "https://getinrange.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Tools & guides",
+     "item": "https://getinrange.ai/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "GMI vs A1C",
+     "item": "https://getinrange.ai/guides/gmi-vs-a1c/"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "GMI vs A1C",
+   "description": "GMI (glucose management indicator) estimates A1C from CGM mean glucose. Learn the formula, why GMI and lab A1C often differ, the 2026 updated GMI, and how eAG relates — with sources.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04",
+   "mainEntityOfPage": "https://getinrange.ai/guides/gmi-vs-a1c/",
+   "image": "https://getinrange.ai/og/gmi-vs-a1c.jpg",
+   "author": {
+    "@type": "Organization",
+    "name": "inRange",
+    "url": "https://getinrange.ai/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Inopia AB",
+    "url": "https://getinrange.ai/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://getinrange.ai/apple-touch-icon.png"
+    }
+   },
+   "citation": [
+    "https://doi.org/10.2337/dc18-1581",
+    "https://doi.org/10.1007/s00125-026-06739-w",
+    "https://doi.org/10.2337/dc08-0545",
+    "https://doi.org/10.2337/dc26-S006"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is GMI more accurate than A1C?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Neither is simply more accurate. A1C is the established lab test linked to long-term outcomes; GMI is a CGM-based estimate that can be calculated any day. They often differ by a few tenths of a percent."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is my GMI higher than my A1C?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Common reasons include individual differences in red blood cell lifespan, different time windows (14 days vs about three months) and gaps in CGM data. Persistent differences are worth discussing with your care team."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What GMI corresponds to an A1C goal of 7%?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A GMI of 7.0% corresponds to a mean glucose of about 154 mg/dL (8.5 mmol/L)."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand"><img src="/assets/inrange-wordmark.svg" alt="inRange" class="brand-logo" width="120" height="28" /></a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-text" href="/guides/">Guides</a>
+        <a class="btn btn-ghost" href="https://apps.apple.com/app/id6788735095?pt=1622438&amp;ct=seo-g-gmi-a1c-nav&amp;mt=8">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article">
+    <p class="crumbs"><a href="/">inRange</a> › <a href="/guides/">Tools &amp; guides</a></p>
+    <h1>GMI vs A1C: why the numbers differ</h1>
+    <p class="updated">Updated 2026-12-04 · By the inRange team · founded by someone who has lived with type 1 diabetes since 2006</p>
+
+<div class="answer"><p><strong>GMI</strong> (glucose management indicator) is an estimate of A1C calculated from CGM mean glucose: <strong>GMI = 3.31 + 0.02392 &times; mean glucose (mg/dL)</strong>. <strong>A1C</strong> is measured in the lab from your blood. They often differ by a few tenths of a percent, and neither is &ldquo;wrong&rdquo;.</p></div>
+
+<h2>Where GMI came from</h2>
+<p>CGM software used to show an &ldquo;estimated A1C&rdquo;. When that estimate did not match the lab value, people were confused or frustrated, and the US Food and Drug Administration determined that the name needed to change. In 2018 Bergenstal and colleagues renamed it the <strong>glucose management indicator</strong> and published a new formula based on clinical trials using modern CGM systems.</p>
+
+<h2>Why GMI and A1C differ</h2>
+<ul>
+  <li><strong>They measure different things.</strong> GMI is arithmetic on glucose readings. A1C measures how much haemoglobin has become glycated.</li>
+  <li><strong>Red blood cells live for different lengths of time in different people</strong>, which shifts A1C up or down for the same average glucose.</li>
+  <li><strong>Time windows differ.</strong> GMI is usually calculated over 14 days; A1C reflects roughly three months, weighted towards the most recent weeks.</li>
+  <li><strong>Sensor and data gaps</strong> change the mean glucose GMI is based on.</li>
+</ul>
+<p>The ADA Standards of Care 2026 describe GMI as a calculated value that approximates A1C but is &ldquo;not always equivalent&rdquo;. If your GMI and A1C consistently disagree, that is worth mentioning to your care team &mdash; it can make GMI a more personal guide, not a less useful one.</p>
+
+<h2>The 2026 updated GMI</h2>
+<p>In 2026 the same research group published an updated GMI model (uGMI) in <em>Diabetologia</em>, based on 26,647 glucose&ndash;A1C pairs from 18,860 people. It reduced the bias of the original formula, especially at lower (&lt;6%) and higher (&gt;7.5%) A1C levels. Most CGM reports still show the 2018 formula, which is what our <a href="/gmi-calculator/">GMI calculator</a> uses.</p>
+
+<h2>GMI, eA1C and eAG</h2>
+<div class="table-wrap"><table class="data">
+  <thead><tr><th>Term</th><th>Formula</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>GMI (%)</td><td>3.31 + 0.02392 &times; mean mg/dL</td><td>Bergenstal 2018</td></tr>
+    <tr><td>GMI (mmol/mol)</td><td>12.71 + 4.70587 &times; mean mmol/L</td><td>Bergenstal 2018</td></tr>
+    <tr><td>eAG (mg/dL)</td><td>28.7 &times; A1C &minus; 46.7</td><td>ADAG, Nathan 2008</td></tr>
+  </tbody>
+</table></div>
+<p>eAG works in the opposite direction: it turns a lab A1C into the average glucose it typically corresponds to. An A1C of 7% corresponds to an eAG of about 154&nbsp;mg/dL (8.6&nbsp;mmol/L).</p>
+
+<h2>Quick reference</h2>
+<div class="table-wrap"><table class="data">
+  <thead><tr><th class="num">Mean glucose</th><th class="num">GMI</th></tr></thead>
+  <tbody>
+    <tr><td class="num">100 mg/dL (5.6 mmol/L)</td><td class="num">5.7%</td></tr>
+    <tr><td class="num">125 mg/dL (6.9 mmol/L)</td><td class="num">6.3%</td></tr>
+    <tr><td class="num">150 mg/dL (8.3 mmol/L)</td><td class="num">6.9%</td></tr>
+    <tr><td class="num">154 mg/dL (8.5 mmol/L)</td><td class="num">7.0%</td></tr>
+    <tr><td class="num">175 mg/dL (9.7 mmol/L)</td><td class="num">7.5%</td></tr>
+    <tr><td class="num">200 mg/dL (11.1 mmol/L)</td><td class="num">8.1%</td></tr>
+  </tbody>
+</table></div>
+
+
+<section class="cta-box">
+  <h2>Make time in range something you want to win</h2>
+  <p>inRange is a free iPhone and Apple Watch app that keeps Time in Range in focus with challenges, achievements and milestones &mdash; and lets friends and family cheer you on. It works with glucose data you already have in Apple Health or Nightscout.</p>
+  <a class="appstore-badge" href="https://apps.apple.com/app/id6788735095?pt=1622438&amp;ct=seo-g-gmi-a1c&amp;mt=8" aria-label="Download inRange on the App Store">
+    <img src="/assets/badges/download-on-the-app-store-black-en.svg" alt="Download on the App Store" width="150" height="50" />
+  </a>
+  <p class="fine-print">Free to download · Optional Premium subscription · Wellness companion, not a medical device</p>
+</section>
+<h2>Questions about GMI and A1C</h2>
+<details>
+  <summary>Is GMI more accurate than A1C?</summary>
+  <p>Neither is simply more accurate. A1C is the established lab test linked to long-term outcomes; GMI is a CGM-based estimate that can be calculated any day. They often differ by a few tenths of a percent.</p>
+</details>
+<details>
+  <summary>Why is my GMI higher than my A1C?</summary>
+  <p>Common reasons include individual differences in red blood cell lifespan, different time windows (14 days vs about three months) and gaps in CGM data. Persistent differences are worth discussing with your care team.</p>
+</details>
+<details>
+  <summary>What GMI corresponds to an A1C goal of 7%?</summary>
+  <p>A GMI of 7.0% corresponds to a mean glucose of about 154 mg/dL (8.5 mmol/L).</p>
+</details>
+<h2>Keep reading</h2>
+<ul class="link-grid">
+    <li><a href="/gmi-calculator/">GMI &amp; estimated A1C calculator<span>From mean glucose to GMI, plus A1C to average glucose</span></a></li>
+    <li><a href="/guides/what-is-time-in-range/">What is time in range?<span>The CGM metric, how it is calculated, why it matters</span></a></li>
+    <li><a href="/mg-dl-to-mmol-l/">mg/dL ↔ mmol/L converter<span>Glucose and A1C unit conversion, both directions</span></a></li>
+    <li><a href="/guides/mmol-l-vs-mg-dl/">mmol/L vs mg/dL<span>Why units differ between the US and Europe</span></a></li>
+</ul>
+<h2>Sources</h2>
+<ol class="sources">
+    <li>Bergenstal RM, et al. <a href="https://doi.org/10.2337/dc18-1581">Glucose Management Indicator (GMI): A New Term for Estimating A1C From Continuous Glucose Monitoring</a>. <em>Diabetes Care</em> 2018;41(11):2275&ndash;2280.</li>
+    <li>Bergenstal RM, Xu Y, Dunn TC, Choudhary P, Ajjan RA. <a href="https://doi.org/10.1007/s00125-026-06739-w">Updated glucose management indicator (GMI) better aligns with HbA1c than current GMI: implications for clinical practice and reporting</a>. <em>Diabetologia</em> 2026;69(8):2182&ndash;2188.</li>
+    <li>Nathan DM, et al. <a href="https://doi.org/10.2337/dc08-0545">Translating the A1C assay into estimated average glucose values</a>. <em>Diabetes Care</em> 2008;31(8):1473&ndash;1478.</li>
+    <li>American Diabetes Association Professional Practice Committee for Diabetes. <a href="https://doi.org/10.2337/dc26-S006">6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes&mdash;2026</a>. <em>Diabetes Care</em> 2026;49(Suppl 1):S132&ndash;S149.</li>
+</ol>
+<aside class="disclaimer" role="note"><p><strong>Educational information, not medical advice.</strong> This page explains published definitions and consensus targets. It does not tell you how to dose insulin or change treatment, and inRange is a wellness companion, not a medical device. Your targets may differ &mdash; always follow your care plan and talk to your diabetes care team.</p></aside>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><img src="/assets/inrange-wordmark.svg" alt="inRange" class="brand-logo" width="100" height="24" /></div>
+      <nav class="footer-links">
+        <a href="/guides/">Tools &amp; guides</a>
+        <a href="/sv/guider/">Svenska</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="mailto:hello@getinrange.ai">Contact</a>
+      </nav>
+      <p class="footer-copy">© 2026 Inopia AB. Made in Stockholm.</p>
+    </div>
+  </footer>
+</body>
+</html>

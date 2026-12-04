@@ -1,0 +1,95 @@
+/* Tools & guides (B-0749). Layered on styles.css; only adds article,
+   calculator and table styles. Colours come from the tokens in styles.css. */
+
+.nav-links { display: inline-flex; align-items: center; gap: 18px; }
+.nav-links a.nav-text { color: var(--fg-1); text-decoration: none; font-weight: 600; font-size: 15px; }
+.nav-links a.nav-text:hover { color: var(--fg-0); }
+@media (max-width: 480px) { .nav-links { gap: 12px; } .nav-links .btn { padding: 10px 14px; } }
+
+.crumbs { font-size: 13px; color: var(--fg-2); margin: 28px 0 0; }
+.crumbs a { color: var(--fg-1); }
+
+.article { max-width: 760px; padding: 24px 24px 40px; }
+.article h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; margin: 12px 0 18px; }
+.article h2 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; letter-spacing: -0.01em; margin: 40px 0 12px; }
+.article h3 { font-size: 19px; font-weight: 700; margin: 26px 0 8px; }
+.article p, .article li { color: var(--fg-1); font-size: 17px; }
+.article p { margin: 0 0 14px; }
+.article ul, .article ol { margin: 0 0 16px 22px; }
+.article li { margin-bottom: 6px; }
+.article a { color: var(--accent-3); }
+.article strong { color: var(--fg-0); }
+.article .lede { margin: 0 0 22px; max-width: none; font-size: 19px; }
+.updated { font-size: 13px; color: var(--fg-2); margin-bottom: 18px; }
+
+.answer { background: var(--card-bg); border: 1px solid var(--card-border); border-left: 4px solid var(--teal-mid);
+  border-radius: var(--radius-md); padding: 18px 20px; margin: 8px 0 24px; }
+.answer p { margin: 0; color: var(--fg-0); }
+
+.table-wrap { overflow-x: auto; margin: 8px 0 20px; }
+.data { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--card-bg); border-radius: 12px; overflow: hidden; }
+.data th, .data td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+.data th { color: var(--fg-0); font-weight: 700; background: rgba(26, 123, 129, 0.08); }
+.data td { color: var(--fg-1); }
+.data td.num, .data th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.calc { background: var(--card-hover); border: 1px solid var(--card-border); border-radius: var(--radius-lg);
+  padding: 24px; margin: 8px 0 28px; box-shadow: 0 10px 40px -24px rgba(11, 80, 91, 0.45); }
+.calc h2 { margin-top: 0; }
+.field { display: grid; gap: 6px; margin-bottom: 14px; }
+.field label, .field .label { font-weight: 600; color: var(--fg-0); font-size: 15px; }
+.field small { color: var(--fg-2); font-size: 13px; }
+.calc input[type='number'], .calc input[type='text'], .calc select, .calc textarea {
+  font: inherit; font-size: 17px; color: var(--fg-0); background: #fff; border: 1px solid rgba(28, 42, 45, 0.28);
+  border-radius: 12px; padding: 12px 14px; width: 100%; }
+.calc textarea { min-height: 140px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; }
+.calc input:focus, .calc select:focus, .calc textarea:focus { outline: 3px solid rgba(26, 123, 129, 0.35); outline-offset: 1px; border-color: var(--teal-mid); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } }
+.calc .btn { margin-top: 4px; }
+.result { margin-top: 18px; display: grid; gap: 10px; }
+.result[hidden] { display: none; }
+.big { font-family: 'Nunito', 'Inter', sans-serif; font-size: clamp(34px, 6vw, 48px); font-weight: 900; color: var(--accent-3); line-height: 1.1; }
+.big small { font-size: 0.45em; color: var(--fg-1); font-weight: 700; }
+.msg { color: var(--state-error); font-weight: 600; font-size: 15px; }
+.msg:empty { display: none; }
+.privacy-note { font-size: 13px; color: var(--fg-2); margin-top: 12px; }
+.ok { color: var(--state-ok); font-weight: 700; }
+.no { color: var(--state-error); font-weight: 700; }
+
+.bar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; border: 1px solid var(--card-border); margin: 4px 0 6px; }
+.bar span { display: block; height: 100%; }
+.bar .vlow { background: #8e1b12; } .bar .low { background: #d9483b; } .bar .in { background: #1a9a6c; }
+.bar .high { background: #e8a33a; } .bar .vhigh { background: #b8661a; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--fg-1); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: 0; }
+
+.cta-box { text-align: center; background: linear-gradient(135deg, rgba(126, 216, 184, 0.28), rgba(42, 167, 167, 0.14));
+  border: 1px solid var(--card-border); border-radius: var(--radius-lg); padding: 28px 22px; margin: 34px 0; }
+.cta-box h2 { margin: 0 0 8px; font-size: clamp(22px, 2.6vw, 28px); }
+.cta-box p { color: var(--fg-1); margin: 0 auto 16px; max-width: 520px; font-size: 16px; }
+.cta-box .fine-print { margin-top: 10px; }
+
+.disclaimer { font-size: 14px; color: var(--fg-1); background: rgba(255, 255, 255, 0.6); border: 1px dashed rgba(28, 42, 45, 0.3);
+  border-radius: var(--radius-md); padding: 14px 16px; margin: 28px 0 8px; }
+.disclaimer p { font-size: 14px; margin: 0; }
+
+.sources { font-size: 14px; }
+.sources li { font-size: 14px; }
+
+.link-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 10px 0 24px; padding: 0; list-style: none; }
+.link-grid li { margin: 0; }
+.link-grid a { display: block; height: 100%; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-md);
+  padding: 16px 18px; text-decoration: none; color: var(--fg-0); font-weight: 700; }
+.link-grid a span { display: block; font-weight: 400; color: var(--fg-1); font-size: 14px; margin-top: 4px; }
+.link-grid a:hover { border-color: rgba(26, 123, 129, 0.45); background: var(--card-hover); }
+
+.article details { margin-bottom: 10px; }
+.article details p { font-size: 16px; }
+
+@media (max-width: 520px) {
+  .data { font-size: 13.5px; }
+  .data th, .data td { padding: 8px 7px; }
+  .data td.num, .data th.num { white-space: normal; }
+  .article p, .article li { font-size: 16px; }
+}
