@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GMI Calculator: Estimated A1C from Average Glucose | inRange</title>
+  <meta name="description" content="Calculate GMI (glucose management indicator) from your CGM mean glucose with the standard formula GMI = 3.31 + 0.02392 × mg/dL, in % and mmol/mol, plus the ADAG estimated A1C and A1C-to-average-glucose. Free, private." />
+  <link rel="canonical" href="https://getinrange.ai/gmi-calculator/" />
+  <link rel="alternate" hreflang="en" href="https://getinrange.ai/gmi-calculator/" />
+  <link rel="alternate" hreflang="sv" href="https://getinrange.ai/sv/gmi-kalkylator/" />
+  <link rel="alternate" hreflang="x-default" href="https://getinrange.ai/gmi-calculator/" />
+  <meta name="theme-color" content="#faf5ee" />
+  <meta name="color-scheme" content="light" />
+  <meta name="apple-itunes-app" content="app-id=6788735095" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="inRange" />
+  <meta property="og:title" content="GMI &amp; estimated A1C calculator" />
+  <meta property="og:description" content="Calculate GMI (glucose management indicator) from your CGM mean glucose with the standard formula GMI = 3.31 + 0.02392 × mg/dL, in % and mmol/mol, plus the ADAG estimated A1C and A1C-to-average-glucose. Free, private." />
+  <meta property="og:url" content="https://getinrange.ai/gmi-calculator/" />
+  <meta property="og:image" content="https://getinrange.ai/og/gmi-calculator.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GMI &amp; estimated A1C calculator" />
+  <meta name="twitter:description" content="Calculate GMI (glucose management indicator) from your CGM mean glucose with the standard formula GMI = 3.31 + 0.02392 × mg/dL, in % and mmol/mol, plus the ADAG estimated A1C and A1C-to-average-glucose. Free, private." />
+  <meta name="twitter:image" content="https://getinrange.ai/og/gmi-calculator.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Nunito:wght@800;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Nunito:wght@800;900&amp;display=swap" /></noscript>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/content.css?v=2" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "inRange",
+     "item": "https://getinrange.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Tools & guides",
+     "item": "https://getinrange.ai/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "GMI calculator",
+     "item": "https://getinrange.ai/gmi-calculator/"
+    }
+   ]
+  },
+  {
+   "@type": "WebApplication",
+   "name": "GMI calculator",
+   "url": "https://getinrange.ai/gmi-calculator/",
+   "applicationCategory": "HealthApplication",
+   "operatingSystem": "Any (runs in the web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "inLanguage": "en",
+   "description": "Calculate GMI (glucose management indicator) from your CGM mean glucose with the standard formula GMI = 3.31 + 0.02392 × mg/dL, in % and mmol/mol, plus the ADAG estimated A1C and A1C-to-average-glucose. Free, private.",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Inopia AB",
+    "url": "https://getinrange.ai/"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "inRange - Gamified Diabetes",
+   "operatingSystem": "iOS 17.0 or later, watchOS",
+   "applicationCategory": "HealthApplication",
+   "softwareVersion": "1.1.1",
+   "url": "https://getinrange.ai/",
+   "downloadUrl": "https://apps.apple.com/app/id6788735095",
+   "installUrl": "https://apps.apple.com/app/id6788735095",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "A gamified diabetes companion for people with type 1 or type 2 diabetes: challenges, achievements and milestones with Time in Range in focus, a personal AI wellness coach, and friends and family who cheer you on. Wellness companion, not a medical device.",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Inopia AB",
+    "url": "https://getinrange.ai/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the GMI formula?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "GMI (%) = 3.31 + 0.02392 × mean glucose in mg/dL. In IFCC units, GMI (mmol/mol) = 12.71 + 4.70587 × mean glucose in mmol/L (Bergenstal et al., Diabetes Care 2018)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What mean glucose gives a GMI of 7%?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About 154 mg/dL (8.5 mmol/L)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is my GMI different from my A1C?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "GMI is derived only from CGM glucose, while A1C measures glycated haemoglobin, which is affected by individual factors such as red blood cell lifespan. Differences of a few tenths of a percent are common."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is GMI the same as eA1C?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "GMI replaced the term “estimated A1C” for CGM data in 2018 and uses a newer formula. The older ADAG formula from 2008 is shown for comparison."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many days of data should I use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use the mean glucose from at least 14 days of CGM data with the sensor active most of the time, as recommended by the international consensus."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <script src="/calc.js" defer></script>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand"><img src="/assets/inrange-wordmark.svg" alt="inRange" class="brand-logo" width="120" height="28" /></a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-text" href="/guides/">Guides</a>
+        <a class="btn btn-ghost" href="https://apps.apple.com/app/id6788735095?pt=1622438&amp;ct=seo-gmi-calc-nav&amp;mt=8">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article">
+    <p class="crumbs"><a href="/">inRange</a> › <a href="/guides/">Tools &amp; guides</a></p>
+    <h1>GMI calculator: estimated A1C from mean glucose</h1>
+    
+
+<p class="lede">Enter the mean glucose from your CGM report (ideally 14 days or more) to get the glucose management indicator, GMI, which approximates the lab A1C you would expect from that average.</p>
+
+<section class="calc" aria-labelledby="gmi-h">
+  <h2 id="gmi-h">Mean glucose → GMI</h2>
+  <form id="gmi-form" novalidate data-err="Enter a mean glucose between {lo} and {hi} in the selected unit.">
+    <div class="row2">
+      <div class="field"><label for="gmi-mean">Mean glucose</label><input id="gmi-mean" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 154" /></div>
+      <div class="field"><label for="gmi-unit">Unit</label><select id="gmi-unit"><option value="mgdl">mg/dL</option><option value="mmol">mmol/L</option></select></div>
+    </div>
+    <button class="btn btn-primary" type="submit">Calculate GMI</button>
+    <p class="msg" id="gmi-msg" role="status" aria-live="polite"></p>
+  </form>
+  <div class="result" id="gmi-out" hidden aria-live="polite">
+    <div class="big"><span id="gmi-pct">–</span>% <small>GMI · <span id="gmi-ifcc">–</span> mmol/mol</small></div>
+    <p>Mean glucose in the other unit: <strong id="gmi-mean-other"></strong>. Older ADAG estimate (eA1C) for comparison: <strong><span id="gmi-adag"></span>%</strong>.</p>
+  </div>
+  <p class="privacy-note">🔒 Runs entirely in your browser. Nothing you type is sent, stored or tracked.</p>
+</section>
+
+<section class="calc" aria-labelledby="eag-h">
+  <h2 id="eag-h">Lab A1C → estimated average glucose (eAG)</h2>
+  <form id="eag-form" novalidate data-err="Enter an A1C between 4 and 15 %.">
+    <div class="field"><label for="eag-a1c">A1C (%)</label><input id="eag-a1c" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 7.0" /></div>
+    <button class="btn btn-primary" type="submit">Calculate eAG</button>
+    <p class="msg" id="eag-msg" role="status" aria-live="polite"></p>
+  </form>
+  <div class="result" id="eag-out" hidden aria-live="polite">
+    <div class="big"><span id="eag-mg">–</span> <small>mg/dL · <span id="eag-mmol">–</span> mmol/L average glucose</small></div>
+  </div>
+</section>
+
+<h2>The formulas</h2>
+<ul>
+  <li><strong>GMI (%) = 3.31 + 0.02392 &times; mean glucose (mg/dL)</strong> &mdash; Bergenstal et al., <em>Diabetes Care</em> 2018.</li>
+  <li><strong>GMI (mmol/mol) = 12.71 + 4.70587 &times; mean glucose (mmol/L)</strong> &mdash; same paper.</li>
+  <li><strong>eAG (mg/dL) = 28.7 &times; A1C &minus; 46.7</strong> &mdash; the ADAG study, Nathan et al., <em>Diabetes Care</em> 2008. The calculator also shows the inverse, (mean + 46.7) &divide; 28.7, as the older &ldquo;estimated A1C&rdquo;.</li>
+</ul>
+<p>Example: a 14-day mean of 154&nbsp;mg/dL (8.5&nbsp;mmol/L) gives a GMI of 7.0% (53&nbsp;mmol/mol).</p>
+
+<h2>GMI is not your lab A1C</h2>
+<p>GMI is calculated only from CGM glucose. Lab A1C measures glycated haemoglobin and is affected by red blood cell lifespan and other individual factors, so the two often differ by several tenths of a percent. The ADA Standards of Care describe GMI as a calculated value approximating A1C that is &ldquo;not always equivalent&rdquo;. In 2026 the original authors published an <em>updated</em> GMI model that aligns better with A1C at low and high levels; this calculator uses the standard 2018 formula that most CGM reports still show. More in <a href="/guides/gmi-vs-a1c/">GMI vs A1C</a>.</p>
+
+
+<section class="cta-box">
+  <h2>Make time in range something you want to win</h2>
+  <p>inRange is a free iPhone and Apple Watch app that keeps Time in Range in focus with challenges, achievements and milestones &mdash; and lets friends and family cheer you on. It works with glucose data you already have in Apple Health or Nightscout.</p>
+  <a class="appstore-badge" href="https://apps.apple.com/app/id6788735095?pt=1622438&amp;ct=seo-gmi-calc&amp;mt=8" aria-label="Download inRange on the App Store">
+    <img src="/assets/badges/download-on-the-app-store-black-en.svg" alt="Download on the App Store" width="150" height="50" />
+  </a>
+  <p class="fine-print">Free to download · Optional Premium subscription · Wellness companion, not a medical device</p>
+</section>
+<h2>GMI calculator FAQ</h2>
+<details>
+  <summary>What is the GMI formula?</summary>
+  <p>GMI (%) = 3.31 + 0.02392 &times; mean glucose in mg/dL. In IFCC units, GMI (mmol/mol) = 12.71 + 4.70587 &times; mean glucose in mmol/L (Bergenstal et al., Diabetes Care 2018).</p>
+</details>
+<details>
+  <summary>What mean glucose gives a GMI of 7%?</summary>
+  <p>About 154 mg/dL (8.5 mmol/L).</p>
+</details>
+<details>
+  <summary>Why is my GMI different from my A1C?</summary>
+  <p>GMI is derived only from CGM glucose, while A1C measures glycated haemoglobin, which is affected by individual factors such as red blood cell lifespan. Differences of a few tenths of a percent are common.</p>
+</details>
+<details>
+  <summary>Is GMI the same as eA1C?</summary>
+  <p>GMI replaced the term &ldquo;estimated A1C&rdquo; for CGM data in 2018 and uses a newer formula. The older ADAG formula from 2008 is shown for comparison.</p>
+</details>
+<details>
+  <summary>How many days of data should I use?</summary>
+  <p>Use the mean glucose from at least 14 days of CGM data with the sensor active most of the time, as recommended by the international consensus.</p>
+</details>
+<h2>Keep reading</h2>
+<ul class="link-grid">
+    <li><a href="/guides/gmi-vs-a1c/">GMI vs A1C<span>Why your CGM estimate and lab A1C can differ</span></a></li>
+    <li><a href="/time-in-range-calculator/">Time in Range calculator<span>Paste CGM readings, get TIR, TBR, TAR, CV and GMI</span></a></li>
+    <li><a href="/mg-dl-to-mmol-l/">mg/dL ↔ mmol/L converter<span>Glucose and A1C unit conversion, both directions</span></a></li>
+    <li><a href="/guides/what-is-time-in-range/">What is time in range?<span>The CGM metric, how it is calculated, why it matters</span></a></li>
+</ul>
+<h2>Sources</h2>
+<ol class="sources">
+    <li>Bergenstal RM, et al. <a href="https://doi.org/10.2337/dc18-1581">Glucose Management Indicator (GMI): A New Term for Estimating A1C From Continuous Glucose Monitoring</a>. <em>Diabetes Care</em> 2018;41(11):2275&ndash;2280.</li>
+    <li>Bergenstal RM, Xu Y, Dunn TC, Choudhary P, Ajjan RA. <a href="https://doi.org/10.1007/s00125-026-06739-w">Updated glucose management indicator (GMI) better aligns with HbA1c than current GMI: implications for clinical practice and reporting</a>. <em>Diabetologia</em> 2026;69(8):2182&ndash;2188.</li>
+    <li>Nathan DM, et al. <a href="https://doi.org/10.2337/dc08-0545">Translating the A1C assay into estimated average glucose values</a>. <em>Diabetes Care</em> 2008;31(8):1473&ndash;1478.</li>
+    <li>American Diabetes Association Professional Practice Committee for Diabetes. <a href="https://doi.org/10.2337/dc26-S006">6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes&mdash;2026</a>. <em>Diabetes Care</em> 2026;49(Suppl 1):S132&ndash;S149.</li>
+</ol>
+<aside class="disclaimer" role="note"><p><strong>Educational information, not medical advice.</strong> This page explains published definitions and consensus targets. It does not tell you how to dose insulin or change treatment, and inRange is a wellness companion, not a medical device. Your targets may differ &mdash; always follow your care plan and talk to your diabetes care team.</p></aside>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><img src="/assets/inrange-wordmark.svg" alt="inRange" class="brand-logo" width="100" height="24" /></div>
+      <nav class="footer-links">
+        <a href="/guides/">Tools &amp; guides</a>
+        <a href="/sv/guider/">Svenska</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="mailto:hello@getinrange.ai">Contact</a>
+      </nav>
+      <p class="footer-copy">© 2026 Inopia AB. Made in Stockholm.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,5 +1,12 @@
 # inrange-landing
 
+> **Tools & guides (B-0749, 2026-12-04):** `/time-in-range-calculator/`, `/mg-dl-to-mmol-l/`,
+> `/gmi-calculator/`, `/guides/*`, `/sv/*` and `og/*.jpg` are **generated** — edit the source in
+> `~/work/seo-night/` (`pages_en.py`, `pages_sv.py`, `tmpl.py`), then `python3 build.py <repo>` and
+> `python3.13 og.py <repo>`. Calculators live in `calc.js` (browser-only, no network). Browser probe:
+> `python3.13 ~/work/seo-night/probe_calc.py https://getinrange.ai`. The 32-hex `*.txt` at the root is
+> the IndexNow key file — keep it.
+
 > **Publishing:** the site is served by **GitHub Pages straight from `main`**
 > (apex A records → 185.199.108–111.153, `www` → `inopiacom.github.io`).
 > Anything merged to `main` is live within minutes. The Cloudflare notes
