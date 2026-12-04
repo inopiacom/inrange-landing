@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GMI och HbA1c: därför skiljer sig CGM-uppskattningen från labbvärdet | inRange</title>
+  <meta name="description" content="GMI (glucose management indicator) uppskattar HbA1c från medelglukos i CGM. Formeln, varför GMI och HbA1c ofta skiljer sig, den uppdaterade GMI-modellen från 2026 och hur eAG hänger ihop – med källor." />
+  <link rel="canonical" href="https://getinrange.ai/sv/guider/gmi-och-hba1c/" />
+  <link rel="alternate" hreflang="en" href="https://getinrange.ai/guides/gmi-vs-a1c/" />
+  <link rel="alternate" hreflang="sv" href="https://getinrange.ai/sv/guider/gmi-och-hba1c/" />
+  <link rel="alternate" hreflang="x-default" href="https://getinrange.ai/guides/gmi-vs-a1c/" />
+  <meta name="theme-color" content="#faf5ee" />
+  <meta name="color-scheme" content="light" />
+  <meta name="apple-itunes-app" content="app-id=6788735095" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="inRange" />
+  <meta property="og:title" content="GMI och HbA1c" />
+  <meta property="og:description" content="GMI (glucose management indicator) uppskattar HbA1c från medelglukos i CGM. Formeln, varför GMI och HbA1c ofta skiljer sig, den uppdaterade GMI-modellen från 2026 och hur eAG hänger ihop – med källor." />
+  <meta property="og:url" content="https://getinrange.ai/sv/guider/gmi-och-hba1c/" />
+  <meta property="og:image" content="https://getinrange.ai/og/sv-gmi-och-hba1c.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="sv_SE" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GMI och HbA1c" />
+  <meta name="twitter:description" content="GMI (glucose management indicator) uppskattar HbA1c från medelglukos i CGM. Formeln, varför GMI och HbA1c ofta skiljer sig, den uppdaterade GMI-modellen från 2026 och hur eAG hänger ihop – med källor." />
+  <meta name="twitter:image" content="https://getinrange.ai/og/sv-gmi-och-hba1c.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Nunito:wght@800;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Nunito:wght@800;900&amp;display=swap" /></noscript>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/content.css?v=3" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "inRange",
+     "item": "https://getinrange.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Verktyg & guider",
+     "item": "https://getinrange.ai/sv/guider/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "GMI och HbA1c",
+     "item": "https://getinrange.ai/sv/guider/gmi-och-hba1c/"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "GMI och HbA1c",
+   "description": "GMI (glucose management indicator) uppskattar HbA1c från medelglukos i CGM. Formeln, varför GMI och HbA1c ofta skiljer sig, den uppdaterade GMI-modellen från 2026 och hur eAG hänger ihop – med källor.",
+   "inLanguage": "sv",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04",
+   "mainEntityOfPage": "https://getinrange.ai/sv/guider/gmi-och-hba1c/",
+   "image": "https://getinrange.ai/og/sv-gmi-och-hba1c.jpg",
+   "author": {
+    "@type": "Organization",
+    "name": "inRange",
+    "url": "https://getinrange.ai/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Inopia AB",
+    "url": "https://getinrange.ai/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://getinrange.ai/apple-touch-icon.png"
+    }
+   },
+   "citation": [
+    "https://doi.org/10.2337/dc18-1581",
+    "https://doi.org/10.1007/s00125-026-06739-w",
+    "https://doi.org/10.2337/dc26-S006"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Varför är mitt GMI högre än mitt HbA1c?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Vanliga orsaker är individuella skillnader i de röda blodkropparnas livslängd, olika tidsfönster och luckor i CGM-data. Bestående skillnader är värda att ta upp med vården."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Vilket medelglukos ger GMI 53 mmol/mol?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ungefär 8,5 mmol/L."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand"><img src="/assets/inrange-wordmark.svg" alt="inRange" class="brand-logo" width="120" height="28" /></a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-text" href="/sv/guider/">Guider</a>
+        <a class="btn btn-ghost" href="https://apps.apple.com/app/id6788735095?pt=1622438&amp;ct=seo-sv-g-gmi-hba1c-nav&amp;mt=8">Ladda ner</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article">
+    <p class="crumbs"><a href="/">inRange</a> › <a href="/sv/guider/">Verktyg &amp; guider</a></p>
+    <h1>GMI och HbA1c: därför skiljer sig siffrorna</h1>
+    <p class="updated">Uppdaterad 2026-12-04 · Av inRange-teamet · grundat av någon som har levt med typ 1-diabetes sedan 2006</p>
+
+<div class="answer"><p><strong>GMI</strong> är en uppskattning av HbA1c som räknas fram ur medelglukos i CGM: <strong>GMI (mmol/mol) = 12,71 + 4,70587 &times; medelglukos (mmol/L)</strong>. <strong>HbA1c</strong> mäts i blodet på labb. De skiljer sig ofta åt med några mmol/mol, och ingen av dem är &rdquo;fel&rdquo;.</p></div>
+<h2>Varifrån GMI kommer</h2>
+<p>CGM-program visade tidigare ett &rdquo;beräknat HbA1c&rdquo;. När det inte stämde med labbvärdet blev många förvirrade, och amerikanska FDA bedömde att namnet behövde ändras. 2018 döpte Bergenstal med kollegor om det till <strong>glucose management indicator</strong> och tog fram en ny formel från studier med moderna CGM-system.</p>
+<h2>Varför GMI och HbA1c skiljer sig</h2>
+<ul>
+  <li>De mäter olika saker: GMI är aritmetik på glukosvärden, HbA1c mäter hur mycket hemoglobin som glykerats.</li>
+  <li>De röda blodkropparnas livslängd varierar mellan personer, vilket flyttar HbA1c för samma medelglukos.</li>
+  <li>Olika tidsfönster: GMI räknas oftast på 14 dagar, HbA1c speglar ungefär tre månader.</li>
+  <li>Luckor i sensordata påverkar medelvärdet.</li>
+</ul>
+<p>ADA beskriver i Standards of Care 2026 GMI som ett beräknat värde som närmar sig HbA1c men &rdquo;inte alltid är likvärdigt&rdquo;. Skiljer de sig konsekvent åt hos dig är det värt att nämna för vården.</p>
+<h2>Den uppdaterade GMI-modellen (2026)</h2>
+<p>2026 publicerade samma forskargrupp en uppdaterad modell (uGMI) i <em>Diabetologia</em>, byggd på 26&nbsp;647 par av glukos och HbA1c från 18&nbsp;860 personer. Den minskade felet framför allt vid låga (&lt;42&nbsp;mmol/mol) och höga (&gt;58&nbsp;mmol/mol) HbA1c-nivåer. De flesta CGM-rapporter visar fortfarande formeln från 2018, som vår <a href="/sv/gmi-kalkylator/">GMI-kalkylator</a> använder.</p>
+<h2>Snabbtabell</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th class="num">Medelglukos</th><th class="num">GMI mmol/mol</th><th class="num">GMI %</th></tr></thead><tbody>
+<tr><td class="num">6,0 mmol/L</td><td class="num">41</td><td class="num">5,9&nbsp;%</td></tr><tr><td class="num">7,0 mmol/L</td><td class="num">46</td><td class="num">6,3&nbsp;%</td></tr><tr><td class="num">8,0 mmol/L</td><td class="num">50</td><td class="num">6,8&nbsp;%</td></tr><tr><td class="num">8,5 mmol/L</td><td class="num">53</td><td class="num">7,0&nbsp;%</td></tr><tr><td class="num">9,0 mmol/L</td><td class="num">55</td><td class="num">7,2&nbsp;%</td></tr><tr><td class="num">10,0 mmol/L</td><td class="num">60</td><td class="num">7,6&nbsp;%</td></tr><tr><td class="num">11,0 mmol/L</td><td class="num">64</td><td class="num">8,1&nbsp;%</td></tr>
+</tbody></table></div>
+
+
+<section class="cta-box">
+  <h2>Gör time in range till något du vill vinna</h2>
+  <p>inRange är en gratis app för iPhone och Apple Watch som håller Time in Range i fokus med utmaningar, prestationer och milstolpar &mdash; och låter vänner och familj heja på dig. Den använder glukosdata du redan har i Apple Hälsa eller Nightscout.</p>
+  <a class="appstore-badge" href="https://apps.apple.com/app/id6788735095?pt=1622438&amp;ct=seo-sv-g-gmi-hba1c&amp;mt=8" aria-label="Ladda ner inRange i App Store">
+    <img src="/assets/badges/download-on-the-app-store-black-en.svg" alt="Hämta i App Store" width="150" height="50" />
+  </a>
+  <p class="fine-print">Gratis att ladda ner · Valfri Premium-prenumeration · Wellness-app, inte en medicinteknisk produkt</p>
+</section>
+<h2>Vanliga frågor</h2>
+<details>
+  <summary>Varför är mitt GMI högre än mitt HbA1c?</summary>
+  <p>Vanliga orsaker är individuella skillnader i de röda blodkropparnas livslängd, olika tidsfönster och luckor i CGM-data. Bestående skillnader är värda att ta upp med vården.</p>
+</details>
+<details>
+  <summary>Vilket medelglukos ger GMI 53 mmol/mol?</summary>
+  <p>Ungefär 8,5 mmol/L.</p>
+</details>
+<h2>Läs vidare</h2>
+<ul class="link-grid">
+    <li><a href="/sv/gmi-kalkylator/">GMI-kalkylator<span>Från medelglukos till GMI i mmol/mol och %</span></a></li>
+    <li><a href="/sv/guider/hba1c-medelglukos-tabell/">HbA1c-tabell<span>mmol/mol, procent och medelglukos</span></a></li>
+    <li><a href="/sv/guider/vad-ar-time-in-range/">Vad är time in range?<span>Tid i målområdet 3,9–10,0 mmol/L förklarad</span></a></li>
+    <li><a href="/sv/mmol-till-mg-dl/">Omvandlare mmol/L ↔ mg/dL<span>Glukos och HbA1c åt båda hållen</span></a></li>
+</ul>
+<h2>Källor</h2>
+<ol class="sources">
+    <li>Bergenstal RM, et al. <a href="https://doi.org/10.2337/dc18-1581">Glucose Management Indicator (GMI): A New Term for Estimating A1C From Continuous Glucose Monitoring</a>. <em>Diabetes Care</em> 2018;41(11):2275&ndash;2280.</li>
+    <li>Bergenstal RM, Xu Y, Dunn TC, Choudhary P, Ajjan RA. <a href="https://doi.org/10.1007/s00125-026-06739-w">Updated glucose management indicator (GMI) better aligns with HbA1c than current GMI: implications for clinical practice and reporting</a>. <em>Diabetologia</em> 2026;69(8):2182&ndash;2188.</li>
+    <li>Nathan DM, et al. <a href="https://doi.org/10.2337/dc08-0545">Translating the A1C assay into estimated average glucose values</a>. <em>Diabetes Care</em> 2008;31(8):1473&ndash;1478.</li>
+    <li>American Diabetes Association Professional Practice Committee for Diabetes. <a href="https://doi.org/10.2337/dc26-S006">6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes&mdash;2026</a>. <em>Diabetes Care</em> 2026;49(Suppl 1):S132&ndash;S149.</li>
+</ol>
+<aside class="disclaimer" role="note"><p><strong>Information, inte medicinsk rådgivning.</strong> Sidan förklarar publicerade definitioner och konsensusmål. Den säger ingenting om hur du ska dosera insulin eller ändra din behandling, och inRange är en wellness-app, inte en medicinteknisk produkt. Dina mål kan vara andra &mdash; följ alltid din vårdplan och prata med ditt diabetesteam.</p></aside>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><img src="/assets/inrange-wordmark.svg" alt="inRange" class="brand-logo" width="100" height="24" /></div>
+      <nav class="footer-links">
+        <a href="/guides/">Tools &amp; guides</a>
+        <a href="/glossary/">Glossary</a>
+        <a href="/sv/guider/">Svenska</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="mailto:hello@getinrange.ai">Contact</a>
+      </nav>
+      <p class="footer-copy">© 2026 Inopia AB. Made in Stockholm.</p>
+    </div>
+  </footer>
+</body>
+</html>

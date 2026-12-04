@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A1C to Average Glucose Chart (mg/dL &amp; mmol/L) + GMI Table | inRange</title>
+  <meta name="description" content="A1C to estimated average glucose (eAG) chart from the ADAG study, in mg/dL and mmol/L, with A1C in % and mmol/mol, plus a CGM mean glucose to GMI table. Formulas and sources included." />
+  <link rel="canonical" href="https://getinrange.ai/guides/a1c-to-average-glucose-chart/" />
+  <link rel="alternate" hreflang="en" href="https://getinrange.ai/guides/a1c-to-average-glucose-chart/" />
+  <link rel="alternate" hreflang="sv" href="https://getinrange.ai/sv/guider/hba1c-medelglukos-tabell/" />
+  <link rel="alternate" hreflang="x-default" href="https://getinrange.ai/guides/a1c-to-average-glucose-chart/" />
+  <meta name="theme-color" content="#faf5ee" />
+  <meta name="color-scheme" content="light" />
+  <meta name="apple-itunes-app" content="app-id=6788735095" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="inRange" />
+  <meta property="og:title" content="A1C to average glucose chart" />
+  <meta property="og:description" content="A1C to estimated average glucose (eAG) chart from the ADAG study, in mg/dL and mmol/L, with A1C in % and mmol/mol, plus a CGM mean glucose to GMI table. Formulas and sources included." />
+  <meta property="og:url" content="https://getinrange.ai/guides/a1c-to-average-glucose-chart/" />
+  <meta property="og:image" content="https://getinrange.ai/og/a1c-to-average-glucose-chart.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="A1C to average glucose chart" />
+  <meta name="twitter:description" content="A1C to estimated average glucose (eAG) chart from the ADAG study, in mg/dL and mmol/L, with A1C in % and mmol/mol, plus a CGM mean glucose to GMI table. Formulas and sources included." />
+  <meta name="twitter:image" content="https://getinrange.ai/og/a1c-to-average-glucose-chart.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Nunito:wght@800;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Nunito:wght@800;900&amp;display=swap" /></noscript>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/content.css?v=3" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "inRange",
+     "item": "https://getinrange.ai/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Tools & guides",
+     "item": "https://getinrange.ai/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "A1C to average glucose chart",
+     "item": "https://getinrange.ai/guides/a1c-to-average-glucose-chart/"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "A1C to average glucose chart",
+   "description": "A1C to estimated average glucose (eAG) chart from the ADAG study, in mg/dL and mmol/L, with A1C in % and mmol/mol, plus a CGM mean glucose to GMI table. Formulas and sources included.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04",
+   "mainEntityOfPage": "https://getinrange.ai/guides/a1c-to-average-glucose-chart/",
+   "image": "https://getinrange.ai/og/a1c-to-average-glucose-chart.jpg",
+   "author": {
+    "@type": "Organization",
+    "name": "inRange",
+    "url": "https://getinrange.ai/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Inopia AB",
+    "url": "https://getinrange.ai/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://getinrange.ai/apple-touch-icon.png"
+    }
+   },
+   "citation": [
+    "https://doi.org/10.2337/dc08-0545",
+    "https://doi.org/10.2337/dc18-1581"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What average blood sugar is an A1C of 7?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About 154 mg/dL (8.6 mmol/L), using the ADAG formula eAG = 28.7 × A1C − 46.7."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What average glucose is an A1C of 6.5?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About 140 mg/dL (7.8 mmol/L)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What A1C is an average glucose of 200 mg/dL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About 8.6% with the ADAG formula and a GMI of about 8.1% with the CGM formula. The two formulas come from different studies and diverge at higher values."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand"><img src="/assets/inrange-wordmark.svg" alt="inRange" class="brand-logo" width="120" height="28" /></a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-text" href="/guides/">Guides</a>
+        <a class="btn btn-ghost" href="https://apps.apple.com/app/id6788735095?pt=1622438&amp;ct=seo-g-a1c-chart-nav&amp;mt=8">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article">
+    <p class="crumbs"><a href="/">inRange</a> › <a href="/guides/">Tools &amp; guides</a></p>
+    <h1>A1C to average glucose chart</h1>
+    <p class="updated">Updated 2026-12-04 · By the inRange team · founded by someone who has lived with type 1 diabetes since 2006</p>
+
+<div class="answer"><p>An <strong>A1C of 7% corresponds to an estimated average glucose (eAG) of about 154&nbsp;mg/dL (8.6&nbsp;mmol/L)</strong>. The chart below uses the ADAG formula <strong>eAG = 28.7 &times; A1C &minus; 46.7</strong> (Nathan et al., <em>Diabetes Care</em> 2008). For CGM data, the reverse direction is the <a href="/guides/gmi-vs-a1c/">GMI</a>.</p></div>
+<h2>A1C → estimated average glucose</h2>
+<div class="table-wrap"><table class="data">
+  <thead><tr><th class="num">A1C %</th><th class="num">A1C mmol/mol</th><th class="num">eAG mg/dL</th><th class="num">eAG mmol/L</th></tr></thead>
+  <tbody><tr><td class="num">5.0%</td><td class="num">31</td><td class="num">97</td><td class="num">5.4</td></tr><tr><td class="num">5.5%</td><td class="num">37</td><td class="num">111</td><td class="num">6.2</td></tr><tr><td class="num">6.0%</td><td class="num">42</td><td class="num">125</td><td class="num">7.0</td></tr><tr><td class="num">6.5%</td><td class="num">48</td><td class="num">140</td><td class="num">7.8</td></tr><tr><td class="num">7.0%</td><td class="num">53</td><td class="num">154</td><td class="num">8.6</td></tr><tr><td class="num">7.5%</td><td class="num">58</td><td class="num">169</td><td class="num">9.4</td></tr><tr><td class="num">8.0%</td><td class="num">64</td><td class="num">183</td><td class="num">10.2</td></tr><tr><td class="num">8.5%</td><td class="num">69</td><td class="num">197</td><td class="num">10.9</td></tr><tr><td class="num">9.0%</td><td class="num">75</td><td class="num">212</td><td class="num">11.7</td></tr><tr><td class="num">9.5%</td><td class="num">80</td><td class="num">226</td><td class="num">12.5</td></tr><tr><td class="num">10.0%</td><td class="num">86</td><td class="num">240</td><td class="num">13.3</td></tr><tr><td class="num">11.0%</td><td class="num">97</td><td class="num">269</td><td class="num">14.9</td></tr><tr><td class="num">12.0%</td><td class="num">108</td><td class="num">298</td><td class="num">16.5</td></tr></tbody>
+</table></div>
+<p class="fine-print">mmol/mol from the IFCC&ndash;NGSP master equation (% = 0.09148 &times; mmol/mol + 2.152).</p>
+<h2>CGM mean glucose → GMI</h2>
+<div class="table-wrap"><table class="data">
+  <thead><tr><th class="num">Mean mg/dL</th><th class="num">Mean mmol/L</th><th class="num">GMI %</th><th class="num">GMI mmol/mol</th></tr></thead>
+  <tbody><tr><td class="num">100</td><td class="num">5.6</td><td class="num">5.7%</td><td class="num">39</td></tr><tr><td class="num">120</td><td class="num">6.7</td><td class="num">6.2%</td><td class="num">44</td></tr><tr><td class="num">140</td><td class="num">7.8</td><td class="num">6.7%</td><td class="num">49</td></tr><tr><td class="num">154</td><td class="num">8.5</td><td class="num">7.0%</td><td class="num">53</td></tr><tr><td class="num">160</td><td class="num">8.9</td><td class="num">7.1%</td><td class="num">55</td></tr><tr><td class="num">180</td><td class="num">10.0</td><td class="num">7.6%</td><td class="num">60</td></tr><tr><td class="num">200</td><td class="num">11.1</td><td class="num">8.1%</td><td class="num">65</td></tr><tr><td class="num">220</td><td class="num">12.2</td><td class="num">8.6%</td><td class="num">70</td></tr><tr><td class="num">250</td><td class="num">13.9</td><td class="num">9.3%</td><td class="num">78</td></tr></tbody>
+</table></div>
+<h2>Why the two tables don't match exactly</h2>
+<p>The ADAG formula (2008) was derived from people wearing earlier CGMs plus fingersticks and is used to translate a lab A1C into an average. GMI (2018) was derived from newer CGM trial data and goes the other way, from CGM mean to an A1C-like number. So 154&nbsp;mg/dL gives GMI 7.0%, and A1C 7.0% gives eAG 154&nbsp;mg/dL &mdash; they happen to meet there, but drift apart at the ends. Individual differences are larger than the difference between the formulas.</p>
+<p>Calculate exact values with the <a href="/gmi-calculator/">GMI &amp; eAG calculator</a>.</p>
+
+
+<section class="cta-box">
+  <h2>Make time in range something you want to win</h2>
+  <p>inRange is a free iPhone and Apple Watch app that keeps Time in Range in focus with challenges, achievements and milestones &mdash; and lets friends and family cheer you on. It works with glucose data you already have in Apple Health or Nightscout.</p>
+  <a class="appstore-badge" href="https://apps.apple.com/app/id6788735095?pt=1622438&amp;ct=seo-g-a1c-chart&amp;mt=8" aria-label="Download inRange on the App Store">
+    <img src="/assets/badges/download-on-the-app-store-black-en.svg" alt="Download on the App Store" width="150" height="50" />
+  </a>
+  <p class="fine-print">Free to download · Optional Premium subscription · Wellness companion, not a medical device</p>
+</section>
+<h2>Questions about A1C and average glucose</h2>
+<details>
+  <summary>What average blood sugar is an A1C of 7?</summary>
+  <p>About 154 mg/dL (8.6 mmol/L), using the ADAG formula eAG = 28.7 × A1C − 46.7.</p>
+</details>
+<details>
+  <summary>What average glucose is an A1C of 6.5?</summary>
+  <p>About 140 mg/dL (7.8 mmol/L).</p>
+</details>
+<details>
+  <summary>What A1C is an average glucose of 200 mg/dL?</summary>
+  <p>About 8.6% with the ADAG formula and a GMI of about 8.1% with the CGM formula. The two formulas come from different studies and diverge at higher values.</p>
+</details>
+<h2>Keep reading</h2>
+<ul class="link-grid">
+    <li><a href="/gmi-calculator/">GMI &amp; estimated A1C calculator<span>From mean glucose to GMI, plus A1C to average glucose</span></a></li>
+    <li><a href="/guides/gmi-vs-a1c/">GMI vs A1C<span>Why your CGM estimate and lab A1C can differ</span></a></li>
+    <li><a href="/mg-dl-to-mmol-l/">mg/dL ↔ mmol/L converter<span>Glucose and A1C unit conversion, both directions</span></a></li>
+    <li><a href="/guides/what-is-time-in-range/">What is time in range?<span>The CGM metric, how it is calculated, why it matters</span></a></li>
+</ul>
+<h2>Sources</h2>
+<ol class="sources">
+    <li>Nathan DM, et al. <a href="https://doi.org/10.2337/dc08-0545">Translating the A1C assay into estimated average glucose values</a>. <em>Diabetes Care</em> 2008;31(8):1473&ndash;1478.</li>
+    <li>Bergenstal RM, et al. <a href="https://doi.org/10.2337/dc18-1581">Glucose Management Indicator (GMI): A New Term for Estimating A1C From Continuous Glucose Monitoring</a>. <em>Diabetes Care</em> 2018;41(11):2275&ndash;2280.</li>
+</ol>
+<aside class="disclaimer" role="note"><p><strong>Educational information, not medical advice.</strong> This page explains published definitions and consensus targets. It does not tell you how to dose insulin or change treatment, and inRange is a wellness companion, not a medical device. Your targets may differ &mdash; always follow your care plan and talk to your diabetes care team.</p></aside>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><img src="/assets/inrange-wordmark.svg" alt="inRange" class="brand-logo" width="100" height="24" /></div>
+      <nav class="footer-links">
+        <a href="/guides/">Tools &amp; guides</a>
+        <a href="/glossary/">Glossary</a>
+        <a href="/sv/guider/">Svenska</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="mailto:hello@getinrange.ai">Contact</a>
+      </nav>
+      <p class="footer-copy">© 2026 Inopia AB. Made in Stockholm.</p>
+    </div>
+  </footer>
+</body>
+</html>
