@@ -27,7 +27,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Nunito:wght@700;800;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Nunito:wght@700;800;900&amp;display=swap" /></noscript>
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="styles.css" />
@@ -241,6 +242,8 @@
         <a class="btn btn-ghost" href="/mg-dl-to-mmol-l/">mg/dL ↔ mmol/L</a>
         <a class="btn btn-ghost" href="/gmi-calculator/">GMI calculator</a>
         <a class="btn btn-ghost" href="/guides/">All guides →</a>
+        <a class="btn btn-ghost" href="/glossary/">Glossary</a>
+        <a class="btn btn-ghost" href="/sv/guider/" hreflang="sv" lang="sv">På svenska</a>
       </p>
     </section>
 
@@ -266,6 +269,9 @@
         </p>
         <p>
           inRange does not connect to, control or communicate with any medical device.
+        </p>
+        <p>
+          More: <a href="/guides/cgm-data-apple-health-nightscout/">how CGM data reaches apps through Apple Health and Nightscout</a>.
         </p>
       </details>
       <details>
