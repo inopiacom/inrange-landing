@@ -66,6 +66,8 @@ h1, h2, h3, .brand-name {
    instead of widening the page on narrow phones. */
 h1, h2, h3 {
   overflow-wrap: break-word;
+}
+:lang(de) h1, :lang(de) h2, :lang(de) h3 {
   hyphens: auto;
 }
 
