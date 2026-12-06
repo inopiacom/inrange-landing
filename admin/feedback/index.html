@@ -186,6 +186,7 @@
     <span class="pill kindp active" data-kind="">Alla</span>
     <span class="pill kindp" data-kind="bug">🐞 Bug</span>
     <span class="pill kindp" data-kind="feature">💡 Feature</span>
+    <span class="pill kindp" data-kind="user_feedback" title="Answers to the coach's onboarding question (B-0755)">💬 User feedback</span>
     <select id="category" onchange="load()">
       <option value="">Alla kategorier</option>
     </select>
@@ -353,7 +354,15 @@ let items = [], sortKey = "created_at", sortDir = -1, lastIds = new Set(), first
 let pendingId = null;
 
 const $ = id => document.getElementById(id);
-const KIND_ICON = { bug: "🐞", feature: "💡" };
+const KIND_ICON = { bug: "🐞", feature: "💡", user_feedback: "💬" };
+const KIND_LABEL = { bug: "Bug", feature: "Feature", user_feedback: "User feedback" };
+// B-0755: answers to the coach's onboarding question. Not a code request —
+// no layer, no CC kick, no approve (approve relays a build request to Nora).
+const isUserFeedback = i => i.kind === "user_feedback";
+function ctxOf(i) {
+  try { return JSON.parse(i.structured_context || "{}") || {}; } catch { return {}; }
+}
+const RELEVANCE_LABEL = { answer: "Answer", off_topic: "Off topic", unclassified: "Not classified yet" };
 
 function showApp() { $("login").style.display = "none"; $("app").style.display = "block"; }
 function showLogin() {
@@ -477,15 +486,15 @@ function rowEl(i) {
     <td class="check-col"><input type="checkbox" class="row-check" ${checked}
       onclick="event.stopPropagation();toggleSelect('${i.id}',this.checked)" /></td>
     <td title="${i.created_at || ""}">${ago(i.created_at)}</td>
-    <td class="kind">${KIND_ICON[i.kind] || "•"}</td>
+    <td class="kind" title="${escapeAttr(KIND_LABEL[i.kind] || i.kind || "")}">${KIND_ICON[i.kind] || "•"}</td>
     <td class="hide-sm">${i.mode || ""}</td>
     <td class="hide-sm">${i.category || ""}</td>
     <td>${escapeHtml(i.title || "")}</td>
     <td class="hide-sm muted">${maskUser(i.user_id)}</td>
     <td><span class="status s-${i.status}">${i.status}</span></td>
-    <td>${renderLayerBadge(i)}</td>
-    <td>${renderCCStatus(i)}</td>
-    <td>${renderKickBtn(i)}</td>`;
+    <td>${isUserFeedback(i) ? renderRelevance(i) : renderLayerBadge(i)}</td>
+    <td>${isUserFeedback(i) ? "" : renderCCStatus(i)}</td>
+    <td>${isUserFeedback(i) ? "" : renderKickBtn(i)}</td>`;
   tr.onclick = () => toggleDetail(tr, i);
   return tr;
 }
@@ -501,6 +510,7 @@ function toggleDetail(tr, i) {
   const grpLine = grpName
     ? `<h4>Grupp</h4><pre>🔁 ${escapeHtml(grpName)}${i.resolution_status && i.resolution_status !== "open" ? " · " + i.resolution_status : ""}</pre>`
     : "";
+  if (isUserFeedback(i)) { d.innerHTML = userFeedbackDetail(i, ctx, grpLine); tr.after(d); return; }
   d.innerHTML = `<td colspan="11">
     <h4>Beskrivning</h4><pre>${escapeHtml(i.description || "—")}</pre>
     ${i.implementation_proposal ? `<h4>Förslag</h4><pre>${escapeHtml(i.implementation_proposal)}</pre>` : ""}
@@ -515,6 +525,45 @@ function toggleDetail(tr, i) {
       <button class="act" style="background:var(--cream);color:var(--bg)" onclick="event.stopPropagation();openAssign('${i.id}','${escapeAttr(i.title || "")}')">🔁 Tilldela grupp</button>
     </div></td>`;
   tr.after(d);
+}
+
+function renderRelevance(i) {
+  const r = ctxOf(i).relevance || "unclassified";
+  return `<span class="muted" title="Classification of the answer">${escapeHtml(RELEVANCE_LABEL[r] || r)}</span>`;
+}
+
+function userFeedbackDetail(i, ctx, grpLine) {
+  const c = ctxOf(i);
+  const meta = [
+    "Relevance: " + (RELEVANCE_LABEL[c.relevance] || c.relevance || "—"),
+    c.theme ? "Theme: " + c.theme : null,
+    c.language ? "Language: " + c.language : null,
+  ].filter(Boolean).join(" · ");
+  return `<td colspan="11">
+    <h4>Question from the coach</h4><pre>${escapeHtml(c.question || "How could I and the app help you in the best possible way?")}</pre>
+    <h4>User's answer</h4><pre>${escapeHtml(i.description || "—")}</pre>
+    <h4>Classification</h4><pre>${escapeHtml(meta)}</pre>
+    ${i.admin_notes ? `<h4>Admin note</h4><pre>${escapeHtml(i.admin_notes)}</pre>` : ""}
+    ${grpLine}
+    <h4>Chat context</h4><pre>${escapeHtml(ctx)}</pre>
+    <div class="actions">
+      <button class="act b-impl" onclick="event.stopPropagation();markRead('${i.id}')">Mark as read</button>
+      <button class="act" style="background:var(--card);border:1px solid var(--line);color:var(--ink)" onclick="event.stopPropagation();openNote('${i.id}')">Add note</button>
+      <button class="act b-reject" onclick="event.stopPropagation();archiveUserFeedback('${i.id}')">Archive</button>
+    </div></td>`;
+}
+
+// "Read" = status refined, via the plain PATCH (no webhook, no CC).
+async function markRead(id) { await api("/" + id, "PATCH", { status: "refined" }); await load(); }
+async function archiveUserFeedback(id) {
+  await api("/" + id, "PATCH", { status: "rejected", admin_notes: "Archived" });
+  await load();
+}
+async function openNote(id) {
+  const note = prompt("Admin note");
+  if (note === null || !note.trim()) return;
+  await api("/" + id, "PATCH", { admin_notes: note.trim() });
+  await load();
 }
 
 function tryPretty(s) {
