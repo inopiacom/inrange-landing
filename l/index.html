@@ -8,6 +8,17 @@
   <meta name="security-contact" content="security@getinrange.ai" />
   <meta name="robots" content="noindex" />
   <title>Connect on inRange · inRange AI</title>
+  <!-- B-0758: förhandsvisningen i iMessage/WhatsApp/SMS. Sidan är statisk, så
+       texten är generisk; namnet sätts av appens delningsmeddelande. -->
+  <meta property="og:title" content="You're invited to a Cheer Team on inRange" />
+  <meta property="og:description" content="See their wins and cheer them on. Nothing is shared until you approve it. Works on iPhone, Android and in the browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="inRange" />
+  <meta property="og:image" content="https://getinrange.ai/og.png?v=20261117" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="inRange: Make Diabetes More Rewarding." />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="../styles.css" />
   <style>
     .accept-wrap { max-width: 520px; margin: 0 auto; padding: 48px 20px 96px; text-align: center; }
@@ -89,6 +100,12 @@
       <p class="accept-muted" id="dead-body">
         Invitations expire after 72 hours and can only be used once. Ask for a fresh one from the app.
       </p>
+      <!-- B-0758: en väg vidare, inte bara ett nej. -->
+      <ol class="accept-muted" id="dead-next" style="text-align:left;padding-left:20px;">
+        <li id="dead-next-ask">Ask the person who sent it for a new link. In inRange they tap Invite and share it again.</li>
+        <li id="dead-next-already">Already connected? Then you're set — just open inRange.</li>
+      </ol>
+      <a class="step-cta secondary" id="dead-open" href="inrange://friends" style="margin-top:12px;">Open inRange</a>
     </div>
 
     <div id="ios-block">
@@ -142,8 +159,13 @@
     </div>
 
     <div class="step-card hidden" id="other-block">
-      <p style="margin-top:0;"><strong>inRange AI is currently iPhone-only.</strong></p>
-      <p class="accept-muted" id="other-body">Open this link on your iPhone to connect.</p>
+      <!-- B-0758: Android/dator. Följaren behöver ingen iPhone: samma token går
+           att lösa in i webbläsaren eller via Signal/Telegram (f.getinrange.ai/f/).
+           Bara den som ska GODKÄNNA en förfrågan (ägaren) behöver appen. -->
+      <p style="margin-top:0;" id="other-title"><strong>Follow from Android or a computer</strong></p>
+      <p class="accept-muted" id="other-body">No iPhone needed. Follow in your browser, or get updates in Signal or Telegram.</p>
+      <a class="step-cta" id="other-follow" href="#">Continue</a>
+      <p class="accept-muted hidden" id="other-owner-body" style="margin-top:12px;">To answer this request, open the link on your iPhone in the inRange app.</p>
     </div>
 
     <p class="accept-muted footer-note">
@@ -184,7 +206,14 @@
           copy: "Copy code",
           copied: "Copied ✓",
           noToken: "This link is missing its code — ask for a fresh one from the app.",
-          otherBody: "Open this link on your iPhone to connect."
+          otherBody: "No iPhone needed. Follow in your browser, or get updates in Signal or Telegram.",
+          otherTitle: "Follow from Android or a computer",
+          otherFollow: "Continue",
+          otherOwnerBody: "To answer this request, open the link on your iPhone in the inRange app.",
+          deadNextAsk: function (n) { return "Ask " + (n || "the person who sent it") + " for a new link. In inRange they tap Invite and share it again."; },
+          deadNextAlready: "Already connected? Then you're set — just open inRange.",
+          deadOpen: "Open inRange",
+          copiedForInstall: "Invite copied. After installing, come back here and tap step 1 — or paste the invite when the app asks."
         },
         sv: {
           generic: "Koppla ihop er på inRange",
@@ -207,7 +236,14 @@
           copy: "Kopiera kod",
           copied: "Kopierad ✓",
           noToken: "Länken saknar sin kod — be om en ny från appen.",
-          otherBody: "Öppna länken på din iPhone för att koppla ihop er."
+          otherBody: "Ingen iPhone behövs. Följ i webbläsaren, eller få uppdateringar i Signal eller Telegram.",
+          otherTitle: "Följ från Android eller dator",
+          otherFollow: "Fortsätt",
+          otherOwnerBody: "För att svara på förfrågan: öppna länken på din iPhone i inRange-appen.",
+          deadNextAsk: function (n) { return "Be " + (n || "den som skickade den") + " om en ny länk. I inRange trycker hen på Bjud in och delar igen."; },
+          deadNextAlready: "Redan ihopkopplade? Då är allt klart — öppna bara inRange.",
+          deadOpen: "Öppna inRange",
+          copiedForInstall: "Inbjudan kopierad. Kom tillbaka hit efter installationen och tryck på steg 1 — eller klistra in inbjudan när appen frågar."
         }
       };
       var c = sv ? COPY.sv : COPY.en;
@@ -239,6 +275,28 @@
       text("code-help", c.codeHelp);
       text("no-token-msg", c.noToken);
       text("other-body", c.otherBody);
+      text("other-title", c.otherTitle);
+      text("other-follow", c.otherFollow);
+      text("other-owner-body", c.otherOwnerBody);
+      text("dead-next-ask", c.deadNextAsk(""));
+      text("dead-next-already", c.deadNextAlready);
+      text("dead-open", c.deadOpen);
+      // B-0758: Android/dator går vidare till landningen med webbläsar-,
+      // Signal- och Telegram-vägen. Den läser care links sedan B-0758.
+      document.getElementById("other-follow").href =
+        "https://f.getinrange.ai/f/" + encodeURIComponent(token);
+      if (!token) { document.getElementById("other-follow").classList.add("hidden"); }
+      // B-0758: den som installerar tappar annars inbjudan på vägen. Kopiera
+      // den vid trycket (en användargest, så Safari tillåter det) så att den
+      // går att klistra in i appen efteråt.
+      var badge = document.getElementById("store-badge");
+      if (badge && token && navigator.clipboard) {
+        badge.addEventListener("click", function () {
+          navigator.clipboard.writeText(window.location.href).catch(function () {});
+          var note = document.getElementById("expiry");
+          if (note) { note.textContent = c.copiedForInstall; note.classList.remove("hidden"); }
+        });
+      }
 
       var copyBtn = document.getElementById("copy-btn");
       copyBtn.textContent = c.copy;
@@ -281,12 +339,23 @@
         .then(function (data) {
           if (!data) { return; }
           if (data.dead) {
+            // Inte "inrange://l/" här: länken är död, så appen ska öppnas där
+            // kopplingarna bor, inte på en samtyckesskärm som bara säger nej.
             document.getElementById("dead-block").classList.remove("hidden");
+            if (!isiOS) { document.getElementById("dead-open").classList.add("hidden"); }
             document.getElementById("ios-block").classList.add("hidden");
             document.getElementById("other-block").classList.add("hidden");
             return;
           }
           var name = data.creator_display_name;
+          if (data.direction === "follower_asks") {
+            // En förfrågan besvaras av ägaren, i appen. Webbläsarvägen gäller
+            // bara den som ska FÖLJA.
+            document.getElementById("other-follow").classList.add("hidden");
+            document.getElementById("other-body").classList.add("hidden");
+            document.getElementById("other-owner-body").classList.remove("hidden");
+            text("other-title", sv ? "Svara i inRange på din iPhone" : "Answer in inRange on your iPhone");
+          }
           if (name) {
             if (data.direction === "follower_asks") {
               text("headline", c.asksTitle(name));
