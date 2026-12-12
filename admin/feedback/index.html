@@ -43,6 +43,11 @@
   tr.row { cursor: pointer; }
   tr.row:hover td { background: #1c2621; }
   .kind { font-size: 18px; }
+  /* B-0812: source of a row (app vs Reply CRM e-mail) */
+  .src-badge { display: inline-block; font-size: 11px; padding: 1px 7px; margin-left: 6px; border-radius: 999px;
+               border: 1px solid var(--line); color: var(--muted); white-space: nowrap; vertical-align: middle; }
+  .src-badge.crm { color: var(--bg); background: var(--amber); border-color: var(--amber); font-weight: 600; }
+  .crm-quote { border-left: 3px solid var(--amber); padding-left: 10px; }
   .status { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
   .s-open { color: var(--blue); border-color: var(--blue); }
   .s-refined { color: var(--cream); border-color: var(--cream); }
@@ -186,7 +191,12 @@
     <span class="pill kindp active" data-kind="">Alla</span>
     <span class="pill kindp" data-kind="bug">🐞 Bug</span>
     <span class="pill kindp" data-kind="feature">💡 Feature</span>
+    <span class="pill kindp" data-kind="change" title="Change to something that exists (mostly from Reply CRM e-mail)">🔧 Change</span>
     <span class="pill kindp" data-kind="user_feedback" title="Answers to the coach's onboarding question (B-0755)">💬 User feedback</span>
+    <span style="width:8px"></span>
+    <span class="pill sourcep active" data-source="">All sources</span>
+    <span class="pill sourcep" data-source="app" title="From the app: coach, onboarding question, self-heal">📱 App</span>
+    <span class="pill sourcep" data-source="reply_crm_email" title="Feature requests, change proposals and bug reports in e-mail replies from CRM contacts (reply.getinrange.ai)">✉️ Reply CRM e-mail</span>
     <select id="category" onchange="load()">
       <option value="">Alla kategorier</option>
     </select>
@@ -354,8 +364,16 @@ let items = [], sortKey = "created_at", sortDir = -1, lastIds = new Set(), first
 let pendingId = null;
 
 const $ = id => document.getElementById(id);
-const KIND_ICON = { bug: "🐞", feature: "💡", user_feedback: "💬" };
-const KIND_LABEL = { bug: "Bug", feature: "Feature", user_feedback: "User feedback" };
+const KIND_ICON = { bug: "🐞", feature: "💡", change: "🔧", user_feedback: "💬" };
+const KIND_LABEL = { bug: "Bug", feature: "Feature", change: "Change", user_feedback: "User feedback" };
+// B-0812: rows written by the reply server from CRM contacts' e-mail replies.
+// The contact has no inRange account; the row links back to the thread in the CRM.
+const SOURCE_LABEL = { app: "App", reply_crm_email: "Reply CRM e-mail" };
+const isCrmMail = i => i.source === "reply_crm_email";
+function crmUrl(c) {
+  const u = String(c.crm_url || "");
+  return /^https:\/\/reply\.getinrange\.ai\/crm#c=[a-f0-9]{10}$/.test(u) ? u : "";
+}
 // B-0755: answers to the coach's onboarding question. Not a code request —
 // no layer, no CC kick, no approve (approve relays a build request to Nora).
 const isUserFeedback = i => i.kind === "user_feedback";
@@ -431,6 +449,7 @@ async function load() {
     const data = await api("/list", "POST", {
       status: activeFilter("statusp", "status") || null,
       kind: activeFilter("kindp", "kind") || null,
+      source: activeFilter("sourcep", "source") || null,
       category: $("category").value || null,
       limit: 200,
     });
@@ -489,8 +508,8 @@ function rowEl(i) {
     <td class="kind" title="${escapeAttr(KIND_LABEL[i.kind] || i.kind || "")}">${KIND_ICON[i.kind] || "•"}</td>
     <td class="hide-sm">${i.mode || ""}</td>
     <td class="hide-sm">${i.category || ""}</td>
-    <td>${escapeHtml(i.title || "")}</td>
-    <td class="hide-sm muted">${maskUser(i.user_id)}</td>
+    <td>${escapeHtml(i.title || "")}${isCrmMail(i) ? ` <span class="src-badge crm" title="Source">✉️ ${SOURCE_LABEL.reply_crm_email}</span>` : ""}</td>
+    <td class="hide-sm muted">${isCrmMail(i) ? escapeHtml(crmWho(ctxOf(i))) : maskUser(i.user_id)}</td>
     <td><span class="status s-${i.status}">${i.status}</span></td>
     <td>${isUserFeedback(i) ? renderRelevance(i) : renderLayerBadge(i)}</td>
     <td>${isUserFeedback(i) ? "" : renderCCStatus(i)}</td>
@@ -512,12 +531,12 @@ function toggleDetail(tr, i) {
     : "";
   if (isUserFeedback(i)) { d.innerHTML = userFeedbackDetail(i, ctx, grpLine); tr.after(d); return; }
   d.innerHTML = `<td colspan="11">
-    <h4>Beskrivning</h4><pre>${escapeHtml(i.description || "—")}</pre>
+    ${isCrmMail(i) ? crmMailDetail(i) : `<h4>Beskrivning</h4><pre>${escapeHtml(i.description || "—")}</pre>`}
     ${i.implementation_proposal ? `<h4>Förslag</h4><pre>${escapeHtml(i.implementation_proposal)}</pre>` : ""}
     ${i.reproduction_steps ? `<h4>Reproduktion</h4><pre>${escapeHtml(i.reproduction_steps)}</pre>` : ""}
     ${i.admin_notes ? `<h4>Admin-anteckning</h4><pre>${escapeHtml(i.admin_notes)}</pre>` : ""}
     ${grpLine}
-    <h4>Chat-kontext</h4><pre>${escapeHtml(ctx)}</pre>
+    ${isCrmMail(i) ? "" : `<h4>Chat-kontext</h4><pre>${escapeHtml(ctx)}</pre>`}
     <div class="actions">
       <button class="act b-approve" onclick="event.stopPropagation();approve('${i.id}')">Godkänn</button>
       <button class="act b-reject" onclick="event.stopPropagation();openReject('${i.id}')">Avvisa</button>
@@ -525,6 +544,23 @@ function toggleDetail(tr, i) {
       <button class="act" style="background:var(--cream);color:var(--bg)" onclick="event.stopPropagation();openAssign('${i.id}','${escapeAttr(i.title || "")}')">🔁 Tilldela grupp</button>
     </div></td>`;
   tr.after(d);
+}
+
+function crmWho(c) {
+  return [c.contact_name, c.contact_org].filter(Boolean).join(" · ") || "CRM contact";
+}
+
+// B-0812: detail of a row from a CRM contact's e-mail reply.
+function crmMailDetail(i) {
+  const c = ctxOf(i);
+  const url = crmUrl(c);
+  const when = c.received_at ? new Date(c.received_at).toLocaleString("sv-SE") : "—";
+  return `<h4>Source</h4><pre>✉️ ${SOURCE_LABEL.reply_crm_email} · ${escapeHtml(KIND_LABEL[i.kind] || i.kind)}</pre>
+    <h4>Summary</h4><pre>${escapeHtml(c.summary || i.title || "—")}</pre>
+    ${c.quote ? `<h4>Quote from the e-mail</h4><pre class="crm-quote">${escapeHtml(c.quote)}</pre>` : ""}
+    <h4>Contact</h4><pre>${escapeHtml(crmWho(c))}${c.contact_type ? " (" + escapeHtml(c.contact_type) + ")" : ""}
+Received: ${escapeHtml(when)}${c.subject ? "\nSubject: " + escapeHtml(c.subject) : ""}</pre>
+    ${url ? `<p><a class="crm-link" href="${escapeAttr(url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open contact and thread in the CRM ↗</a></p>` : ""}`;
 }
 
 function renderRelevance(i) {
@@ -596,6 +632,10 @@ document.querySelectorAll(".statusp").forEach(p => p.onclick = () => {
 });
 document.querySelectorAll(".kindp").forEach(p => p.onclick = () => {
   document.querySelectorAll(".kindp").forEach(x => x.classList.remove("active"));
+  p.classList.add("active"); load();
+});
+document.querySelectorAll(".sourcep").forEach(p => p.onclick = () => {
+  document.querySelectorAll(".sourcep").forEach(x => x.classList.remove("active"));
   p.classList.add("active"); load();
 });
 document.querySelectorAll("th[data-sort]").forEach(th => th.onclick = () => {
