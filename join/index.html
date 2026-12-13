@@ -36,12 +36,12 @@
 
     <!-- B-0817: den som tar emot /join ska bli ÄGARE (har diabetes) och behöver
          appen, som än så länge bara finns för iPhone. Ärligt, och med den väg som
-         faktiskt finns: att FÖLJA någon annan går via Signal eller Telegram (ett
-         webbläsarkonto kräver en kopplad chattkanal, kanalgrinden 2026-09-20). -->
+         faktiskt finns: att FÖLJA någon annan går direkt i webbläsaren (B-0832,
+         Jonas 2026-12-13: PWA:n är fullvärdig följarväg), Signal/Telegram tillval. -->
     <div class="noiphone-card hidden" id="noiphone-block">
       <p><strong id="noiphone-title">No iPhone?</strong></p>
       <p class="join-muted" id="noiphone-body">inRange is iPhone-only for now, so you'll need an iPhone to share your values. Open this link on an iPhone when you have one.</p>
-      <p class="join-muted" id="noiphone-follow">Want to follow someone who uses inRange instead? Ask them to send you an invite link from the app – following works via Signal or Telegram on Android or a computer.</p>
+      <p class="join-muted" id="noiphone-follow">Want to follow someone who uses inRange instead? Ask them to send you an invite link from the app – you can follow right in your browser on Android or a computer. Telegram works too.</p>
     </div>
 
     <div class="join-card">
@@ -65,6 +65,7 @@
   </main>
 
   <script src="/appstore.js"></script>
+  <script src="/signal-switch.js"></script>
   <script>
     (function () {
       var API = "https://inrange-api.fly.dev";
@@ -90,7 +91,8 @@
           cta: "Get inRange on the App Store",
           noTitle: "No iPhone?",
           noBody: function (n) { return "inRange is iPhone-only for now, so you'll need an iPhone to share your values" + (n ? " with " + n : "") + ". Open this link on an iPhone when you have one."; },
-          noFollow: "Want to follow someone who uses inRange instead? Ask them to send you an invite link from the app – following works via Signal or Telegram on Android or a computer.",
+          noFollow: "Want to follow someone who uses inRange instead? Ask them to send you an invite link from the app – you can follow right in your browser on Android or a computer. Telegram works too.",
+          noFollowSignal: "Want to follow someone who uses inRange instead? Ask them to send you an invite link from the app – you can follow right in your browser on Android or a computer. Signal and Telegram work too.",
           steps: [
             "Download inRange from the App Store.",
             "Open the app and sign in with Apple.",
@@ -105,7 +107,8 @@
           cta: "Hämta inRange i App Store",
           noTitle: "Ingen iPhone?",
           noBody: function (n) { return "inRange finns än så länge bara för iPhone, så du behöver en iPhone för att dela dina värden" + (n ? " med " + n : "") + ". Öppna länken på en iPhone när du har en."; },
-          noFollow: "Vill du hellre följa någon som använder inRange? Be hen skicka en inbjudningslänk från appen – att följa fungerar via Signal eller Telegram på Android eller dator.",
+          noFollow: "Vill du hellre följa någon som använder inRange? Be hen skicka en inbjudningslänk från appen – du kan följa direkt i webbläsaren på Android eller dator. Telegram går också.",
+          noFollowSignal: "Vill du hellre följa någon som använder inRange? Be hen skicka en inbjudningslänk från appen – du kan följa direkt i webbläsaren på Android eller dator. Signal och Telegram går också.",
           steps: [
             "Ladda ner inRange från App Store.",
             "Öppna appen och logga in med Apple.",
@@ -134,6 +137,7 @@
       document.getElementById("noiphone-title").textContent = c.noTitle;
       document.getElementById("noiphone-body").textContent = c.noBody("");
       document.getElementById("noiphone-follow").textContent = c.noFollow;
+      if (window.inrangeSignalText) { window.inrangeSignalText("noiphone-follow", c.noFollowSignal); }  // B-0840
       if (!isiOS) { document.getElementById("noiphone-block").classList.remove("hidden"); }
       var stepsEl = document.getElementById("steps");
       stepsEl.innerHTML = "";
