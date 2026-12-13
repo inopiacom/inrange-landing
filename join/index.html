@@ -36,11 +36,12 @@
 
     <!-- B-0817: den som tar emot /join ska bli ÄGARE (har diabetes) och behöver
          appen, som än så länge bara finns för iPhone. Ärligt, och med den väg som
-         faktiskt finns: att FÖLJA någon annan går i webbläsaren, Signal eller Telegram. -->
+         faktiskt finns: att FÖLJA någon annan går via Signal eller Telegram (ett
+         webbläsarkonto kräver en kopplad chattkanal, kanalgrinden 2026-09-20). -->
     <div class="noiphone-card hidden" id="noiphone-block">
       <p><strong id="noiphone-title">No iPhone?</strong></p>
       <p class="join-muted" id="noiphone-body">inRange is iPhone-only for now, so you'll need an iPhone to share your values. Open this link on an iPhone when you have one.</p>
-      <p class="join-muted" id="noiphone-follow">Want to follow someone who uses inRange instead? Ask them to send you an invite link from the app – that works in any browser, and in Signal or Telegram.</p>
+      <p class="join-muted" id="noiphone-follow">Want to follow someone who uses inRange instead? Ask them to send you an invite link from the app – following works via Signal or Telegram on Android or a computer.</p>
     </div>
 
     <div class="join-card">
@@ -89,7 +90,7 @@
           cta: "Get inRange on the App Store",
           noTitle: "No iPhone?",
           noBody: function (n) { return "inRange is iPhone-only for now, so you'll need an iPhone to share your values" + (n ? " with " + n : "") + ". Open this link on an iPhone when you have one."; },
-          noFollow: "Want to follow someone who uses inRange instead? Ask them to send you an invite link from the app – that works in any browser, and in Signal or Telegram.",
+          noFollow: "Want to follow someone who uses inRange instead? Ask them to send you an invite link from the app – following works via Signal or Telegram on Android or a computer.",
           steps: [
             "Download inRange from the App Store.",
             "Open the app and sign in with Apple.",
@@ -104,7 +105,7 @@
           cta: "Hämta inRange i App Store",
           noTitle: "Ingen iPhone?",
           noBody: function (n) { return "inRange finns än så länge bara för iPhone, så du behöver en iPhone för att dela dina värden" + (n ? " med " + n : "") + ". Öppna länken på en iPhone när du har en."; },
-          noFollow: "Vill du hellre följa någon som använder inRange? Be hen skicka en inbjudningslänk från appen – den fungerar i vilken webbläsare som helst, och i Signal eller Telegram.",
+          noFollow: "Vill du hellre följa någon som använder inRange? Be hen skicka en inbjudningslänk från appen – att följa fungerar via Signal eller Telegram på Android eller dator.",
           steps: [
             "Ladda ner inRange från App Store.",
             "Öppna appen och logga in med Apple.",
