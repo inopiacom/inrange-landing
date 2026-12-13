@@ -165,7 +165,7 @@
       <p style="margin-top:0;" id="other-title"><strong>Follow from Android or a computer</strong></p>
       <p class="accept-muted" id="other-body">No iPhone needed. Follow in your browser, or get updates in Signal or Telegram.</p>
       <a class="step-cta" id="other-follow" href="#">Continue</a>
-      <p class="accept-muted hidden" id="other-owner-body" style="margin-top:12px;">To answer this request, open the link on your iPhone in the inRange app.</p>
+      <p class="accept-muted hidden" id="other-owner-body" style="margin-top:12px;">inRange is iPhone-only for now. To answer this request, open the link on an iPhone with the inRange app.</p>
     </div>
 
     <p class="accept-muted footer-note">
@@ -179,7 +179,8 @@
       var API = "https://inrange-api.fly.dev";
       var params = new URLSearchParams(window.location.search);
       var token = params.get("token") || "";
-      var isiOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+      var isiOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); // B-0817: iPadOS med skrivbords-UA
 
       var sv = (navigator.language || "en").toLowerCase().indexOf("sv") === 0;
       var COPY = {
@@ -209,7 +210,8 @@
           otherBody: "No iPhone needed. Follow in your browser, or get updates in Signal or Telegram.",
           otherTitle: "Follow from Android or a computer",
           otherFollow: "Continue",
-          otherOwnerBody: "To answer this request, open the link on your iPhone in the inRange app.",
+          otherOwnerBody: "inRange is iPhone-only for now. To answer this request, open the link on an iPhone with the inRange app.",
+          otherOwnerTitle: "Answering needs an iPhone",
           deadNextAsk: function (n) { return "Ask " + (n || "the person who sent it") + " for a new link. In inRange they tap Invite and share it again."; },
           deadNextAlready: "Already connected? Then you're set — just open inRange.",
           deadOpen: "Open inRange",
@@ -239,7 +241,8 @@
           otherBody: "Ingen iPhone behövs. Följ i webbläsaren, eller få uppdateringar i Signal eller Telegram.",
           otherTitle: "Följ från Android eller dator",
           otherFollow: "Fortsätt",
-          otherOwnerBody: "För att svara på förfrågan: öppna länken på din iPhone i inRange-appen.",
+          otherOwnerBody: "inRange finns än så länge bara för iPhone. För att svara på förfrågan: öppna länken på en iPhone med inRange-appen.",
+          otherOwnerTitle: "Att svara kräver en iPhone",
           deadNextAsk: function (n) { return "Be " + (n || "den som skickade den") + " om en ny länk. I inRange trycker hen på Bjud in och delar igen."; },
           deadNextAlready: "Redan ihopkopplade? Då är allt klart — öppna bara inRange.",
           deadOpen: "Öppna inRange",
@@ -354,7 +357,8 @@
             document.getElementById("other-follow").classList.add("hidden");
             document.getElementById("other-body").classList.add("hidden");
             document.getElementById("other-owner-body").classList.remove("hidden");
-            text("other-title", sv ? "Svara i inRange på din iPhone" : "Answer in inRange on your iPhone");
+            // B-0817: besökaren här har ingen iPhone framför sig — "din iPhone" vore fel.
+            text("other-title", c.otherOwnerTitle);
           }
           if (name) {
             if (data.direction === "follower_asks") {

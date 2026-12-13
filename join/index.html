@@ -19,6 +19,11 @@
     .join-muted { color: var(--fg-1); font-size: 14px; line-height: 1.5; }
     .join-steps { text-align: left; color: var(--fg-1); font-size: 14px; line-height: 1.7; margin: 8px 0 0; padding-left: 20px; }
     .hidden { display: none; }
+    /* B-0817: rutan för den som inte har iPhone. Visas överst för Android/dator. */
+    .noiphone-card { background: var(--card-bg); border: 1px solid var(--teal-mid);
+                     border-radius: 20px; padding: 22px 22px; margin-top: 24px; text-align: left; }
+    .noiphone-card p { margin: 0 0 10px; }
+    .noiphone-card p:last-child { margin-bottom: 0; }
   </style>
 </head>
 <body>
@@ -28,6 +33,15 @@
     <p class="join-muted" id="subhead">
       Someone who cares about you wants to help support your diabetes with inRange.
     </p>
+
+    <!-- B-0817: den som tar emot /join ska bli ÄGARE (har diabetes) och behöver
+         appen, som än så länge bara finns för iPhone. Ärligt, och med den väg som
+         faktiskt finns: att FÖLJA någon annan går i webbläsaren, Signal eller Telegram. -->
+    <div class="noiphone-card hidden" id="noiphone-block">
+      <p><strong id="noiphone-title">No iPhone?</strong></p>
+      <p class="join-muted" id="noiphone-body">inRange is iPhone-only for now, so you'll need an iPhone to share your values. Open this link on an iPhone when you have one.</p>
+      <p class="join-muted" id="noiphone-follow">Want to follow someone who uses inRange instead? Ask them to send you an invite link from the app – that works in any browser, and in Signal or Telegram.</p>
+    </div>
 
     <div class="join-card">
       <p style="margin-top:0;" id="explainer">
@@ -73,6 +87,9 @@
           sub: "Someone who cares about you wants to help support your diabetes with inRange.",
           explainer: "inRange is a gamified diabetes companion — with fun challenges, a friendly AI coach and support from the people who care about you.",
           cta: "Get inRange on the App Store",
+          noTitle: "No iPhone?",
+          noBody: function (n) { return "inRange is iPhone-only for now, so you'll need an iPhone to share your values" + (n ? " with " + n : "") + ". Open this link on an iPhone when you have one."; },
+          noFollow: "Want to follow someone who uses inRange instead? Ask them to send you an invite link from the app – that works in any browser, and in Signal or Telegram.",
           steps: [
             "Download inRange from the App Store.",
             "Open the app and sign in with Apple.",
@@ -85,6 +102,9 @@
           sub: "Någon som bryr sig om dig vill hjälpa till med din diabetes via inRange.",
           explainer: "inRange är en gamifierad diabeteskompanjon — med roliga utmaningar, en varm AI-coach och stöd från dem som bryr sig om dig.",
           cta: "Hämta inRange i App Store",
+          noTitle: "Ingen iPhone?",
+          noBody: function (n) { return "inRange finns än så länge bara för iPhone, så du behöver en iPhone för att dela dina värden" + (n ? " med " + n : "") + ". Öppna länken på en iPhone när du har en."; },
+          noFollow: "Vill du hellre följa någon som använder inRange? Be hen skicka en inbjudningslänk från appen – den fungerar i vilken webbläsare som helst, och i Signal eller Telegram.",
           steps: [
             "Ladda ner inRange från App Store.",
             "Öppna appen och logga in med Apple.",
@@ -105,6 +125,15 @@
       }
       document.getElementById("install-cta").textContent = c.cta;
       document.getElementById("install-cta").href = (STORE && !STORE.live) ? TESTFLIGHT : (STORE ? STORE.link("invite-join") : "https://apps.apple.com/app/id6788735095?pt=1622438&ct=invite-join&mt=8");
+      // B-0817: Android/dator får rutan överst. iPad räknas som iOS; en iPad med
+      // skrivbords-UA (MacIntel + pekskärm) likaså, så den inte får fel råd.
+      var ua = navigator.userAgent || "";
+      var isiOS = /iPhone|iPad|iPod/.test(ua) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      document.getElementById("noiphone-title").textContent = c.noTitle;
+      document.getElementById("noiphone-body").textContent = c.noBody("");
+      document.getElementById("noiphone-follow").textContent = c.noFollow;
+      if (!isiOS) { document.getElementById("noiphone-block").classList.remove("hidden"); }
       var stepsEl = document.getElementById("steps");
       stepsEl.innerHTML = "";
       c.steps.forEach(function (s) {
@@ -122,6 +151,7 @@
           .then(function (data) {
             if (data && data.follower_name) {
               document.getElementById("headline").textContent = c.title(data.follower_name);
+              document.getElementById("noiphone-body").textContent = c.noBody(data.follower_name);
             }
           })
           .catch(function () { /* keep generic copy */ });
