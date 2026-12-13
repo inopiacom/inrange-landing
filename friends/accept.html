@@ -119,9 +119,14 @@
       </details>
     </div>
 
+    <!-- B-0817: förut "iPhone-only" — en återvändsgränd. Vän-inbjudans token
+         löses in på f.getinrange.ai/f/ (webbläsare, Signal, Telegram); mätt i
+         prod 2026-12-13 med en riktig QA-inbjudan. -->
     <div class="step-card hidden" id="other-block">
-      <p style="margin-top:0;"><strong>inRange AI is currently iPhone-only.</strong></p>
-      <p class="accept-muted">Open this link on your iPhone to accept the invitation.</p>
+      <p style="margin-top:0;" id="other-title"><strong>Follow from Android or a computer</strong></p>
+      <p class="accept-muted" id="other-body">No iPhone needed. Follow in your browser, or get updates in Signal or Telegram.</p>
+      <a class="step-cta" id="other-follow" href="#">Continue</a>
+      <p class="accept-muted hidden" id="other-no-token" style="margin-top:12px;">This link is missing its invite code — ask your friend to send a fresh one from the app.</p>
     </div>
 
     <p class="accept-muted footer-note">
@@ -134,7 +139,8 @@
     (function () {
       var params = new URLSearchParams(window.location.search);
       var token = params.get("token") || "";
-      var isiOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+      var isiOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); // B-0817: iPadOS med skrivbords-UA
 
       var STORE = window.INRANGE_APPSTORE;
       if (STORE && STORE.live) {
@@ -156,6 +162,21 @@
       if (!isiOS) {
         document.getElementById("ios-block").classList.add("hidden");
         document.getElementById("other-block").classList.remove("hidden");
+        var svOther = (navigator.language || "en").toLowerCase().indexOf("sv") === 0;
+        if (svOther) {
+          document.documentElement.lang = "sv";
+          document.getElementById("other-title").innerHTML = "<strong>Följ från Android eller dator</strong>";
+          document.getElementById("other-body").textContent = "Ingen iPhone behövs. Följ i webbläsaren, eller få uppdateringar i Signal eller Telegram.";
+          document.getElementById("other-follow").textContent = "Fortsätt";
+          document.getElementById("other-no-token").textContent = "Länken saknar sin kod — be din vän skicka en ny från appen.";
+        }
+        if (token) {
+          document.getElementById("other-follow").href =
+            "https://f.getinrange.ai/f/" + encodeURIComponent(token);
+        } else {
+          document.getElementById("other-follow").classList.add("hidden");
+          document.getElementById("other-no-token").classList.remove("hidden");
+        }
       } else {
         document.getElementById("open-app").href =
           "inrange://friends/accept?token=" + encodeURIComponent(token);
