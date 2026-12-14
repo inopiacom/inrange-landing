@@ -71,8 +71,8 @@
 <body>
   <main class="accept-wrap">
     <div class="accept-glyph"><img src="../assets/inrange-wordmark.svg" alt="inRange AI" /></div>
-    <h1 style="margin-top:12px;">You're invited</h1>
-    <p class="accept-lead">
+    <h1 style="margin-top:12px;" id="t-h1">You're invited</h1>
+    <p class="accept-lead" id="t-lead">
       Someone wants you on their <strong>inRange Cheer Team</strong> — you'll see their milestones and can cheer them on.
     </p>
 
@@ -81,7 +81,7 @@
       <section class="step-card primary" id="install-card">
         <div>
           <span class="step-num">1</span>
-          <span class="step-title">Install the inRange app</span>
+          <span class="step-title" id="t-step1">Install the inRange app</span>
         </div>
         <p class="step-body">
           <span id="install-body">Download it from the App Store. Tap the button below and sign in with your Apple ID.</span>
@@ -96,21 +96,21 @@
       <section class="step-card" id="open-card">
         <div>
           <span class="step-num">2</span>
-          <span class="step-title">Open the invite in inRange</span>
+          <span class="step-title" id="t-step2">Open the invite in inRange</span>
         </div>
         <p class="step-body">
-          After installing, come back and tap the button below. It opens the app with your invite loaded.
-          <br /><span class="accept-muted">Already have inRange? Tap it now to skip step 1.</span>
+          <span id="t-step2-body">After installing, come back and tap the button below. It opens the app with your invite loaded.</span>
+          <br /><span class="accept-muted" id="t-step2-muted">Already have inRange? Tap it now to skip step 1.</span>
         </p>
         <a class="step-cta secondary" id="open-app" href="#">Open in inRange</a>
       </section>
 
       <!-- Fallback: manual code entry. -->
       <details class="code-block" id="code-block">
-        <summary class="accept-muted" style="cursor:pointer;">Trouble opening the link? Use the invite code manually</summary>
+        <summary class="accept-muted" style="cursor:pointer;" id="t-code-summary">Trouble opening the link? Use the invite code manually</summary>
         <div class="code-line" id="token-display">—</div>
         <button class="copy-btn" id="copy-btn">Copy code</button>
-        <p class="accept-muted" style="margin-top:10px;">
+        <p class="accept-muted" style="margin-top:10px;" id="t-code-hint">
           Paste in the app under <strong>Friends → "Have an invite code?"</strong>.
         </p>
         <p class="accept-muted" id="no-token-msg" style="display:none;">
@@ -131,7 +131,7 @@
     </div>
 
     <p class="accept-muted footer-note">
-      <a href="../" style="color:var(--teal-mid);">getinrange.ai</a> · inRange is a wellness companion, not a medical device.
+      <a href="../" style="color:var(--teal-mid);">getinrange.ai</a> · <span id="t-footer">inRange is a wellness companion, not a medical device.</span>
     </p>
   </main>
 
@@ -144,10 +144,165 @@
       var isiOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); // B-0817: iPadOS med skrivbords-UA
 
+      // B-0829 (Jonas 2026-12-14): hela sidan på appens sex språk. Förut var
+      // bara Android-rutan översatt, och bara till svenska. Första språket i
+      // webbläsarens lista som vi har vinner; annars engelska (HTML:en ovan).
+      var T = {
+        en: {
+          title: "Accept your invitation · inRange AI",
+          h1: "You're invited",
+          lead: "Someone wants you on their <strong>inRange Cheer Team</strong> — you'll see their milestones and can cheer them on.",
+          step1: "Install the inRange app",
+          install: "Download it from the App Store. Tap the button below and sign in with your Apple ID.",
+          step2: "Open the invite in inRange",
+          step2Body: "After installing, come back and tap the button below. It opens the app with your invite loaded.",
+          step2Muted: "Already have inRange? Tap it now to skip step 1.",
+          open: "Open in inRange",
+          codeSummary: "Trouble opening the link? Use the invite code manually",
+          codeHint: "Paste in the app under <strong>Friends → “Have an invite code?”</strong>.",
+          copy: "Copy code", copied: "Copied ✓",
+          noToken: "This link is missing its invite code — ask your friend to send a fresh one from the app.",
+          otherTitle: "Follow from Android or a computer",
+          otherBody: "No iPhone needed. Follow right in your browser: see the curve, cheer and get notifications. Telegram works too, if you prefer.",
+          otherBodySignal: "No iPhone needed. Follow right in your browser: see the curve, cheer and get notifications. Signal and Telegram work too, if you prefer.",
+          cont: "Continue",
+          footer: "inRange is a wellness companion, not a medical device."
+        },
+        sv: {
+          title: "Tacka ja till inbjudan · inRange AI",
+          h1: "Du är inbjuden",
+          lead: "Någon vill ha dig i sitt <strong>heja-gäng i inRange</strong> — du ser milstolparna och kan heja på.",
+          step1: "Installera inRange-appen",
+          install: "Hämta den i App Store. Tryck på knappen nedan och logga in med ditt Apple-ID.",
+          step2: "Öppna inbjudan i inRange",
+          step2Body: "Kom tillbaka hit när appen är installerad och tryck på knappen nedan. Den öppnar appen med inbjudan inläst.",
+          step2Muted: "Har du redan inRange? Tryck nu och hoppa över steg 1.",
+          open: "Öppna i inRange",
+          codeSummary: "Går länken inte att öppna? Använd inbjudningskoden för hand",
+          codeHint: "Klistra in den i appen under <strong>Vänner → ”Har du en inbjudningskod?”</strong>.",
+          copy: "Kopiera koden", copied: "Kopierad ✓",
+          noToken: "Länken saknar sin kod — be din vän skicka en ny från appen.",
+          otherTitle: "Följ från Android eller dator",
+          otherBody: "Ingen iPhone behövs. Följ direkt i webbläsaren: se kurvan, heja och få notiser. Telegram går också, om du hellre vill.",
+          otherBodySignal: "Ingen iPhone behövs. Följ direkt i webbläsaren: se kurvan, heja och få notiser. Signal och Telegram går också, om du hellre vill.",
+          cont: "Fortsätt",
+          footer: "inRange är en välmåendekompis, inte en medicinteknisk produkt."
+        },
+        es: {
+          title: "Acepta tu invitación · inRange AI",
+          h1: "Te han invitado",
+          lead: "Alguien te quiere en su <strong>equipo de ánimo de inRange</strong>: verás sus logros y podrás animarle.",
+          step1: "Instala la app inRange",
+          install: "Descárgala en la App Store. Toca el botón de abajo e inicia sesión con tu ID de Apple.",
+          step2: "Abre la invitación en inRange",
+          step2Body: "Cuando la tengas instalada, vuelve aquí y toca el botón de abajo. Abre la app con tu invitación cargada.",
+          step2Muted: "¿Ya tienes inRange? Tócalo ahora y sáltate el paso 1.",
+          open: "Abrir en inRange",
+          codeSummary: "¿No se abre el enlace? Usa el código de invitación a mano",
+          codeHint: "Pégalo en la app en <strong>Amigos → “¿Tienes un código de invitación?”</strong>.",
+          copy: "Copiar código", copied: "Copiado ✓",
+          noToken: "A este enlace le falta el código: pide a tu amigo que te envíe uno nuevo desde la app.",
+          otherTitle: "Sigue desde Android o un ordenador",
+          otherBody: "No necesitas iPhone. Sigue directamente en el navegador: ve la curva, anima y recibe avisos. Telegram también sirve, si lo prefieres.",
+          otherBodySignal: "No necesitas iPhone. Sigue directamente en el navegador: ve la curva, anima y recibe avisos. Signal y Telegram también sirven, si lo prefieres.",
+          cont: "Continuar",
+          footer: "inRange es un compañero de bienestar, no un dispositivo médico."
+        },
+        de: {
+          title: "Einladung annehmen · inRange AI",
+          h1: "Du bist eingeladen",
+          lead: "Jemand möchte dich in seinem <strong>inRange-Anfeuer-Team</strong> — du siehst die Meilensteine und kannst anfeuern.",
+          step1: "Installiere die inRange-App",
+          install: "Lade sie im App Store. Tippe unten auf den Button und melde dich mit deiner Apple-ID an.",
+          step2: "Öffne die Einladung in inRange",
+          step2Body: "Komm nach der Installation hierher zurück und tippe unten auf den Button. Er öffnet die App mit deiner Einladung.",
+          step2Muted: "inRange schon installiert? Tippe jetzt und überspringe Schritt 1.",
+          open: "In inRange öffnen",
+          codeSummary: "Link lässt sich nicht öffnen? Nutze den Einladungscode von Hand",
+          codeHint: "Füge ihn in der App unter <strong>Freunde → „Hast du einen Einladungscode?“</strong> ein.",
+          copy: "Code kopieren", copied: "Kopiert ✓",
+          noToken: "Diesem Link fehlt der Code — bitte deine Freundin oder deinen Freund um einen neuen aus der App.",
+          otherTitle: "Folge von Android oder vom Computer aus",
+          otherBody: "Kein iPhone nötig. Folge direkt im Browser: Verlauf sehen, anfeuern und Benachrichtigungen bekommen. Telegram geht auch, wenn du willst.",
+          otherBodySignal: "Kein iPhone nötig. Folge direkt im Browser: Verlauf sehen, anfeuern und Benachrichtigungen bekommen. Signal und Telegram gehen auch, wenn du willst.",
+          cont: "Weiter",
+          footer: "inRange ist ein Wellness-Begleiter, kein Medizinprodukt."
+        },
+        fr: {
+          title: "Accepte ton invitation · inRange AI",
+          h1: "Tu es invité·e",
+          lead: "Quelqu'un te veut dans son <strong>équipe de soutien inRange</strong> : tu verras ses étapes et pourras l'encourager.",
+          step1: "Installe l'app inRange",
+          install: "Télécharge-la sur l'App Store. Touche le bouton ci-dessous et connecte-toi avec ton identifiant Apple.",
+          step2: "Ouvre l'invitation dans inRange",
+          step2Body: "Une fois l'app installée, reviens ici et touche le bouton ci-dessous. Il ouvre l'app avec ton invitation.",
+          step2Muted: "Tu as déjà inRange ? Touche-le maintenant pour passer l'étape 1.",
+          open: "Ouvrir dans inRange",
+          codeSummary: "Le lien ne s'ouvre pas ? Utilise le code d'invitation à la main",
+          codeHint: "Colle-le dans l'app sous <strong>Amis → « Tu as un code d'invitation ? »</strong>.",
+          copy: "Copier le code", copied: "Copié ✓",
+          noToken: "Il manque le code à ce lien — demande à ton ami·e d'en envoyer un nouveau depuis l'app.",
+          otherTitle: "Suivre depuis Android ou un ordinateur",
+          otherBody: "Pas besoin d'iPhone. Suis directement dans le navigateur : vois la courbe, encourage et reçois des notifications. Telegram marche aussi, si tu préfères.",
+          otherBodySignal: "Pas besoin d'iPhone. Suis directement dans le navigateur : vois la courbe, encourage et reçois des notifications. Signal et Telegram marchent aussi, si tu préfères.",
+          cont: "Continuer",
+          footer: "inRange est un compagnon bien-être, pas un dispositif médical."
+        },
+        tr: {
+          title: "Davetini kabul et · inRange AI",
+          h1: "Davet edildin",
+          lead: "Biri seni <strong>inRange tezahürat ekibinde</strong> istiyor — başarılarını görür ve ona tezahürat yapabilirsin.",
+          step1: "inRange uygulamasını yükle",
+          install: "App Store'dan indir. Aşağıdaki düğmeye dokun ve Apple Kimliğinle giriş yap.",
+          step2: "Daveti inRange'de aç",
+          step2Body: "Yükledikten sonra buraya dön ve aşağıdaki düğmeye dokun. Uygulamayı davetin yüklenmiş olarak açar.",
+          step2Muted: "inRange zaten var mı? 1. adımı atlamak için şimdi dokun.",
+          open: "inRange'de aç",
+          codeSummary: "Bağlantı açılmıyor mu? Davet kodunu elle kullan",
+          codeHint: "Uygulamada <strong>Arkadaşlar → “Davet kodun var mı?”</strong> bölümüne yapıştır.",
+          copy: "Kodu kopyala", copied: "Kopyalandı ✓",
+          noToken: "Bu bağlantının kodu eksik — arkadaşından uygulamadan yeni bir tane göndermesini iste.",
+          otherTitle: "Android'den veya bilgisayardan takip et",
+          otherBody: "iPhone gerekmez. Doğrudan tarayıcıda takip et: eğriyi gör, tezahürat yap ve bildirim al. İstersen Telegram da olur.",
+          otherBodySignal: "iPhone gerekmez. Doğrudan tarayıcıda takip et: eğriyi gör, tezahürat yap ve bildirim al. İstersen Signal ve Telegram da olur.",
+          cont: "Devam et",
+          footer: "inRange bir sağlıklı yaşam arkadaşıdır, tıbbi bir cihaz değildir."
+        }
+      };
+      function pickLang() {
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+        for (var i = 0; i < list.length; i++) {
+          var code = String(list[i] || "").toLowerCase().split("-")[0];
+          if (T[code]) return code;
+        }
+        return "en";
+      }
+      var lang = pickLang();
+      var c = T[lang];
+      function setText(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
+      function setHTML(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
+      document.documentElement.lang = lang;
+      document.title = c.title;
+      setText("t-h1", c.h1);
+      setHTML("t-lead", c.lead);
+      setText("t-step1", c.step1);
+      setText("install-body", c.install);
+      setText("t-step2", c.step2);
+      setText("t-step2-body", c.step2Body);
+      setText("t-step2-muted", c.step2Muted);
+      setText("open-app", c.open);
+      setText("t-code-summary", c.codeSummary);
+      setHTML("t-code-hint", c.codeHint);
+      setText("copy-btn", c.copy);
+      setText("no-token-msg", c.noToken);
+      setHTML("other-title", "<strong>" + c.otherTitle + "</strong>");
+      setText("other-body", c.otherBody);
+      setText("other-follow", c.cont);
+      setText("other-no-token", c.noToken);
+      setText("t-footer", c.footer);
+
       var STORE = window.INRANGE_APPSTORE;
       if (STORE && STORE.live) {
-        document.getElementById("install-body").textContent =
-          "Download it from the App Store. Tap the button below and sign in with your Apple ID.";
         STORE.useStoreBadge("store-badge", "invite-accept");
       }
 
@@ -164,18 +319,8 @@
       if (!isiOS) {
         document.getElementById("ios-block").classList.add("hidden");
         document.getElementById("other-block").classList.remove("hidden");
-        var svOther = (navigator.language || "en").toLowerCase().indexOf("sv") === 0;
         if (window.inrangeSignalText) {  // B-0840: Signal nämns bara när servern har den PÅ
-          window.inrangeSignalText("other-body", svOther
-            ? "Ingen iPhone behövs. Följ direkt i webbläsaren: se kurvan, heja och få notiser. Signal och Telegram går också, om du hellre vill."
-            : "No iPhone needed. Follow right in your browser: see the curve, cheer and get notifications. Signal and Telegram work too, if you prefer.");
-        }
-        if (svOther) {
-          document.documentElement.lang = "sv";
-          document.getElementById("other-title").innerHTML = "<strong>Följ från Android eller dator</strong>";
-          document.getElementById("other-body").textContent = "Ingen iPhone behövs. Följ direkt i webbläsaren: se kurvan, heja och få notiser. Telegram går också, om du hellre vill.";
-          document.getElementById("other-follow").textContent = "Fortsätt";
-          document.getElementById("other-no-token").textContent = "Länken saknar sin kod — be din vän skicka en ny från appen.";
+          window.inrangeSignalText("other-body", c.otherBodySignal);
         }
         if (token) {
           document.getElementById("other-follow").href =
@@ -191,8 +336,8 @@
 
       copyBtn.addEventListener("click", function () {
         navigator.clipboard.writeText(token).then(function () {
-          copyBtn.textContent = "Copied ✓";
-          setTimeout(function () { copyBtn.textContent = "Copy code"; }, 2000);
+          copyBtn.textContent = c.copied;
+          setTimeout(function () { copyBtn.textContent = c.copy; }, 2000);
         });
       });
     })();
