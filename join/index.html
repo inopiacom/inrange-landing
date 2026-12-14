@@ -86,6 +86,8 @@
         en: {
           title: function (n) { return n + " is inviting you to inRange"; },
           titleGeneric: "You're invited to inRange",
+          deadTitle: "This link is no longer valid.",
+          deadBody: "Invitations expire after 72 hours and can only be used once. Ask for a fresh one from the app.",
           sub: "Someone who cares about you wants to help support your diabetes with inRange.",
           explainer: "inRange is a gamified diabetes companion — with fun challenges, a friendly AI coach and support from the people who care about you.",
           cta: "Get inRange on the App Store",
@@ -102,6 +104,8 @@
         sv: {
           title: function (n) { return n + " bjuder in dig till inRange"; },
           titleGeneric: "Du är inbjuden till inRange",
+          deadTitle: "Länken gäller inte längre.",
+          deadBody: "Inbjudningar går ut efter 72 timmar och kan bara användas en gång. Be om en ny från appen.",
           sub: "Någon som bryr sig om dig vill hjälpa till med din diabetes via inRange.",
           explainer: "inRange är en gamifierad diabeteskompanjon — med roliga utmaningar, en varm AI-coach och stöd från dem som bryr sig om dig.",
           cta: "Hämta inRange i App Store",
@@ -152,8 +156,19 @@
       // place — the page is always a useful 200 with a working install CTA.
       if (token) {
         fetch(API + "/api/v1/invites/lookup?token=" + encodeURIComponent(token))
-          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (r) {
+            // B-0822: en okänd eller utgången token får inte lova att man
+            // "kopplas ihop automatiskt". Samma text som /l/ visar.
+            if (r.status === 404) { return { dead: true }; }
+            return r.ok ? r.json() : null;
+          })
           .then(function (data) {
+            if (data && data.dead) {
+              document.getElementById("headline").textContent = c.deadTitle;
+              document.getElementById("subhead").textContent = c.deadBody;
+              document.getElementById("steps").classList.add("hidden");
+              return;
+            }
             if (data && data.follower_name) {
               document.getElementById("headline").textContent = c.title(data.follower_name);
               document.getElementById("noiphone-body").textContent = c.noBody(data.follower_name);
