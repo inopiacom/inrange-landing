@@ -405,14 +405,19 @@ function testerDetail(t) {
 }
 // B-0925: engelsk översättning (backend: i.translation = {lang, title_en, description_en}).
 // Saknas den (engelska, okänd, fallerad, inte klar än) visas bara originalet.
+const _nz = s => (typeof s === "string" ? s.trim().replace(/\s+/g, " ").toLowerCase() : "");
 function trOf(i) {
   const t = i && i.translation;
-  return t && typeof t.title_en === "string" && t.title_en.trim() && t.lang && t.lang !== "en" ? t : null;
+  if (!t || !t.lang || t.lang === "en") return null;
+  // Visa aldrig samma text två gånger (engelsk titel + svensk beskrivning är vanligt).
+  const title_en = _nz(t.title_en) && _nz(t.title_en) !== _nz(i.title) ? t.title_en : null;
+  const description_en = _nz(t.description_en) && _nz(t.description_en) !== _nz(i.description) ? t.description_en : null;
+  return title_en || description_en ? { lang: t.lang, title_en, description_en } : null;
 }
 function trTag(t) { return `<span class="tr-tag">(översatt från ${escapeHtml(String(t.lang))})</span>`; }
 function trTitleHtml(i) {
   const t = trOf(i);
-  return t ? `<div class="tr-en">${escapeHtml(t.title_en)} ${trTag(t)}</div>` : "";
+  return t && t.title_en ? `<div class="tr-en">${escapeHtml(t.title_en)} ${trTag(t)}</div>` : "";
 }
 function trDescHtml(i) {
   const t = trOf(i);
