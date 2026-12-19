@@ -49,6 +49,16 @@
   .src-badge.crm { color: var(--bg); background: var(--amber); border-color: var(--amber); font-weight: 600; }
   .crm-quote { border-left: 3px solid var(--amber); padding-left: 10px; }
   .crm-link { color: var(--mint); font-weight: 600; text-decoration: underline; }
+  /* B-0923: feedback från testgruppen ska sticka ut (Jonas 2026-12-19). */
+  :root { --tester: #a78bfa; }
+  .src-badge.tester { color: #160f2e; background: var(--tester); border-color: var(--tester); font-weight: 700; }
+  tr.row.is-tester td { background: rgba(167, 139, 250, .13); }
+  tr.row.is-tester td:first-child { box-shadow: inset 4px 0 0 var(--tester); }
+  .tester-who { color: var(--tester); font-weight: 600; }
+  .tester-count { color: var(--tester); font-weight: 700; font-size: 13px; }
+  .pill.testerp.active { background: var(--tester); border-color: var(--tester); color: #160f2e; }
+  .navp.tester-tab.active { background: var(--tester); border-color: var(--tester); color: #160f2e; }
+  .tester-box { border-left: 4px solid var(--tester); padding-left: 10px; }
   .status { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
   .s-open { color: var(--blue); border-color: var(--blue); }
   .s-refined { color: var(--cream); border-color: var(--cream); }
@@ -174,7 +184,9 @@
   <span class="pill navp active" data-view="feedback" onclick="switchView('feedback')">Kö</span>
   <span class="pill navp" data-view="groups" onclick="switchView('groups')">🔁 Grupper</span>
   <span class="pill navp" data-view="suggested" onclick="switchView('suggested')">🔍 Förslag <span id="sugBadge" class="grp-sim"></span></span>
+  <span class="pill navp tester-tab" data-view="testers" onclick="switchView('testers')" title="Bara feedback från testgruppen">🧪 Testare</span>
   <span id="count" class="muted"></span>
+  <span id="testerCount" class="tester-count" title="Poster från testgruppen med nuvarande filter"></span>
   <span id="newpill" class="pill newpill"></span>
   <div class="grow"></div>
   <span class="pill" onclick="refreshCurrent()">↻ Uppdatera</span>
@@ -198,6 +210,11 @@
     <span class="pill sourcep active" data-source="">All sources</span>
     <span class="pill sourcep" data-source="app" title="From the app: coach, onboarding question, self-heal">📱 App</span>
     <span class="pill sourcep" data-source="reply_crm_email" title="Feature requests, change proposals and bug reports in e-mail replies from CRM contacts (reply.getinrange.ai)">✉️ Reply CRM e-mail</span>
+    <span style="width:8px"></span>
+    <span class="pill testerp active" data-testers="">Alla</span>
+    <span class="pill testerp" data-testers="only" title="Bara feedback från testgruppen (Reply CRM typ tester / TestFlight 'Tester')">🧪 Bara testare</span>
+    <span class="pill testerp" data-testers="exclude">Utan testare</span>
+    <button class="act" onclick="exportCsv()" title="Exportera de rader som visas (CSV)">⬇︎ Exportera CSV</button>
     <select id="category" onchange="load()">
       <option value="">Alla kategorier</option>
     </select>
@@ -371,6 +388,17 @@ const KIND_LABEL = { bug: "Bug", feature: "Feature", change: "Change", user_feed
 // The contact has no inRange account; the row links back to the thread in the CRM.
 const SOURCE_LABEL = { app: "App", reply_crm_email: "Reply CRM e-mail" };
 const isCrmMail = i => i.source === "reply_crm_email";
+// B-0923: feedback från testgruppen. Backend sätter i.tester = {role, name, lang, contact_id, crm_url}.
+const TESTER_ROLE = { main: "huvudanvändare", follower: "följare" };
+function testerLabel(t) { return "🧪 Testare (" + (TESTER_ROLE[t.role] || TESTER_ROLE.main) + ")"; }
+function testerWho(t) {
+  return [t.name, t.lang ? String(t.lang).toUpperCase() : ""].filter(Boolean).join(" · ") || "Testare";
+}
+function testerDetail(t) {
+  const url = crmUrl(t);
+  return `<div class="tester-box"><h4>🧪 Testgruppen</h4><pre>${escapeHtml(testerLabel(t))} · ${escapeHtml(testerWho(t))}</pre>
+    ${url ? `<a class="crm-link" href="${escapeAttr(url)}" target="_blank" rel="noopener">Öppna testarens CRM-kontakt ↗</a>` : `<span class="muted">Ingen CRM-kontakt kopplad</span>`}</div>`;
+}
 function crmUrl(c) {
   const u = String(c.crm_url || "");
   return /^https:\/\/reply\.getinrange\.ai\/crm#c=[a-f0-9]{10}$/.test(u) ? u : "";
@@ -451,9 +479,11 @@ async function load() {
       status: activeFilter("statusp", "status") || null,
       kind: activeFilter("kindp", "kind") || null,
       source: activeFilter("sourcep", "source") || null,
+      testers: (currentView === "testers" ? "only" : activeFilter("testerp", "testers")) || null,
       category: $("category").value || null,
       limit: 200,
     });
+    $("testerCount").textContent = typeof data.tester_count === "number" ? "🧪 " + data.tester_count + " från testare" : "";
     const ids = new Set(data.items.map(i => i.id));
     if (!firstLoad) {
       const fresh = data.items.filter(i => !lastIds.has(i.id)).length;
@@ -500,7 +530,7 @@ function ago(iso) {
 
 function rowEl(i) {
   const tr = document.createElement("tr");
-  tr.className = "row";
+  tr.className = "row" + (i.tester ? " is-tester" : "");
   const checked = selectedIds.has(i.id) ? "checked" : "";
   tr.innerHTML = `
     <td class="check-col"><input type="checkbox" class="row-check" ${checked}
@@ -509,8 +539,8 @@ function rowEl(i) {
     <td class="kind" title="${escapeAttr(KIND_LABEL[i.kind] || i.kind || "")}">${KIND_ICON[i.kind] || "•"}</td>
     <td class="hide-sm">${i.mode || ""}</td>
     <td class="hide-sm">${i.category || ""}</td>
-    <td>${escapeHtml(i.title || "")}${isCrmMail(i) ? ` <span class="src-badge crm" title="Source">✉️ ${SOURCE_LABEL.reply_crm_email}</span>` : ""}</td>
-    <td class="hide-sm muted">${isCrmMail(i) ? escapeHtml(crmWho(ctxOf(i))) : maskUser(i.user_id)}</td>
+    <td>${i.tester ? `<span class="src-badge tester" title="Från testgruppen">${escapeHtml(testerLabel(i.tester))}</span> ` : ""}${escapeHtml(i.title || "")}${isCrmMail(i) ? ` <span class="src-badge crm" title="Source">✉️ ${SOURCE_LABEL.reply_crm_email}</span>` : ""}</td>
+    <td class="hide-sm ${i.tester ? "tester-who" : "muted"}">${i.tester ? escapeHtml(testerWho(i.tester)) : isCrmMail(i) ? escapeHtml(crmWho(ctxOf(i))) : maskUser(i.user_id)}</td>
     <td><span class="status s-${i.status}">${i.status}</span></td>
     <td>${isUserFeedback(i) ? renderRelevance(i) : renderLayerBadge(i)}</td>
     <td>${isUserFeedback(i) ? "" : renderCCStatus(i)}</td>
@@ -530,8 +560,13 @@ function toggleDetail(tr, i) {
   const grpLine = grpName
     ? `<h4>Grupp</h4><pre>🔁 ${escapeHtml(grpName)}${i.resolution_status && i.resolution_status !== "open" ? " · " + i.resolution_status : ""}</pre>`
     : "";
-  if (isUserFeedback(i)) { d.innerHTML = userFeedbackDetail(i, ctx, grpLine); tr.after(d); return; }
+  if (isUserFeedback(i)) {
+    d.innerHTML = userFeedbackDetail(i, ctx, grpLine);
+    if (i.tester) d.firstElementChild.insertAdjacentHTML("afterbegin", testerDetail(i.tester));
+    tr.after(d); return;
+  }
   d.innerHTML = `<td colspan="11">
+    ${i.tester ? testerDetail(i.tester) : ""}
     ${isCrmMail(i) ? crmMailDetail(i) : `<h4>Beskrivning</h4><pre>${escapeHtml(i.description || "—")}</pre>`}
     ${i.implementation_proposal ? `<h4>Förslag</h4><pre>${escapeHtml(i.implementation_proposal)}</pre>` : ""}
     ${i.reproduction_steps ? `<h4>Reproduktion</h4><pre>${escapeHtml(i.reproduction_steps)}</pre>` : ""}
@@ -635,6 +670,40 @@ document.querySelectorAll(".kindp").forEach(p => p.onclick = () => {
   document.querySelectorAll(".kindp").forEach(x => x.classList.remove("active"));
   p.classList.add("active"); load();
 });
+document.querySelectorAll(".testerp").forEach(p => p.onclick = () => {
+  document.querySelectorAll(".testerp").forEach(x => x.classList.remove("active"));
+  p.classList.add("active");
+  if (currentView === "testers" && p.dataset.testers !== "only") { switchView("feedback"); return; }
+  load();
+});
+// B-0923: export av raderna som visas, med testarmärkningen.
+function visibleRows() {
+  const q = $("search").value.trim().toLowerCase();
+  let rows = items.slice();
+  if (q) rows = rows.filter(i => (i.title || "").toLowerCase().includes(q));
+  if (groupFilter) rows = rows.filter(i => matchGroup(i, groupFilter));
+  return rows;
+}
+function csvCell(v) {
+  let s = v == null ? "" : String(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;  // ingen formel i kalkylprogram
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+function exportCsv() {
+  const head = ["created_at","kind","mode","category","title","status","source","user","testare","testare_roll","testare_namn","testare_sprak","testare_crm"];
+  const lines = [head.join(",")];
+  visibleRows().forEach(i => {
+    const t = i.tester || {};
+    lines.push([i.created_at, i.kind, i.mode, i.category, i.title, i.status, i.source,
+      i.tester ? "" : maskUser(i.user_id), i.tester ? "Ja" : "Nej", i.tester ? (TESTER_ROLE[t.role] || "") : "",
+      t.name || "", t.lang || "", i.tester ? crmUrl(t) : ""].map(csvCell).join(","));
+  });
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "inrange-feedback-" + new Date().toISOString().slice(0, 10) + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+}
 document.querySelectorAll(".sourcep").forEach(p => p.onclick = () => {
   document.querySelectorAll(".sourcep").forEach(x => x.classList.remove("active"));
   p.classList.add("active"); load();
@@ -652,9 +721,15 @@ function groupName(id) { const g = groups.find(x => x.id === id); return g ? g.t
 function escapeAttr(s) { return escapeHtml(s).replace(/'/g, "&#39;"); }
 
 function switchView(v) {
+  const wasTesters = currentView === "testers";
   currentView = v;
   document.querySelectorAll(".navp").forEach(p => p.classList.toggle("active", p.dataset.view === v));
-  $("feedbackView").style.display = v === "feedback" ? "block" : "none";
+  $("feedbackView").style.display = (v === "feedback" || v === "testers") ? "block" : "none";
+  // B-0923: fliken 🧪 Testare = kön med bara testgruppens feedback.
+  if (v === "testers" || wasTesters) {
+    document.querySelectorAll(".testerp").forEach(x => x.classList.toggle("active", x.dataset.testers === (v === "testers" ? "only" : "")));
+    load();
+  }
   $("groupsView").style.display = v === "groups" ? "block" : "none";
   $("suggestedView").style.display = v === "suggested" ? "block" : "none";
   $("newpill").style.display = "none";
