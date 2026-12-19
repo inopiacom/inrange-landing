@@ -59,6 +59,10 @@
   .pill.testerp.active { background: var(--tester); border-color: var(--tester); color: #160f2e; }
   .navp.tester-tab.active { background: var(--tester); border-color: var(--tester); color: #160f2e; }
   .tester-box { border-left: 4px solid var(--tester); padding-left: 10px; }
+  /* B-0925: engelsk översättning i kursiv under originalet. */
+  .tr-en { font-style: italic; color: var(--muted); font-size: 13px; margin-top: 3px; }
+  .tr-en .tr-tag { font-style: normal; font-size: 11px; opacity: .8; margin-left: 4px; }
+  pre.tr-en { font-size: 13px; margin-top: -4px; }
   .status { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
   .s-open { color: var(--blue); border-color: var(--blue); }
   .s-refined { color: var(--cream); border-color: var(--cream); }
@@ -399,6 +403,21 @@ function testerDetail(t) {
   return `<div class="tester-box"><h4>🧪 Testgruppen</h4><pre>${escapeHtml(testerLabel(t))} · ${escapeHtml(testerWho(t))}</pre>
     ${url ? `<a class="crm-link" href="${escapeAttr(url)}" target="_blank" rel="noopener">Öppna testarens CRM-kontakt ↗</a>` : `<span class="muted">Ingen CRM-kontakt kopplad</span>`}</div>`;
 }
+// B-0925: engelsk översättning (backend: i.translation = {lang, title_en, description_en}).
+// Saknas den (engelska, okänd, fallerad, inte klar än) visas bara originalet.
+function trOf(i) {
+  const t = i && i.translation;
+  return t && typeof t.title_en === "string" && t.title_en.trim() && t.lang && t.lang !== "en" ? t : null;
+}
+function trTag(t) { return `<span class="tr-tag">(översatt från ${escapeHtml(String(t.lang))})</span>`; }
+function trTitleHtml(i) {
+  const t = trOf(i);
+  return t ? `<div class="tr-en">${escapeHtml(t.title_en)} ${trTag(t)}</div>` : "";
+}
+function trDescHtml(i) {
+  const t = trOf(i);
+  return t && t.description_en ? `<pre class="tr-en">${escapeHtml(t.description_en)} ${trTag(t)}</pre>` : "";
+}
 function crmUrl(c) {
   const u = String(c.crm_url || "");
   return /^https:\/\/reply\.getinrange\.ai\/crm#c=[a-f0-9]{10}$/.test(u) ? u : "";
@@ -539,7 +558,7 @@ function rowEl(i) {
     <td class="kind" title="${escapeAttr(KIND_LABEL[i.kind] || i.kind || "")}">${KIND_ICON[i.kind] || "•"}</td>
     <td class="hide-sm">${i.mode || ""}</td>
     <td class="hide-sm">${i.category || ""}</td>
-    <td>${i.tester ? `<span class="src-badge tester" title="Från testgruppen">${escapeHtml(testerLabel(i.tester))}</span> ` : ""}${escapeHtml(i.title || "")}${isCrmMail(i) ? ` <span class="src-badge crm" title="Source">✉️ ${SOURCE_LABEL.reply_crm_email}</span>` : ""}</td>
+    <td>${i.tester ? `<span class="src-badge tester" title="Från testgruppen">${escapeHtml(testerLabel(i.tester))}</span> ` : ""}${escapeHtml(i.title || "")}${isCrmMail(i) ? ` <span class="src-badge crm" title="Source">✉️ ${SOURCE_LABEL.reply_crm_email}</span>` : ""}${trTitleHtml(i)}</td>
     <td class="hide-sm ${i.tester ? "tester-who" : "muted"}">${i.tester ? escapeHtml(testerWho(i.tester)) : isCrmMail(i) ? escapeHtml(crmWho(ctxOf(i))) : maskUser(i.user_id)}</td>
     <td><span class="status s-${i.status}">${i.status}</span></td>
     <td>${isUserFeedback(i) ? renderRelevance(i) : renderLayerBadge(i)}</td>
@@ -567,7 +586,7 @@ function toggleDetail(tr, i) {
   }
   d.innerHTML = `<td colspan="11">
     ${i.tester ? testerDetail(i.tester) : ""}
-    ${isCrmMail(i) ? crmMailDetail(i) : `<h4>Beskrivning</h4><pre>${escapeHtml(i.description || "—")}</pre>`}
+    ${isCrmMail(i) ? crmMailDetail(i) + (trOf(i) ? `<h4>English translation</h4>${trTitleHtml(i)}${trDescHtml(i)}` : "") : `<h4>Beskrivning</h4><pre>${escapeHtml(i.description || "—")}</pre>${trDescHtml(i)}`}
     ${i.implementation_proposal ? `<h4>Förslag</h4><pre>${escapeHtml(i.implementation_proposal)}</pre>` : ""}
     ${i.reproduction_steps ? `<h4>Reproduktion</h4><pre>${escapeHtml(i.reproduction_steps)}</pre>` : ""}
     ${i.admin_notes ? `<h4>Admin-anteckning</h4><pre>${escapeHtml(i.admin_notes)}</pre>` : ""}
@@ -613,7 +632,7 @@ function userFeedbackDetail(i, ctx, grpLine) {
   ].filter(Boolean).join(" · ");
   return `<td colspan="11">
     <h4>Question from the coach</h4><pre>${escapeHtml(c.question || "How could I and the app help you in the best possible way?")}</pre>
-    <h4>User's answer</h4><pre>${escapeHtml(i.description || "—")}</pre>
+    <h4>User's answer</h4><pre>${escapeHtml(i.description || "—")}</pre>${trDescHtml(i)}
     <h4>Classification</h4><pre>${escapeHtml(meta)}</pre>
     ${i.admin_notes ? `<h4>Admin note</h4><pre>${escapeHtml(i.admin_notes)}</pre>` : ""}
     ${grpLine}
@@ -690,13 +709,14 @@ function csvCell(v) {
   return '"' + s.replace(/"/g, '""') + '"';
 }
 function exportCsv() {
-  const head = ["created_at","kind","mode","category","title","status","source","user","testare","testare_roll","testare_namn","testare_sprak","testare_crm"];
+  const head = ["created_at","kind","mode","category","title","status","source","user","testare","testare_roll","testare_namn","testare_sprak","testare_crm","source_lang","title_en","description_en"];
   const lines = [head.join(",")];
   visibleRows().forEach(i => {
     const t = i.tester || {};
     lines.push([i.created_at, i.kind, i.mode, i.category, i.title, i.status, i.source,
       i.tester ? "" : maskUser(i.user_id), i.tester ? "Ja" : "Nej", i.tester ? (TESTER_ROLE[t.role] || "") : "",
-      t.name || "", t.lang || "", i.tester ? crmUrl(t) : ""].map(csvCell).join(","));
+      t.name || "", t.lang || "", i.tester ? crmUrl(t) : "",
+      i.source_lang || "", (trOf(i) || {}).title_en || "", (trOf(i) || {}).description_en || ""].map(csvCell).join(","));
   });
   const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a");
