@@ -260,6 +260,7 @@ h1 span{display:inline-block;background:#fff;border:3px solid #062E35;border-rad
 .v.tap .i::after{content:attr(data-tap);position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;
  font:900 9.5px/1 Nunito,Inter,sans-serif;background:#062E35;color:#CCF03C;border-radius:6px;padding:2px 5px}
 .v.tap:focus-visible{outline:4px solid #7C3AED;outline-offset:3px}
+.sh-list:focus-visible{outline:4px solid #7C3AED;outline-offset:-4px}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(124,58,237,.55)}50%{box-shadow:0 0 0 8px rgba(124,58,237,0)}}
 dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:560px;max-height:88vh;border:4px solid #062E35;border-bottom:0;
  border-radius:26px 26px 0 0;padding:0;background:#fff;color:#062E35;overflow:hidden}
@@ -326,8 +327,8 @@ def page(lang: str) -> str:
         icon = '<img src="/assets/test/ember.webp" alt="Ember" width="38" height="38">' if k == 3 else ic
         if k == 3:
             vals += (f'<div class="v c{k} tap" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="coaches" '
-                     f'aria-label="{e(SHEET[lang]["aria"])}" data-open-coaches><div class="i" data-tap="{e(SHEET[lang]["tap"])}">{icon}</div>'
-                     f'<b>{e(h)}</b><p>{e(p)}</p></div>')
+                     f'data-open-coaches><div class="i" data-tap="{e(SHEET[lang]["tap"])}">{icon}</div>'
+                     f'<b>{e(h)}</b><p>{e(p)}</p><span class="sr">{e(SHEET[lang]["aria"])}</span></div>')
         else:
             vals += f'<div class="v c{k}"><div class="i" aria-hidden="true">{icon}</div><b role="heading" aria-level="2">{e(h)}</b><p>{e(p)}</p></div>'
     form = f"{FORM}?lang={lang}"
@@ -372,7 +373,7 @@ def sheet(lang: str) -> str:
     return (f'<dialog class="sheet" id="coaches" aria-labelledby="coaches-h"><div class="sh"><div class="sh-top"><div class="grab"></div>'
             f'<h2 id="coaches-h">{e(sh["title"])}</h2><p>{e(sh["sub"])}</p>'
             f'<button class="sh-x" type="button" data-close aria-label="{e(sh["close"])}">×</button></div>'
-            f'<div class="sh-list">{rows}</div><div class="sh-foot"><p>{e(sh["note"])}</p>'
+            f'<div class="sh-list" tabindex="0" role="region" aria-labelledby="coaches-h">{rows}</div><div class="sh-foot"><p>{e(sh["note"])}</p>'
             f'<a class="btn" data-form href="{FORM}?lang={lang}">{e(t["cta"])} <span aria-hidden="true">→</span></a></div></div></dialog>')
 
 
@@ -382,7 +383,7 @@ function open(){d.querySelectorAll('img[data-src]').forEach(function(i){i.src=i.
  document.body.classList.add('lock');if(d.showModal)d.showModal();else d.setAttribute('open','')}
 function unlock(){document.body.classList.remove('lock')}
 function close(){if(d.close)d.close();else d.removeAttribute('open');unlock();o.focus()}
-d.addEventListener('close',unlock);d.addEventListener('cancel',unlock);
+d.addEventListener('close',function(){unlock();o.focus()});d.addEventListener('cancel',unlock);
 o.addEventListener('click',open);o.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();open()}});
 d.querySelector('[data-close]').addEventListener('click',close);
 d.addEventListener('click',function(ev){if(ev.target===d)close()});
