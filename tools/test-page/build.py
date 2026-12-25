@@ -379,8 +379,9 @@ SHEET_JS = """<script>
 (function(){var d=document.getElementById('coaches'),o=document.querySelector('[data-open-coaches]');if(!d||!o)return;
 function open(){d.querySelectorAll('img[data-src]').forEach(function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')});
  document.body.classList.add('lock');if(d.showModal)d.showModal();else d.setAttribute('open','')}
-function close(){if(d.close)d.close();else d.removeAttribute('open')}
-d.addEventListener('close',function(){document.body.classList.remove('lock');o.focus()});
+function unlock(){document.body.classList.remove('lock')}
+function close(){if(d.close)d.close();else d.removeAttribute('open');unlock();o.focus()}
+d.addEventListener('close',unlock);d.addEventListener('cancel',unlock);
 o.addEventListener('click',open);o.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();open()}});
 d.querySelector('[data-close]').addEventListener('click',close);
 d.addEventListener('click',function(ev){if(ev.target===d)close()});
