@@ -221,6 +221,7 @@ html{-webkit-text-size-adjust:100%}
 body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#062E35;
   background:linear-gradient(160deg,#2ED3B7 0%,#8FE88A 45%,#CCF03C 100%);min-height:100vh}
 a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .wrap{max-width:560px;margin:0 auto;padding:18px 18px 28px}
 .top{display:flex;justify-content:space-between;align-items:center}
 .top img{height:30px;width:auto}
@@ -319,7 +320,7 @@ def page(lang: str) -> str:
     t = T[lang]
     url = f"https://getinrange.ai/test/{lang}/"
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="https://getinrange.ai/test/{l}/">' for l in LANGS)
-    langs = "".join(f'<a data-lang href="/test/{l}/" class="{"on" if l == lang else ""}" lang="{l}">{l.upper()}</a>' for l in LANGS)
+    langs = "".join(f'<a data-lang href="/test/{l}/" class="{"on" if l == lang else ""}" lang="{l}" aria-label="{l.upper()}, {NAMES[l]}"{' aria-current="page"' if l == lang else ""}>{l.upper()}</a>' for l in LANGS)
     vals = ""
     for k, (ic, h, p) in enumerate(t["values"], 1):
         icon = '<img src="/assets/test/ember.webp" alt="Ember" width="38" height="38">' if k == 3 else ic
@@ -328,7 +329,7 @@ def page(lang: str) -> str:
                      f'aria-label="{e(SHEET[lang]["aria"])}" data-open-coaches><div class="i" data-tap="{e(SHEET[lang]["tap"])}">{icon}</div>'
                      f'<b>{e(h)}</b><p>{e(p)}</p></div>')
         else:
-            vals += f'<div class="v c{k}"><div class="i" aria-hidden="true">{icon}</div><b>{e(h)}</b><p>{e(p)}</p></div>'
+            vals += f'<div class="v c{k}"><div class="i" aria-hidden="true">{icon}</div><b role="heading" aria-level="2">{e(h)}</b><p>{e(p)}</p></div>'
     form = f"{FORM}?lang={lang}"
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -344,22 +345,22 @@ def page(lang: str) -> str:
 <meta name="twitter:description" content="{e(t['desc'])}"><meta name="twitter:image" content="https://getinrange.ai/og/test-{lang}.jpg">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {FONTS}<style>{CSS}</style><script src="/m.js" defer></script></head>
-<body><div class="wrap">
+<body><main class="wrap">
 <div class="top"><img src="/assets/inrange-wordmark.svg" alt="inRange" width="98" height="30"><nav class="langs" aria-label="Language">{langs}</nav></div>
 <div class="grid"><div class="hero">
 <img class="beta" src="/assets/test/beta-cheer.webp" alt="" width="220" height="220" fetchpriority="high">
 <h1>{e(t['h1a'])}<br><span>{e(t['h1b'])}</span></h1>
 <p class="lead">{e(t['lead'])}</p>
-<a class="btn" data-form href="{form}">{e(t['cta'])} →</a>
+<a class="btn" data-form href="{form}">{e(t['cta'])} <span aria-hidden="true">→</span></a>
 <p class="sub">{e(t['cta_sub'])}</p>
 </div><div>
 <div class="vals">{vals}</div>
 <div class="box"><p>{e(t['who'])}</p><p>{e(t['ask'])}</p></div>
 <div class="me"><img src="/assets/test/jonas.webp" alt="Jonas" width="56" height="56"><p>{e(t['hi'])}</p></div>
-<a class="btn pink" data-form href="{form}">{e(t['cta'])} →</a>
+<a class="btn pink" data-form href="{form}">{e(t['cta'])} <span aria-hidden="true">→</span></a>
 <p class="disc">{e(t['disc'])}</p>
 <p class="foot"><a href="/privacy{'' if lang == 'en' else '-' + lang}.html">Privacy</a> · <a href="/">getinrange.ai</a></p>
-</div></div></div>{sheet(lang)}{JS}{SHEET_JS}</body></html>
+</div></div></main>{sheet(lang)}{JS}{SHEET_JS}</body></html>
 """
 
 
@@ -372,7 +373,7 @@ def sheet(lang: str) -> str:
             f'<h2 id="coaches-h">{e(sh["title"])}</h2><p>{e(sh["sub"])}</p>'
             f'<button class="sh-x" type="button" data-close aria-label="{e(sh["close"])}">×</button></div>'
             f'<div class="sh-list">{rows}</div><div class="sh-foot"><p>{e(sh["note"])}</p>'
-            f'<a class="btn" data-form href="{FORM}?lang={lang}">{e(t["cta"])} →</a></div></div></dialog>')
+            f'<a class="btn" data-form href="{FORM}?lang={lang}">{e(t["cta"])} <span aria-hidden="true">→</span></a></div></div></dialog>')
 
 
 SHEET_JS = """<script>
