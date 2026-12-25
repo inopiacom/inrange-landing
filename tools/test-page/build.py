@@ -352,10 +352,10 @@ def page(lang: str) -> str:
 <p class="lead">{e(t['lead'])}</p>
 <a class="btn" data-form href="{form}">{e(t['cta'])} →</a>
 <p class="sub">{e(t['cta_sub'])}</p>
-<div class="me"><img src="/assets/test/jonas.webp" alt="Jonas" width="56" height="56"><p>{e(t['hi'])}</p></div>
 </div><div>
 <div class="vals">{vals}</div>
 <div class="box"><p>{e(t['who'])}</p><p>{e(t['ask'])}</p></div>
+<div class="me"><img src="/assets/test/jonas.webp" alt="Jonas" width="56" height="56"><p>{e(t['hi'])}</p></div>
 <a class="btn pink" data-form href="{form}">{e(t['cta'])} →</a>
 <p class="disc">{e(t['disc'])}</p>
 <p class="foot"><a href="/privacy{'' if lang == 'en' else '-' + lang}.html">Privacy</a> · <a href="/">getinrange.ai</a></p>
