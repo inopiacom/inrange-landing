@@ -49,6 +49,36 @@ h1 span{display:inline-block;background:#fff;border:3px solid #062E35;border-rad
 .me p{font-size:15px;line-height:1.4;font-weight:600;text-align:left}
 .disc{text-align:center;font-size:13px;font-weight:600;margin-top:20px;opacity:.85}
 .foot{text-align:center;font-size:12px;margin-top:8px;opacity:.75}
+
+.v.tap{cursor:pointer}
+.v.tap .i{position:relative;background:#FF8CC6;animation:pulse 2.2s ease-in-out infinite}
+.v.tap .i::after{content:attr(data-tap);position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;
+ font:900 9.5px/1 Nunito,Inter,sans-serif;background:#062E35;color:#CCF03C;border-radius:6px;padding:2px 5px}
+.v.tap:focus-visible{outline:4px solid #7C3AED;outline-offset:3px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(124,58,237,.55)}50%{box-shadow:0 0 0 8px rgba(124,58,237,0)}}
+dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:560px;max-height:88vh;border:4px solid #062E35;border-bottom:0;
+ border-radius:26px 26px 0 0;padding:0;background:#fff;color:#062E35;overflow:hidden}
+dialog.sheet::backdrop{background:rgba(6,46,53,.55)}
+.sh{display:flex;flex-direction:column;max-height:88vh}
+.sh-top{padding:12px 18px 10px;border-bottom:3px solid #062E35;background:linear-gradient(135deg,#2ED3B7,#CCF03C);position:relative}
+.sh-top .grab{width:44px;height:5px;border-radius:3px;background:#062E35;opacity:.35;margin:0 auto 8px}
+.sh-top h2{font:900 23px/1.15 Nunito,Inter,sans-serif;padding-right:44px}
+.sh-top p{font-size:14px;font-weight:600;margin-top:3px}
+.sh-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:12px;border:3px solid #062E35;background:#fff;
+ font:900 22px/1 Nunito,Inter,sans-serif;color:#062E35;cursor:pointer}
+.sh-list{overflow-y:auto;padding:8px 16px 4px;-webkit-overflow-scrolling:touch}
+.co{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:2px solid #EEF3F1}
+.co:last-child{border-bottom:0}
+.co img{width:52px;height:52px;border-radius:50%;border:3px solid #062E35;flex:none;background:#E8F7F4}
+.co b{display:block;font:900 17px/1.1 Nunito,Inter,sans-serif}
+.co .d{display:block;font-size:14px;line-height:1.3;margin-top:2px}
+.ai-tag{display:inline-block;font:900 10px/1 Nunito,Inter,sans-serif;letter-spacing:.5px;background:#FF8CC6;border:2px solid #062E35;border-radius:5px;padding:2px 5px;margin-left:6px;vertical-align:2px}
+.sh-foot{padding:10px 16px 18px;border-top:3px solid #062E35;background:#FAF5EE}
+.sh-foot p{font-size:12.5px;font-weight:600;text-align:center}
+.sh-foot .btn{margin-top:10px;padding:15px 12px;font-size:20px}
+body.lock{overflow:hidden}
+@media (min-width:900px){dialog.sheet{inset:0;margin:auto;border-bottom:4px solid #062E35;border-radius:26px;max-height:84vh}.sh{max-height:84vh}}
+@media (prefers-reduced-motion:reduce){.v.tap .i{animation:none}}
 @media (min-width:900px){
  .wrap{max-width:1040px;padding:28px 40px 40px}
  .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:start;margin-top:10px}
@@ -73,14 +103,24 @@ h1 span{display:inline-block;background:#fff;border:3px solid #062E35;border-rad
 <p class="sub">Une minute.</p>
 <div class="me"><img src="/assets/test/jonas.webp" alt="Jonas" width="56" height="56"><p>Bonjour ! Je suis Jonas, diabétique et passionné de gamification. Je crée inRange pour nous aider, nous et nos proches, à rester motivés.</p></div>
 </div><div>
-<div class="vals"><div class="v c1"><div class="i" aria-hidden="true">🔥</div><b>Des défis qui motivent</b><p>Chaque jour, à plusieurs.</p></div><div class="v c2"><div class="i" aria-hidden="true">📣</div><b>Supporters</b><p>Vos victoires, pas chaque valeur.</p></div><div class="v c3"><div class="i"><img src="/assets/test/ember.webp" alt="Ember" width="38" height="38"></div><b>Coach IA</b><p>Apprend ce qui marche pour vous.</p></div><div class="v c4"><div class="i" aria-hidden="true">🎁</div><b>Gratuit</b><p>Pendant tout le test.</p></div></div>
+<div class="vals"><div class="v c1"><div class="i" aria-hidden="true">🔥</div><b>Des défis qui motivent</b><p>Chaque jour, à plusieurs.</p></div><div class="v c2"><div class="i" aria-hidden="true">📣</div><b>Supporters</b><p>Vos victoires, pas chaque valeur.</p></div><div class="v c3 tap" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="coaches" aria-label="Voir tous les coachs IA" data-open-coaches><div class="i" data-tap="Tous les voir"><img src="/assets/test/ember.webp" alt="Ember" width="38" height="38"></div><b>Coach IA</b><p>Apprend ce qui marche pour vous.</p></div><div class="v c4"><div class="i" aria-hidden="true">🎁</div><b>Gratuit</b><p>Pendant tout le test.</p></div></div>
 <div class="box"><p>Pour les personnes avec un diabète de type 1 ou 2 sous capteur (dès 14 ans), et ceux qui les soutiennent.</p><p>On vous demande un commentaire par semaine.</p></div>
 <a class="btn pink" data-form href="https://reply.getinrange.ai/test?lang=fr">Devenir testeur →</a>
 <p class="disc">Pas un dispositif médical. Aucune dose.</p>
 <p class="foot"><a href="/privacy-fr.html">Privacy</a> · <a href="/">getinrange.ai</a></p>
-</div></div></div><script>
+</div></div></div><dialog class="sheet" id="coaches" aria-labelledby="coaches-h"><div class="sh"><div class="sh-top"><div class="grab"></div><h2 id="coaches-h">Découvrez les coachs IA</h2><p>11 coachs IA. Choisissez celui qui vous va.</p><button class="sh-x" type="button" data-close aria-label="Fermer">×</button></div><div class="sh-list"><div class="co"><img data-src="/assets/test/coaches/luma.webp" alt="Luma" width="52" height="52"><div><b>Luma<span class="ai-tag">AI</span></b><span class="d">Se souvient de ce que vous lui avez dit il y a des semaines.</span></div></div><div class="co"><img data-src="/assets/test/coaches/iris.webp" alt="Iris" width="52" height="52"><div><b>Iris<span class="ai-tag">AI</span></b><span class="d">Transforme une semaine chaotique en une prochaine étape.</span></div></div><div class="co"><img data-src="/assets/test/coaches/ava.webp" alt="Ava" width="52" height="52"><div><b>Ava<span class="ai-tag">AI</span></b><span class="d">Voit le long terme, pas seulement aujourd&#x27;hui.</span></div></div><div class="co"><img data-src="/assets/test/coaches/milo.webp" alt="Milo" width="52" height="52"><div><b>Milo<span class="ai-tag">AI</span></b><span class="d">Trouve le côté léger, jamais à vos dépens.</span></div></div><div class="co"><img data-src="/assets/test/coaches/ivy.webp" alt="Ivy" width="52" height="52"><div><b>Ivy<span class="ai-tag">AI</span></b><span class="d">Ne rate aucune victoire, même petite.</span></div></div><div class="co"><img data-src="/assets/test/coaches/kai.webp" alt="Kai" width="52" height="52"><div><b>Kai<span class="ai-tag">AI</span></b><span class="d">Transforme « je devrais… » en défi.</span></div></div><div class="co"><img data-src="/assets/test/coaches/zephyr.webp" alt="Zephyr" width="52" height="52"><div><b>Zephyr<span class="ai-tag">AI</span></b><span class="d">Vous aide à repérer le schéma vous-même.</span></div></div><div class="co"><img data-src="/assets/test/coaches/blaze.webp" alt="Blaze" width="52" height="52"><div><b>Blaze<span class="ai-tag">AI</span></b><span class="d">La réponse d&#x27;abord, puis une phrase pour le pourquoi.</span></div></div><div class="co"><img data-src="/assets/test/coaches/ember.webp" alt="Ember" width="52" height="52"><div><b>Ember<span class="ai-tag">AI</span></b><span class="d">Transforme vos journées en petites expériences.</span></div></div><div class="co"><img data-src="/assets/test/coaches/ren.webp" alt="Ren" width="52" height="52"><div><b>Ren<span class="ai-tag">AI</span></b><span class="d">Vous montre ce qui se répète, jour après jour.</span></div></div><div class="co"><img data-src="/assets/test/coaches/yuki.webp" alt="Yuki" width="52" height="52"><div><b>Yuki<span class="ai-tag">AI</span></b><span class="d">Écoute d&#x27;abord, à votre rythme.</span></div></div></div><div class="sh-foot"><p>Des IA, pas des personnes. Aucun conseil médical, aucune dose.</p><a class="btn" data-form href="https://reply.getinrange.ai/test?lang=fr">Devenir testeur →</a></div></div></dialog><script>
 (function(){var q=new URLSearchParams(location.search),s=(q.get('src')||'').toLowerCase().replace(/[^a-z0-9_\-]/g,'').slice(0,60),
 L=document.documentElement.lang,u='https://reply.getinrange.ai/test?lang='+L+(s?'&src='+encodeURIComponent(s):'');
 document.querySelectorAll('a[data-form]').forEach(function(a){a.href=u});
 if(s)document.querySelectorAll('a[data-lang]').forEach(function(a){a.href=a.getAttribute('href')+'?src='+encodeURIComponent(s)});})();
+</script><script>
+(function(){var d=document.getElementById('coaches'),o=document.querySelector('[data-open-coaches]');if(!d||!o)return;
+function open(){d.querySelectorAll('img[data-src]').forEach(function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')});
+ document.body.classList.add('lock');if(d.showModal)d.showModal();else d.setAttribute('open','')}
+function close(){if(d.close)d.close();else d.removeAttribute('open')}
+d.addEventListener('close',function(){document.body.classList.remove('lock');o.focus()});
+o.addEventListener('click',open);o.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();open()}});
+d.querySelector('[data-close]').addEventListener('click',close);
+d.addEventListener('click',function(ev){if(ev.target===d)close()});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&d.open)close()});})();
 </script></body></html>

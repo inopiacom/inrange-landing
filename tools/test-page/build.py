@@ -170,6 +170,51 @@ SHORT = {
 for _l, _d in SHORT.items():
     T[_l].update(_d)
 
+# Jonas 2026-12-25 15:37: tap Ember → sheet with all 11 AI coaches and one short superpower line each.
+# Lines condensed from docs/coach-personas.md (inrange-backend PR #490). AI coaches, no medical claims, no game words.
+COACH_ORDER = ["luma", "iris", "ava", "milo", "ivy", "kai", "zephyr", "blaze", "ember", "ren", "yuki"]
+COACH_NAMES = {c: c.capitalize() for c in COACH_ORDER}
+POWERS = {
+ "sv": ["Minns det du berättade för veckor sedan.", "Gör en rörig vecka till ett nästa steg.", "Ser helheten, inte bara i dag.",
+        "Hittar det lätta, aldrig på din bekostnad.", "Missar aldrig en vinst, hur liten den än är.", "Gör ”jag borde…” till en utmaning.",
+        "Hjälper dig se mönstret själv.", "Svaret först, en mening om varför.", "Gör dina dagar till små experiment.",
+        "Visar vad som upprepas, dag för dag.", "Lyssnar först, i din takt."],
+ "en": ["Remembers what you told her weeks ago.", "Turns a messy week into one next step.", "Sees the long view, not just today.",
+        "Finds the light side, never at your expense.", "Never misses a win, however small.", "Turns “I should…” into a challenge.",
+        "Helps you spot the pattern yourself.", "Answer first, one sentence of why.", "Turns your days into small experiments.",
+        "Shows you what repeats, day by day.", "Listens first, at your pace."],
+ "es": ["Recuerda lo que le contaste hace semanas.", "Convierte una semana caótica en un siguiente paso.", "Ve el conjunto, no solo el hoy.",
+        "Busca el lado ligero, nunca a tu costa.", "No se le escapa ningún logro, por pequeño que sea.", "Convierte un “debería…” en un reto.",
+        "Te ayuda a ver el patrón por ti mismo.", "Primero la respuesta, luego una frase de por qué.", "Convierte tus días en pequeños experimentos.",
+        "Te muestra lo que se repite, día a día.", "Escucha primero, a tu ritmo."],
+ "de": ["Erinnert sich an das, was du vor Wochen erzählt hast.", "Macht aus einer chaotischen Woche einen nächsten Schritt.", "Sieht das große Ganze, nicht nur heute.",
+        "Findet die leichte Seite, nie auf deine Kosten.", "Übersieht keinen Erfolg, egal wie klein.", "Macht aus „ich sollte…“ eine Challenge.",
+        "Hilft dir, das Muster selbst zu sehen.", "Erst die Antwort, dann ein Satz zum Warum.", "Macht deine Tage zu kleinen Experimenten.",
+        "Zeigt dir, was sich wiederholt, Tag für Tag.", "Hört zuerst zu, in deinem Tempo."],
+ "fr": ["Se souvient de ce que vous lui avez dit il y a des semaines.", "Transforme une semaine chaotique en une prochaine étape.", "Voit le long terme, pas seulement aujourd'hui.",
+        "Trouve le côté léger, jamais à vos dépens.", "Ne rate aucune victoire, même petite.", "Transforme « je devrais… » en défi.",
+        "Vous aide à repérer le schéma vous-même.", "La réponse d'abord, puis une phrase pour le pourquoi.", "Transforme vos journées en petites expériences.",
+        "Vous montre ce qui se répète, jour après jour.", "Écoute d'abord, à votre rythme."],
+ "tr": ["Haftalar önce anlattığını hatırlar.", "Karışık bir haftayı tek bir sonraki adıma çevirir.", "Sadece bugünü değil, büyük resmi görür.",
+        "İşin hafif tarafını bulur, asla senin aleyhine değil.", "Ne kadar küçük olursa olsun hiçbir başarıyı kaçırmaz.", "“Yapmalıyım…”ı bir göreve çevirir.",
+        "Kalıbı kendin görmene yardım eder.", "Önce cevap, sonra tek cümleyle neden.", "Günlerini küçük deneylere çevirir.",
+        "Gün gün neyin tekrarlandığını gösterir.", "Önce dinler, senin hızında."],
+}
+SHEET = {
+ "sv": dict(tap="Möt alla", aria="Visa alla AI-coacher", title="Möt AI-coacherna", sub="11 AI-coacher. Välj den som passar dig.",
+            note="AI, inte människor. Inga medicinska råd, inga doser.", close="Stäng"),
+ "en": dict(tap="Meet all", aria="Show all AI coaches", title="Meet the AI coaches", sub="11 AI coaches. Pick the one that suits you.",
+            note="AI, not people. No medical advice, no doses.", close="Close"),
+ "es": dict(tap="Ver todos", aria="Ver todos los coaches con IA", title="Conoce a los coaches con IA", sub="11 coaches con IA. Elige el que va contigo.",
+            note="IA, no personas. Sin consejos médicos ni dosis.", close="Cerrar"),
+ "de": dict(tap="Alle sehen", aria="Alle KI-Coaches anzeigen", title="Lerne die KI-Coaches kennen", sub="11 KI-Coaches. Such dir den aus, der zu dir passt.",
+            note="KI, keine Menschen. Keine medizinischen Ratschläge, keine Dosierungen.", close="Schließen"),
+ "fr": dict(tap="Tous les voir", aria="Voir tous les coachs IA", title="Découvrez les coachs IA", sub="11 coachs IA. Choisissez celui qui vous va.",
+            note="Des IA, pas des personnes. Aucun conseil médical, aucune dose.", close="Fermer"),
+ "tr": dict(tap="Hepsini gör", aria="Tüm yapay zekâ koçlarını göster", title="Yapay zekâ koçlarıyla tanış", sub="11 yapay zekâ koçu. Sana uyanı seç.",
+            note="Yapay zekâ, insan değil. Tıbbi tavsiye ve doz yok.", close="Kapat"),
+}
+
 CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -208,6 +253,36 @@ h1 span{display:inline-block;background:#fff;border:3px solid #062E35;border-rad
 .me p{font-size:15px;line-height:1.4;font-weight:600;text-align:left}
 .disc{text-align:center;font-size:13px;font-weight:600;margin-top:20px;opacity:.85}
 .foot{text-align:center;font-size:12px;margin-top:8px;opacity:.75}
+
+.v.tap{cursor:pointer}
+.v.tap .i{position:relative;background:#FF8CC6;animation:pulse 2.2s ease-in-out infinite}
+.v.tap .i::after{content:attr(data-tap);position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;
+ font:900 9.5px/1 Nunito,Inter,sans-serif;background:#062E35;color:#CCF03C;border-radius:6px;padding:2px 5px}
+.v.tap:focus-visible{outline:4px solid #7C3AED;outline-offset:3px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(124,58,237,.55)}50%{box-shadow:0 0 0 8px rgba(124,58,237,0)}}
+dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:560px;max-height:88vh;border:4px solid #062E35;border-bottom:0;
+ border-radius:26px 26px 0 0;padding:0;background:#fff;color:#062E35;overflow:hidden}
+dialog.sheet::backdrop{background:rgba(6,46,53,.55)}
+.sh{display:flex;flex-direction:column;max-height:88vh}
+.sh-top{padding:12px 18px 10px;border-bottom:3px solid #062E35;background:linear-gradient(135deg,#2ED3B7,#CCF03C);position:relative}
+.sh-top .grab{width:44px;height:5px;border-radius:3px;background:#062E35;opacity:.35;margin:0 auto 8px}
+.sh-top h2{font:900 23px/1.15 Nunito,Inter,sans-serif;padding-right:44px}
+.sh-top p{font-size:14px;font-weight:600;margin-top:3px}
+.sh-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:12px;border:3px solid #062E35;background:#fff;
+ font:900 22px/1 Nunito,Inter,sans-serif;color:#062E35;cursor:pointer}
+.sh-list{overflow-y:auto;padding:8px 16px 4px;-webkit-overflow-scrolling:touch}
+.co{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:2px solid #EEF3F1}
+.co:last-child{border-bottom:0}
+.co img{width:52px;height:52px;border-radius:50%;border:3px solid #062E35;flex:none;background:#E8F7F4}
+.co b{display:block;font:900 17px/1.1 Nunito,Inter,sans-serif}
+.co .d{display:block;font-size:14px;line-height:1.3;margin-top:2px}
+.ai-tag{display:inline-block;font:900 10px/1 Nunito,Inter,sans-serif;letter-spacing:.5px;background:#FF8CC6;border:2px solid #062E35;border-radius:5px;padding:2px 5px;margin-left:6px;vertical-align:2px}
+.sh-foot{padding:10px 16px 18px;border-top:3px solid #062E35;background:#FAF5EE}
+.sh-foot p{font-size:12.5px;font-weight:600;text-align:center}
+.sh-foot .btn{margin-top:10px;padding:15px 12px;font-size:20px}
+body.lock{overflow:hidden}
+@media (min-width:900px){dialog.sheet{inset:0;margin:auto;border-bottom:4px solid #062E35;border-radius:26px;max-height:84vh}.sh{max-height:84vh}}
+@media (prefers-reduced-motion:reduce){.v.tap .i{animation:none}}
 @media (min-width:900px){
  .wrap{max-width:1040px;padding:28px 40px 40px}
  .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:start;margin-top:10px}
@@ -248,7 +323,12 @@ def page(lang: str) -> str:
     vals = ""
     for k, (ic, h, p) in enumerate(t["values"], 1):
         icon = '<img src="/assets/test/ember.webp" alt="Ember" width="38" height="38">' if k == 3 else ic
-        vals += f'<div class="v c{k}"><div class="i"{"" if k == 3 else ' aria-hidden="true"'}>{icon}</div><b>{e(h)}</b><p>{e(p)}</p></div>'
+        if k == 3:
+            vals += (f'<div class="v c{k} tap" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="coaches" '
+                     f'aria-label="{e(SHEET[lang]["aria"])}" data-open-coaches><div class="i" data-tap="{e(SHEET[lang]["tap"])}">{icon}</div>'
+                     f'<b>{e(h)}</b><p>{e(p)}</p></div>')
+        else:
+            vals += f'<div class="v c{k}"><div class="i" aria-hidden="true">{icon}</div><b>{e(h)}</b><p>{e(p)}</p></div>'
     form = f"{FORM}?lang={lang}"
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -279,8 +359,33 @@ def page(lang: str) -> str:
 <a class="btn pink" data-form href="{form}">{e(t['cta'])} →</a>
 <p class="disc">{e(t['disc'])}</p>
 <p class="foot"><a href="/privacy{'' if lang == 'en' else '-' + lang}.html">Privacy</a> · <a href="/">getinrange.ai</a></p>
-</div></div></div>{JS}</body></html>
+</div></div></div>{sheet(lang)}{JS}{SHEET_JS}</body></html>
 """
+
+
+def sheet(lang: str) -> str:
+    t, sh = T[lang], SHEET[lang]
+    rows = "".join(f'<div class="co"><img data-src="/assets/test/coaches/{c}.webp" alt="{COACH_NAMES[c]}" width="52" height="52">'
+                   f'<div><b>{COACH_NAMES[c]}<span class="ai-tag">AI</span></b><span class="d">{e(POWERS[lang][i])}</span></div></div>'
+                   for i, c in enumerate(COACH_ORDER))
+    return (f'<dialog class="sheet" id="coaches" aria-labelledby="coaches-h"><div class="sh"><div class="sh-top"><div class="grab"></div>'
+            f'<h2 id="coaches-h">{e(sh["title"])}</h2><p>{e(sh["sub"])}</p>'
+            f'<button class="sh-x" type="button" data-close aria-label="{e(sh["close"])}">×</button></div>'
+            f'<div class="sh-list">{rows}</div><div class="sh-foot"><p>{e(sh["note"])}</p>'
+            f'<a class="btn" data-form href="{FORM}?lang={lang}">{e(t["cta"])} →</a></div></div></dialog>')
+
+
+SHEET_JS = """<script>
+(function(){var d=document.getElementById('coaches'),o=document.querySelector('[data-open-coaches]');if(!d||!o)return;
+function open(){d.querySelectorAll('img[data-src]').forEach(function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')});
+ document.body.classList.add('lock');if(d.showModal)d.showModal();else d.setAttribute('open','')}
+function close(){if(d.close)d.close();else d.removeAttribute('open')}
+d.addEventListener('close',function(){document.body.classList.remove('lock');o.focus()});
+o.addEventListener('click',open);o.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();open()}});
+d.querySelector('[data-close]').addEventListener('click',close);
+d.addEventListener('click',function(ev){if(ev.target===d)close()});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&d.open)close()});})();
+</script>"""
 
 
 def chooser() -> str:
