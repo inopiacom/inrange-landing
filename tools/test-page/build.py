@@ -247,8 +247,8 @@ def page(lang: str) -> str:
     langs = "".join(f'<a data-lang href="/test/{l}/" class="{"on" if l == lang else ""}" lang="{l}">{l.upper()}</a>' for l in LANGS)
     vals = ""
     for k, (ic, h, p) in enumerate(t["values"], 1):
-        icon = '<img src="/assets/test/luma.webp" alt="" width="38" height="38">' if k == 3 else ic
-        vals += f'<div class="v c{k}"><div class="i" aria-hidden="true">{icon}</div><b>{e(h)}</b><p>{e(p)}</p></div>'
+        icon = '<img src="/assets/test/ember.webp" alt="Ember" width="38" height="38">' if k == 3 else ic
+        vals += f'<div class="v c{k}"><div class="i"{"" if k == 3 else ' aria-hidden="true"'}>{icon}</div><b>{e(h)}</b><p>{e(p)}</p></div>'
     form = f"{FORM}?lang={lang}"
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
