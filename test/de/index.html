@@ -33,12 +33,13 @@ h1 span{display:inline-block;background:#fff;border:3px solid #062E35;border-rad
 .btn:active{transform:translateY(5px);box-shadow:0 2px 0 #062E35}
 .btn.pink{background:#FF8CC6}
 .sub{text-align:center;font-size:14px;font-weight:600;margin-top:12px}
-.vals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
-.v{background:#fff;border:3px solid #062E35;border-radius:20px;padding:14px 13px 13px;box-shadow:0 6px 0 #062E35}
+.vals{display:grid;grid-template-columns:1fr;gap:12px;margin-top:24px}
+.v{background:#fff;border:3px solid #062E35;border-radius:20px;padding:12px 14px;box-shadow:0 6px 0 #062E35;display:grid;grid-template-columns:44px 1fr;column-gap:12px;align-items:center;text-align:left}
+.v .i{grid-row:span 2}
 .v .i{width:44px;height:44px;border-radius:14px;border:3px solid #062E35;display:flex;align-items:center;justify-content:center;font-size:23px;line-height:1}
 .v .i img{width:38px;height:38px;border-radius:50%}
-.v b{display:block;font:900 18px/1.1 Nunito,Inter,sans-serif;margin-top:9px}
-.v p{font-size:14px;line-height:1.35;margin-top:4px;font-weight:500}
+.v b{display:block;font:900 17px/1.15 Nunito,Inter,sans-serif}
+.v p{font-size:14px;line-height:1.3;margin-top:2px;font-weight:500}
 .c1 .i{background:#CCF03C}.c2 .i{background:#FF8CC6}.c3 .i{background:#B9A6F2}.c4 .i{background:#FFC21A}
 .box{background:#062E35;color:#fff;border-radius:22px;padding:18px 18px;margin-top:24px;box-shadow:0 6px 0 #7C3AED}
 .box p{font-size:16px;line-height:1.45}
@@ -57,7 +58,7 @@ h1 span{display:inline-block;background:#fff;border:3px solid #062E35;border-rad
  .lead{font-size:20px}
  .btn{display:inline-block;padding:20px 40px}
  .sub{text-align:left}
- .vals{margin-top:34px}
+ .vals{margin-top:34px;grid-template-columns:1fr 1fr}
  .disc{text-align:left}
 }
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
@@ -67,13 +68,13 @@ h1 span{display:inline-block;background:#fff;border:3px solid #062E35;border-rad
 <div class="grid"><div class="hero">
 <img class="beta" src="/assets/test/beta-cheer.webp" alt="" width="220" height="220" fetchpriority="high">
 <h1>Teste inRange<br><span>vor allen anderen.</span></h1>
-<p class="lead">Eine App, die den Alltag mit Diabetes ein bisschen schöner macht, und bei der deine Liebsten dich anfeuern.</p>
+<p class="lead">Diabetes-Alltag, ein bisschen schöner, und deine Liebsten feuern dich an.</p>
 <a class="btn" data-form href="https://reply.getinrange.ai/test?lang=de">Tester werden →</a>
 <p class="sub">Dauert eine Minute.</p>
-<div class="me"><img src="/assets/test/jonas.webp" alt="Jonas" width="56" height="56"><p>Hallo! Ich bin Jonas und habe selbst Diabetes. Ich liebe Gamification und baue gerade inRange, damit Menschen mit Diabetes und ihre Liebsten motiviert bleiben.</p></div>
+<div class="me"><img src="/assets/test/jonas.webp" alt="Jonas" width="56" height="56"><p>Hallo! Ich bin Jonas, habe Diabetes und liebe Gamification. Ich baue inRange, damit wir und unsere Liebsten motiviert bleiben.</p></div>
 </div><div>
-<div class="vals"><div class="v c1"><div class="i" aria-hidden="true">🔥</div><b>Challenges, die dranbleiben lassen</b><p>Kleine tägliche Challenges, gern zusammen mit denen, die dich anfeuern.</p></div><div class="v c2"><div class="i" aria-hidden="true">📣</div><b>Cheer Team</b><p>Wer dich unterstützt, sieht die Erfolge, nicht jeden Wert.</p></div><div class="v c3"><div class="i" aria-hidden="true"><img src="/assets/test/luma.webp" alt="" width="38" height="38"></div><b>KI-Coach</b><p>Lernt, was für dich funktioniert.</p></div><div class="v c4"><div class="i" aria-hidden="true">🎁</div><b>Kostenlos</b><p>Während des Tests ist alles in der App kostenlos.</p></div></div>
-<div class="box"><p>Wir suchen Menschen mit Typ 1 oder Typ 2 und CGM (ab 14 Jahren) und alle, die sie unterstützen.</p><p>Wir bitten nur um eins: einen Kommentar pro Woche, wie es läuft.</p></div>
+<div class="vals"><div class="v c1"><div class="i" aria-hidden="true">🔥</div><b>Challenges, die motivieren</b><p>Täglich, mit deinem Cheer Team.</p></div><div class="v c2"><div class="i" aria-hidden="true">📣</div><b>Cheer Team</b><p>Sieht Erfolge, nicht jeden Wert.</p></div><div class="v c3"><div class="i" aria-hidden="true"><img src="/assets/test/luma.webp" alt="" width="38" height="38"></div><b>KI-Coach</b><p>Lernt, was für dich passt.</p></div><div class="v c4"><div class="i" aria-hidden="true">🎁</div><b>Kostenlos</b><p>Während des ganzen Tests.</p></div></div>
+<div class="box"><p>Für Menschen mit Typ 1 oder Typ 2 und CGM (ab 14) und alle, die sie unterstützen.</p><p>Wir bitten um einen Kommentar pro Woche.</p></div>
 <a class="btn pink" data-form href="https://reply.getinrange.ai/test?lang=de">Tester werden →</a>
 <p class="disc">Kein Medizinprodukt. Keine Dosierungen.</p>
 <p class="foot"><a href="/privacy-de.html">Privacy</a> · <a href="/">getinrange.ai</a></p>

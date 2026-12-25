@@ -116,6 +116,60 @@ T = {
         og1="Test kullanıcısı ol", og2="inRange için"),
 }
 
+# Jonas 2026-12-25 15:35: "korta ner texten ytterligare". Shortest versions, replace the fields above.
+SHORT = {
+    "sv": dict(lead="Diabetesvardagen lite roligare, med dina närmaste som hejar.",
+               hi="Hej! Jag heter Jonas, har själv diabetes och brinner för gamification. Jag bygger inRange för att hjälpa oss och våra nära att hålla motivationen uppe.",
+               values=[("🔥", "Utmaningar som engagerar", "Dagliga, gärna med hejarlaget."),
+                       ("📣", "Hejarlag", "Ser vinsterna, inte varje värde."),
+                       ("🤖", "AI-coach", "Lär sig vad som funkar för dig."),
+                       ("🎁", "Gratis", "Under hela testet.")],
+               who="För dig med typ 1 eller typ 2 och CGM (från 14 år), och dig som stöttar.",
+               ask="Vi ber om en kommentar i veckan.", cta_sub="Tar en minut."),
+    "en": dict(lead="Life with diabetes, a bit more fun, with your people cheering you on.",
+               hi="Hi! I'm Jonas. I have diabetes and a passion for gamification. I'm building inRange to help us, and the people who love us, stay motivated.",
+               values=[("🔥", "Challenges that keep you going", "Small and daily, with your Cheer Team."),
+                       ("📣", "Cheer Team", "They see the wins, not every number."),
+                       ("🤖", "AI coach", "Learns what works for you."),
+                       ("🎁", "Free", "For the whole test.")],
+               who="For people with type 1 or type 2 on a CGM (14+), and those who support them.",
+               ask="We ask for one comment a week.", cta_sub="Takes a minute."),
+    "es": dict(lead="El día a día con diabetes, más divertido, con tu gente animándote.",
+               hi="¡Hola! Soy Jonas, tengo diabetes y me apasiona la gamificación. Estoy creando inRange para ayudarnos, a nosotros y a quienes nos quieren, a seguir motivados.",
+               values=[("🔥", "Retos que te enganchan", "Cada día, con tu equipo."),
+                       ("📣", "Tu equipo", "Ven tus logros, no cada valor."),
+                       ("🤖", "Coach con IA", "Aprende lo que te funciona."),
+                       ("🎁", "Gratis", "Durante toda la prueba.")],
+               who="Para personas con tipo 1 o tipo 2 y MCG (desde 14 años), y quienes las apoyan.",
+               ask="Te pedimos un comentario a la semana.", cta_sub="Un minuto."),
+    "de": dict(lead="Diabetes-Alltag, ein bisschen schöner, und deine Liebsten feuern dich an.",
+               hi="Hallo! Ich bin Jonas, habe Diabetes und liebe Gamification. Ich baue inRange, damit wir und unsere Liebsten motiviert bleiben.",
+               values=[("🔥", "Challenges, die motivieren", "Täglich, mit deinem Cheer Team."),
+                       ("📣", "Cheer Team", "Sieht Erfolge, nicht jeden Wert."),
+                       ("🤖", "KI-Coach", "Lernt, was für dich passt."),
+                       ("🎁", "Kostenlos", "Während des ganzen Tests.")],
+               who="Für Menschen mit Typ 1 oder Typ 2 und CGM (ab 14) und alle, die sie unterstützen.",
+               ask="Wir bitten um einen Kommentar pro Woche.", cta_sub="Dauert eine Minute."),
+    "fr": dict(lead="Le quotidien avec le diabète, plus fun, avec vos proches qui vous encouragent.",
+               hi="Bonjour ! Je suis Jonas, diabétique et passionné de gamification. Je crée inRange pour nous aider, nous et nos proches, à rester motivés.",
+               values=[("🔥", "Des défis qui motivent", "Chaque jour, à plusieurs."),
+                       ("📣", "Supporters", "Vos victoires, pas chaque valeur."),
+                       ("🤖", "Coach IA", "Apprend ce qui marche pour vous."),
+                       ("🎁", "Gratuit", "Pendant tout le test.")],
+               who="Pour les personnes avec un diabète de type 1 ou 2 sous capteur (dès 14 ans), et ceux qui les soutiennent.",
+               ask="On vous demande un commentaire par semaine.", cta_sub="Une minute."),
+    "tr": dict(lead="Diyabetle günlük hayat biraz daha eğlenceli, sevdiklerin de seni destekliyor.",
+               hi="Merhaba! Ben Jonas, diyabetim var ve oyunlaştırmaya tutkuyla bağlıyım. inRange'i, bizim ve sevdiklerimizin motivasyonunu korumak için geliştiriyorum.",
+               values=[("🔥", "Seni motive eden görevler", "Her gün, destek ekibinle."),
+                       ("📣", "Destek ekibi", "Başarıları görür, her değeri değil."),
+                       ("🤖", "Yapay zekâ koçu", "Sana neyin iyi geldiğini öğrenir."),
+                       ("🎁", "Ücretsiz", "Test boyunca.")],
+               who="Tip 1 veya tip 2 diyabeti olup CGM kullananlar (14+) ve onlara destek olanlar için.",
+               ask="Haftada bir yorum rica ediyoruz.", cta_sub="Bir dakika sürer."),
+}
+for _l, _d in SHORT.items():
+    T[_l].update(_d)
+
 CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -138,12 +192,13 @@ h1 span{display:inline-block;background:#fff;border:3px solid #062E35;border-rad
 .btn:active{transform:translateY(5px);box-shadow:0 2px 0 #062E35}
 .btn.pink{background:#FF8CC6}
 .sub{text-align:center;font-size:14px;font-weight:600;margin-top:12px}
-.vals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
-.v{background:#fff;border:3px solid #062E35;border-radius:20px;padding:14px 13px 13px;box-shadow:0 6px 0 #062E35}
+.vals{display:grid;grid-template-columns:1fr;gap:12px;margin-top:24px}
+.v{background:#fff;border:3px solid #062E35;border-radius:20px;padding:12px 14px;box-shadow:0 6px 0 #062E35;display:grid;grid-template-columns:44px 1fr;column-gap:12px;align-items:center;text-align:left}
+.v .i{grid-row:span 2}
 .v .i{width:44px;height:44px;border-radius:14px;border:3px solid #062E35;display:flex;align-items:center;justify-content:center;font-size:23px;line-height:1}
 .v .i img{width:38px;height:38px;border-radius:50%}
-.v b{display:block;font:900 18px/1.1 Nunito,Inter,sans-serif;margin-top:9px}
-.v p{font-size:14px;line-height:1.35;margin-top:4px;font-weight:500}
+.v b{display:block;font:900 17px/1.15 Nunito,Inter,sans-serif}
+.v p{font-size:14px;line-height:1.3;margin-top:2px;font-weight:500}
 .c1 .i{background:#CCF03C}.c2 .i{background:#FF8CC6}.c3 .i{background:#B9A6F2}.c4 .i{background:#FFC21A}
 .box{background:#062E35;color:#fff;border-radius:22px;padding:18px 18px;margin-top:24px;box-shadow:0 6px 0 #7C3AED}
 .box p{font-size:16px;line-height:1.45}
@@ -162,7 +217,7 @@ h1 span{display:inline-block;background:#fff;border:3px solid #062E35;border-rad
  .lead{font-size:20px}
  .btn{display:inline-block;padding:20px 40px}
  .sub{text-align:left}
- .vals{margin-top:34px}
+ .vals{margin-top:34px;grid-template-columns:1fr 1fr}
  .disc{text-align:left}
 }
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}

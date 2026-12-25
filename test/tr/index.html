@@ -33,12 +33,13 @@ h1 span{display:inline-block;background:#fff;border:3px solid #062E35;border-rad
 .btn:active{transform:translateY(5px);box-shadow:0 2px 0 #062E35}
 .btn.pink{background:#FF8CC6}
 .sub{text-align:center;font-size:14px;font-weight:600;margin-top:12px}
-.vals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
-.v{background:#fff;border:3px solid #062E35;border-radius:20px;padding:14px 13px 13px;box-shadow:0 6px 0 #062E35}
+.vals{display:grid;grid-template-columns:1fr;gap:12px;margin-top:24px}
+.v{background:#fff;border:3px solid #062E35;border-radius:20px;padding:12px 14px;box-shadow:0 6px 0 #062E35;display:grid;grid-template-columns:44px 1fr;column-gap:12px;align-items:center;text-align:left}
+.v .i{grid-row:span 2}
 .v .i{width:44px;height:44px;border-radius:14px;border:3px solid #062E35;display:flex;align-items:center;justify-content:center;font-size:23px;line-height:1}
 .v .i img{width:38px;height:38px;border-radius:50%}
-.v b{display:block;font:900 18px/1.1 Nunito,Inter,sans-serif;margin-top:9px}
-.v p{font-size:14px;line-height:1.35;margin-top:4px;font-weight:500}
+.v b{display:block;font:900 17px/1.15 Nunito,Inter,sans-serif}
+.v p{font-size:14px;line-height:1.3;margin-top:2px;font-weight:500}
 .c1 .i{background:#CCF03C}.c2 .i{background:#FF8CC6}.c3 .i{background:#B9A6F2}.c4 .i{background:#FFC21A}
 .box{background:#062E35;color:#fff;border-radius:22px;padding:18px 18px;margin-top:24px;box-shadow:0 6px 0 #7C3AED}
 .box p{font-size:16px;line-height:1.45}
@@ -57,7 +58,7 @@ h1 span{display:inline-block;background:#fff;border:3px solid #062E35;border-rad
  .lead{font-size:20px}
  .btn{display:inline-block;padding:20px 40px}
  .sub{text-align:left}
- .vals{margin-top:34px}
+ .vals{margin-top:34px;grid-template-columns:1fr 1fr}
  .disc{text-align:left}
 }
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
@@ -67,13 +68,13 @@ h1 span{display:inline-block;background:#fff;border:3px solid #062E35;border-rad
 <div class="grid"><div class="hero">
 <img class="beta" src="/assets/test/beta-cheer.webp" alt="" width="220" height="220" fetchpriority="high">
 <h1>inRange&#x27;i<br><span>herkesten önce dene.</span></h1>
-<p class="lead">Diyabetle günlük hayatı biraz daha eğlenceli hale getiren ve yakınlarının seni desteklemesini sağlayan bir uygulama.</p>
+<p class="lead">Diyabetle günlük hayat biraz daha eğlenceli, sevdiklerin de seni destekliyor.</p>
 <a class="btn" data-form href="https://reply.getinrange.ai/test?lang=tr">Test kullanıcısı ol →</a>
-<p class="sub">Doldurmak bir dakika sürer.</p>
-<div class="me"><img src="/assets/test/jonas.webp" alt="Jonas" width="56" height="56"><p>Merhaba! Ben Jonas, ben de diyabetle yaşıyorum. Oyunlaştırmaya tutkuyla bağlıyım ve inRange&#x27;i diyabetli insanların ve onları sevenlerin motivasyonunu korumak için geliştiriyorum.</p></div>
+<p class="sub">Bir dakika sürer.</p>
+<div class="me"><img src="/assets/test/jonas.webp" alt="Jonas" width="56" height="56"><p>Merhaba! Ben Jonas, diyabetim var ve oyunlaştırmaya tutkuyla bağlıyım. inRange&#x27;i, bizim ve sevdiklerimizin motivasyonunu korumak için geliştiriyorum.</p></div>
 </div><div>
-<div class="vals"><div class="v c1"><div class="i" aria-hidden="true">🔥</div><b>Seni motive eden görevler</b><p>Küçük günlük görevler, seni destekleyenlerle birlikte.</p></div><div class="v c2"><div class="i" aria-hidden="true">📣</div><b>Destek ekibi</b><p>Seni destekleyenler her değeri değil, başarılarını görür.</p></div><div class="v c3"><div class="i" aria-hidden="true"><img src="/assets/test/luma.webp" alt="" width="38" height="38"></div><b>Yapay zekâ koçu</b><p>Sana neyin iyi geldiğini öğrenir.</p></div><div class="v c4"><div class="i" aria-hidden="true">🎁</div><b>Ücretsiz</b><p>Test süresince uygulamadaki her şey ücretsiz.</p></div></div>
-<div class="box"><p>Tip 1 veya tip 2 diyabeti olan ve CGM kullananları (14 yaş ve üstü) ve onlara destek olanları arıyoruz.</p><p>Tek isteğimiz: haftada bir, nasıl gittiğine dair bir yorum.</p></div>
+<div class="vals"><div class="v c1"><div class="i" aria-hidden="true">🔥</div><b>Seni motive eden görevler</b><p>Her gün, destek ekibinle.</p></div><div class="v c2"><div class="i" aria-hidden="true">📣</div><b>Destek ekibi</b><p>Başarıları görür, her değeri değil.</p></div><div class="v c3"><div class="i" aria-hidden="true"><img src="/assets/test/luma.webp" alt="" width="38" height="38"></div><b>Yapay zekâ koçu</b><p>Sana neyin iyi geldiğini öğrenir.</p></div><div class="v c4"><div class="i" aria-hidden="true">🎁</div><b>Ücretsiz</b><p>Test boyunca.</p></div></div>
+<div class="box"><p>Tip 1 veya tip 2 diyabeti olup CGM kullananlar (14+) ve onlara destek olanlar için.</p><p>Haftada bir yorum rica ediyoruz.</p></div>
 <a class="btn pink" data-form href="https://reply.getinrange.ai/test?lang=tr">Test kullanıcısı ol →</a>
 <p class="disc">Tıbbi cihaz değildir. Doz önerisi yoktur.</p>
 <p class="foot"><a href="/privacy-tr.html">Privacy</a> · <a href="/">getinrange.ai</a></p>
