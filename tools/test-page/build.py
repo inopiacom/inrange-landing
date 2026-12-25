@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """getinrange.ai/test — playful landing page in front of the tester sign-up form (Jonas 2026-12-25 15:13).
 
+Copy rule (Jonas 15:30): no "game"/"spel"/XP/level/power-up words anywhere; the game feel lives in the design.
 Generates static pages (GitHub Pages, no build step on the server):
   test/index.html        picks the language (?lang=… → browser language → en) and forwards ?src=… to /test/<lang>/
   test/<lang>/index.html one page per app language (sv en es de fr tr), each with its own title/description/OG image
@@ -28,7 +29,7 @@ T = {
         h1a="Testa inRange", h1b="före alla andra.",
         lead="En app som gör diabetesvardagen lite roligare, och låter dina närmaste heja på dig.",
         hi="Hej! Jag heter Jonas, har haft typ 1 sedan 2006 och har byggt inRange.",
-        values=[("🎮", "Spelkänsla", "Utmaningar, sviter och XP som firar det du gör."),
+        values=[("🔥", "Engagemang som håller i längden", "Det blir lättare att orka, varje dag."),
                 ("📣", "Hejarlag", "De som stöttar dig ser vinsterna, inte varje värde."),
                 ("🤖", "AI-coach", "Lär sig vad som funkar för just dig."),
                 ("🎁", "Gratis", "Allt i appen är gratis under testet.")],
@@ -36,14 +37,14 @@ T = {
         ask="Vi ber om en sak: en kommentar i veckan om hur det går.",
         cta="Bli testare", cta_sub="Tar en minut att fylla i.",
         disc="Inte ett medicintekniskt hjälpmedel. Inga doser.",
-        desc="Testa inRange gratis: spelkänsla, hejarlag och en AI-coach för livet med diabetes. Vi söker testare med typ 1 eller typ 2 och CGM, och de som stöttar dem.",
+        desc="Testa inRange gratis: engagemang som håller, hejarlag och en AI-coach för livet med diabetes. Vi söker testare med typ 1 eller typ 2 och CGM, och de som stöttar dem.",
         og1="Bli testare", og2="för inRange"),
     "en": dict(
         title="Become an inRange tester",
         h1a="Try inRange", h1b="before everyone else.",
         lead="An app that makes everyday life with diabetes a bit more fun, and lets the people close to you cheer you on.",
         hi="Hi! I'm Jonas. I've had type 1 since 2006, and I built inRange.",
-        values=[("🎮", "Game feel", "Challenges, streaks and XP that celebrate what you do."),
+        values=[("🔥", "Engagement that lasts", "Makes it easier to keep going, every day."),
                 ("📣", "Cheer Team", "The people who support you see the wins, not every number."),
                 ("🤖", "AI coach", "Learns what works for you."),
                 ("🎁", "Free", "Everything in the app is free during the test.")],
@@ -51,14 +52,14 @@ T = {
         ask="All we ask: one comment a week on how it's going.",
         cta="Become a tester", cta_sub="Takes a minute to fill in.",
         disc="Not a medical device. No dosing advice.",
-        desc="Try inRange for free: game feel, a Cheer Team and an AI coach for life with diabetes. We're looking for testers with type 1 or type 2 on a CGM, and the people who support them.",
+        desc="Try inRange for free: engagement that lasts, a Cheer Team and an AI coach for life with diabetes. We're looking for testers with type 1 or type 2 on a CGM, and the people who support them.",
         og1="Become a tester", og2="for inRange"),
     "es": dict(
         title="Hazte tester de inRange",
         h1a="Prueba inRange", h1b="antes que nadie.",
         lead="Una app que hace el día a día con diabetes un poco más divertido, y deja que tu gente te anime.",
         hi="¡Hola! Soy Jonas, tengo diabetes tipo 1 desde 2006 y he creado inRange.",
-        values=[("🎮", "Como un juego", "Retos, rachas y XP que celebran lo que haces."),
+        values=[("🔥", "Constancia que dura", "Te resulta más fácil seguir, cada día."),
                 ("📣", "Tu equipo", "Quienes te apoyan ven tus logros, no cada valor."),
                 ("🤖", "Coach con IA", "Aprende lo que te funciona a ti."),
                 ("🎁", "Gratis", "Todo en la app es gratis durante la prueba.")],
@@ -66,14 +67,14 @@ T = {
         ask="Solo pedimos una cosa: un comentario a la semana sobre cómo te va.",
         cta="Quiero ser tester", cta_sub="Se rellena en un minuto.",
         disc="No es un producto sanitario. Sin dosis.",
-        desc="Prueba inRange gratis: retos, tu equipo de ánimo y un coach con IA para la vida con diabetes. Buscamos testers con tipo 1 o tipo 2 y MCG, y a quienes los apoyan.",
+        desc="Prueba inRange gratis: constancia que dura, tu equipo de ánimo y un coach con IA para la vida con diabetes. Buscamos testers con tipo 1 o tipo 2 y MCG, y a quienes los apoyan.",
         og1="Hazte tester", og2="de inRange"),
     "de": dict(
         title="Werde Tester für inRange",
         h1a="Teste inRange", h1b="vor allen anderen.",
         lead="Eine App, die den Alltag mit Diabetes ein bisschen schöner macht, und bei der deine Liebsten dich anfeuern.",
         hi="Hallo! Ich bin Jonas, habe seit 2006 Typ 1 und habe inRange gebaut.",
-        values=[("🎮", "Spielgefühl", "Challenges, Serien und XP, die feiern, was du tust."),
+        values=[("🔥", "Motivation, die bleibt", "So fällt es leichter, jeden Tag dranzubleiben."),
                 ("📣", "Cheer Team", "Wer dich unterstützt, sieht die Erfolge, nicht jeden Wert."),
                 ("🤖", "KI-Coach", "Lernt, was für dich funktioniert."),
                 ("🎁", "Kostenlos", "Während des Tests ist alles in der App kostenlos.")],
@@ -81,14 +82,14 @@ T = {
         ask="Wir bitten nur um eins: einen Kommentar pro Woche, wie es läuft.",
         cta="Tester werden", cta_sub="Dauert eine Minute.",
         disc="Kein Medizinprodukt. Keine Dosierungen.",
-        desc="Teste inRange kostenlos: Spielgefühl, ein Cheer Team und ein KI-Coach für das Leben mit Diabetes. Wir suchen Tester mit Typ 1 oder Typ 2 und CGM, und alle, die sie unterstützen.",
+        desc="Teste inRange kostenlos: Motivation, die bleibt, ein Cheer Team und ein KI-Coach für das Leben mit Diabetes. Wir suchen Tester mit Typ 1 oder Typ 2 und CGM, und alle, die sie unterstützen.",
         og1="Werde Tester", og2="für inRange"),
     "fr": dict(
         title="Devenez testeur d'inRange",
         h1a="Testez inRange", h1b="avant tout le monde.",
         lead="Une app qui rend le quotidien avec le diabète un peu plus fun, et qui laisse vos proches vous encourager.",
         hi="Bonjour ! Je m'appelle Jonas, je suis diabétique de type 1 depuis 2006 et j'ai créé inRange.",
-        values=[("🎮", "Esprit jeu", "Défis, séries et XP qui célèbrent ce que vous faites."),
+        values=[("🔥", "Un engagement qui dure", "Plus facile de tenir, chaque jour."),
                 ("📣", "Supporters", "Ceux qui vous soutiennent voient vos victoires, pas chaque valeur."),
                 ("🤖", "Coach IA", "Apprend ce qui marche pour vous."),
                 ("🎁", "Gratuit", "Tout est gratuit dans l'app pendant le test.")],
@@ -96,14 +97,14 @@ T = {
         ask="Une seule demande : un commentaire par semaine sur comment ça se passe.",
         cta="Devenir testeur", cta_sub="Une minute pour remplir.",
         disc="Pas un dispositif médical. Aucune dose.",
-        desc="Testez inRange gratuitement : esprit jeu, supporters et un coach IA pour la vie avec le diabète. Nous cherchons des testeurs de type 1 ou 2 sous capteur, et ceux qui les soutiennent.",
+        desc="Testez inRange gratuitement : un engagement qui dure, des supporters et un coach IA pour la vie avec le diabète. Nous cherchons des testeurs de type 1 ou 2 sous capteur, et ceux qui les soutiennent.",
         og1="Devenez testeur", og2="d'inRange"),
     "tr": dict(
         title="inRange test kullanıcısı ol",
         h1a="inRange'i", h1b="herkesten önce dene.",
         lead="Diyabetle günlük hayatı biraz daha eğlenceli hale getiren ve yakınlarının seni desteklemesini sağlayan bir uygulama.",
         hi="Merhaba! Ben Jonas, 2006'dan beri tip 1 diyabetim var ve inRange'i ben geliştirdim.",
-        values=[("🎮", "Oyun hissi", "Yaptıklarını kutlayan görevler, seriler ve XP."),
+        values=[("🔥", "Kalıcı bağlılık", "Her gün devam etmek daha kolay olur."),
                 ("📣", "Destek ekibi", "Seni destekleyenler her değeri değil, başarılarını görür."),
                 ("🤖", "Yapay zekâ koçu", "Sana neyin iyi geldiğini öğrenir."),
                 ("🎁", "Ücretsiz", "Test süresince uygulamadaki her şey ücretsiz.")],
@@ -111,7 +112,7 @@ T = {
         ask="Tek isteğimiz: haftada bir, nasıl gittiğine dair bir yorum.",
         cta="Test kullanıcısı ol", cta_sub="Doldurmak bir dakika sürer.",
         disc="Tıbbi cihaz değildir. Doz önerisi yoktur.",
-        desc="inRange'i ücretsiz dene: oyun hissi, destek ekibi ve diyabetle yaşam için bir yapay zekâ koçu. Tip 1 veya tip 2 ve CGM kullanan test kullanıcılarını ve onlara destek olanları arıyoruz.",
+        desc="inRange'i ücretsiz dene: kalıcı bağlılık, destek ekibi ve diyabetle yaşam için bir yapay zekâ koçu. Tip 1 veya tip 2 ve CGM kullanan test kullanıcılarını ve onlara destek olanları arıyoruz.",
         og1="Test kullanıcısı ol", og2="inRange için"),
 }
 
@@ -259,7 +260,7 @@ h1 span{display:inline-block;background:#fff;border:5px solid #062E35;border-rad
 .beta{position:absolute;right:50px;top:110px;width:400px}
 </style><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&display=block" rel="stylesheet"></head><body>
 <img class="logo" src="ROOT/assets/inrange-wordmark.svg"><h1>OG1<br><span>OG2</span></h1>
-<div class="chips"><b>🎮</b><b>📣</b><b>🤖</b><b>🎁</b></div>
+<div class="chips"><b>🔥</b><b>📣</b><b>🤖</b><b>🎁</b></div>
 <img class="beta" src="ROOT/assets/test/beta-cheer.webp"></body></html>"""
 
 
