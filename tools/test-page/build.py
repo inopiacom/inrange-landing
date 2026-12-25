@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """getinrange.ai/test — playful landing page in front of the tester sign-up form (Jonas 2026-12-25 15:13).
 
-Copy rule (Jonas 15:30/15:32): no "game"/"spel"/XP/level/power-up words anywhere (challenges/utmaningar are fine); the game feel lives in the design.
+Copy rule (Jonas 15:30/15:32): no "game"/"spel"/XP/level/power-up words anywhere (challenges/utmaningar are fine; "gamification" only in Jonas's hello line, Jonas 15:34); the game feel lives in the design.
 Generates static pages (GitHub Pages, no build step on the server):
   test/index.html        picks the language (?lang=… → browser language → en) and forwards ?src=… to /test/<lang>/
   test/<lang>/index.html one page per app language (sv en es de fr tr), each with its own title/description/OG image
@@ -28,7 +28,7 @@ T = {
         title="Bli testare för inRange",
         h1a="Testa inRange", h1b="före alla andra.",
         lead="En app som gör diabetesvardagen lite roligare, och låter dina närmaste heja på dig.",
-        hi="Hej! Jag heter Jonas, har haft typ 1 sedan 2006 och har byggt inRange.",
+        hi="Hej! Jag heter Jonas och har själv diabetes. Jag brinner för gamification och byggde inRange för att hjälpa andra med diabetes, och deras nära och kära, att hålla motivationen uppe.",
         values=[("🔥", "Utmaningar som engagerar", "Små dagliga utmaningar, gärna tillsammans med dem som hejar på dig."),
                 ("📣", "Hejarlag", "De som stöttar dig ser vinsterna, inte varje värde."),
                 ("🤖", "AI-coach", "Lär sig vad som funkar för just dig."),
@@ -43,7 +43,7 @@ T = {
         title="Become an inRange tester",
         h1a="Try inRange", h1b="before everyone else.",
         lead="An app that makes everyday life with diabetes a bit more fun, and lets the people close to you cheer you on.",
-        hi="Hi! I'm Jonas. I've had type 1 since 2006, and I built inRange.",
+        hi="Hi! I'm Jonas. I live with diabetes myself and I'm passionate about gamification. I built inRange to help people with diabetes, and the people who love them, stay motivated.",
         values=[("🔥", "Challenges that keep you going", "Small daily challenges, together with the people cheering you on."),
                 ("📣", "Cheer Team", "The people who support you see the wins, not every number."),
                 ("🤖", "AI coach", "Learns what works for you."),
@@ -58,7 +58,7 @@ T = {
         title="Hazte tester de inRange",
         h1a="Prueba inRange", h1b="antes que nadie.",
         lead="Una app que hace el día a día con diabetes un poco más divertido, y deja que tu gente te anime.",
-        hi="¡Hola! Soy Jonas, tengo diabetes tipo 1 desde 2006 y he creado inRange.",
+        hi="¡Hola! Soy Jonas y vivo con diabetes. Me apasiona la gamificación y creé inRange para ayudar a las personas con diabetes, y a quienes las quieren, a mantener la motivación.",
         values=[("🔥", "Retos que te enganchan", "Pequeños retos diarios, junto a quienes te animan."),
                 ("📣", "Tu equipo", "Quienes te apoyan ven tus logros, no cada valor."),
                 ("🤖", "Coach con IA", "Aprende lo que te funciona a ti."),
@@ -73,7 +73,7 @@ T = {
         title="Werde Tester für inRange",
         h1a="Teste inRange", h1b="vor allen anderen.",
         lead="Eine App, die den Alltag mit Diabetes ein bisschen schöner macht, und bei der deine Liebsten dich anfeuern.",
-        hi="Hallo! Ich bin Jonas, habe seit 2006 Typ 1 und habe inRange gebaut.",
+        hi="Hallo! Ich bin Jonas und habe selbst Diabetes. Ich liebe Gamification und habe inRange gebaut, damit Menschen mit Diabetes und ihre Liebsten motiviert bleiben.",
         values=[("🔥", "Challenges, die dranbleiben lassen", "Kleine tägliche Challenges, gern zusammen mit denen, die dich anfeuern."),
                 ("📣", "Cheer Team", "Wer dich unterstützt, sieht die Erfolge, nicht jeden Wert."),
                 ("🤖", "KI-Coach", "Lernt, was für dich funktioniert."),
@@ -88,7 +88,7 @@ T = {
         title="Devenez testeur d'inRange",
         h1a="Testez inRange", h1b="avant tout le monde.",
         lead="Une app qui rend le quotidien avec le diabète un peu plus fun, et qui laisse vos proches vous encourager.",
-        hi="Bonjour ! Je m'appelle Jonas, je suis diabétique de type 1 depuis 2006 et j'ai créé inRange.",
+        hi="Bonjour ! Je m'appelle Jonas et je vis moi-même avec le diabète. Passionné de gamification, j'ai créé inRange pour aider les personnes diabétiques, et ceux qui les aiment, à garder la motivation.",
         values=[("🔥", "Des défis qui motivent", "De petits défis quotidiens, avec ceux qui vous encouragent."),
                 ("📣", "Supporters", "Ceux qui vous soutiennent voient vos victoires, pas chaque valeur."),
                 ("🤖", "Coach IA", "Apprend ce qui marche pour vous."),
@@ -103,7 +103,7 @@ T = {
         title="inRange test kullanıcısı ol",
         h1a="inRange'i", h1b="herkesten önce dene.",
         lead="Diyabetle günlük hayatı biraz daha eğlenceli hale getiren ve yakınlarının seni desteklemesini sağlayan bir uygulama.",
-        hi="Merhaba! Ben Jonas, 2006'dan beri tip 1 diyabetim var ve inRange'i ben geliştirdim.",
+        hi="Merhaba! Ben Jonas, ben de diyabetle yaşıyorum. Oyunlaştırmaya tutkuyla bağlıyım ve inRange'i diyabetli insanların ve onları sevenlerin motivasyonunu korumak için geliştirdim.",
         values=[("🔥", "Seni motive eden görevler", "Küçük günlük görevler, seni destekleyenlerle birlikte."),
                 ("📣", "Destek ekibi", "Seni destekleyenler her değeri değil, başarılarını görür."),
                 ("🤖", "Yapay zekâ koçu", "Sana neyin iyi geldiğini öğrenir."),
