@@ -32,6 +32,34 @@
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Tester CTA at the top of the hero (Jonas 2026-12-28). Solid teal deep -> mid only:
+       --on-teal on --teal-mid is 4.75:1, so no stop drifts into the pale teal under text. */
+    .beta-cta { position: relative; display: inline-flex; align-items: center; gap: 12px; max-width: 100%;
+      margin: 0 auto 28px; padding: 10px 12px 10px 16px; border-radius: 999px; overflow: hidden; isolation: isolate;
+      background: linear-gradient(135deg, var(--teal-deep), var(--teal-mid)); color: var(--on-teal);
+      text-decoration: none; font-weight: 600; font-size: 15px; line-height: 1.25; text-align: left;
+      box-shadow: 0 0 0 4px rgba(42, 167, 167, 0.18), 0 14px 44px -12px rgba(26, 123, 129, 0.65);
+      animation: beta-glow 2.8s ease-in-out infinite; transition: transform 0.15s ease, box-shadow 0.2s ease; }
+    .beta-cta::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 248, 240, 0.26) 50%, transparent 70%);
+      transform: translateX(-110%); animation: beta-shine 3.6s ease-in-out 0.6s infinite; }
+    .beta-cta:hover { transform: translateY(-2px); box-shadow: 0 0 0 6px rgba(42, 167, 167, 0.24), 0 18px 54px -10px rgba(26, 123, 129, 0.75); }
+    .beta-cta:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 4px; }
+    .beta-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--mint);
+      box-shadow: 0 0 0 0 rgba(126, 216, 184, 0.7); animation: beta-ping 1.8s ease-out infinite; }
+    .beta-text { display: flex; flex-wrap: wrap; column-gap: 8px; }
+    .beta-text b { font-weight: 800; letter-spacing: 0.01em; }
+    .beta-text span { font-weight: 500; opacity: 0.92; }
+    .beta-go { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+      background: var(--on-teal); color: var(--teal-deep); font-weight: 800; transition: transform 0.2s ease; }
+    .beta-cta:hover .beta-go { transform: translateX(3px); }
+    @keyframes beta-shine { 0% { transform: translateX(-110%); } 55%, 100% { transform: translateX(110%); } }
+    @keyframes beta-ping { 0% { box-shadow: 0 0 0 0 rgba(126, 216, 184, 0.7); } 80%, 100% { box-shadow: 0 0 0 10px rgba(126, 216, 184, 0); } }
+    @keyframes beta-glow { 50% { box-shadow: 0 0 0 7px rgba(42, 167, 167, 0.12), 0 16px 52px -10px rgba(26, 123, 129, 0.8); } }
+    @media (max-width: 640px) { .beta-cta { font-size: 14px; gap: 10px; } .beta-text span { font-size: 13px; } }
+    @media (prefers-reduced-motion: reduce) { .beta-cta, .beta-cta::after, .beta-dot { animation: none; } .beta-cta::after { display: none; } }
+  </style>
   <script src="appstore.js"></script>
   <script src="/m.js" defer></script>
 </head>
@@ -69,6 +97,11 @@
 
   <main>
     <section class="hero container">
+      <a class="beta-cta" href="/test/?src=home-banner">
+        <span class="beta-dot" aria-hidden="true"></span>
+        <span class="beta-text"><b>Join the beta</b><span>Try new features first and help shape inRange</span></span>
+        <span class="beta-go" aria-hidden="true">→</span>
+      </a>
       <img src="assets/monster-steady-400.webp" srcset="assets/monster-steady-200.webp 200w, assets/monster-steady-400.webp 400w" sizes="(max-width: 640px) 150px, 200px" width="200" height="200" fetchpriority="high" alt="beta, the inRange glucose companion, arms up and smiling" class="hero-monster" />
       <span class="pill">For iPhone &amp; Apple Watch · Made by someone who lives with T1D</span>
       <h1>Make diabetes more<br /><span class="gradient-text">rewarding</span>.</h1>
