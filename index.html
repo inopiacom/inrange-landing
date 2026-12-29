@@ -11,6 +11,9 @@
   <meta name="color-scheme" content="light" />
   <meta name="apple-itunes-app" content="app-id=6788735095" />
   <link rel="canonical" href="https://getinrange.ai/" />
+  <link rel="alternate" hreflang="en" href="https://getinrange.ai/" />
+  <link rel="alternate" hreflang="sv" href="https://getinrange.ai/sv/" />
+  <link rel="alternate" hreflang="x-default" href="https://getinrange.ai/" />
 
   <meta property="og:title" content="inRange — Make Diabetes More Rewarding" />
   <meta property="og:description" content="A gamified diabetes companion with challenges, milestones, a personal AI coach and your own supporter group. For iPhone and Apple Watch." />
@@ -60,7 +63,21 @@
     @media (max-width: 640px) { .beta-cta { font-size: 14px; gap: 10px; } .beta-text span { font-size: 13px; } }
     @media (prefers-reduced-motion: reduce) { .beta-cta, .beta-cta::after, .beta-dot { animation: none; } .beta-cta::after { display: none; } }
   </style>
+  <style>
+    /* site-fb-feedback: free, testers, families and Android (Jonas 2026-12-29). */
+    .free-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 640px; margin: 24px auto 20px; text-align: left; }
+    #families { padding-bottom: 0; }
+    #testers { padding-top: 0; }
+    #android { max-width: 640px; margin: 0 auto 40px; }
+    .free-grid h3 { margin-bottom: 6px; }
+    .free-grid ul { margin: 0; padding-left: 18px; }
+    .free-grid li { margin: 4px 0; }
+    .why-sub { max-width: 640px; margin: 20px auto 0; }
+    .android-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; text-align: left; }
+    .android-card p { margin: 0; }
+  </style>
   <script src="appstore.js"></script>
+  <script src="/pricing.js" defer></script>
   <script src="/m.js" defer></script>
 </head>
 <body>
@@ -91,7 +108,10 @@
   <header class="nav">
     <div class="container nav-inner">
       <a href="./" class="brand"><img src="assets/inrange-wordmark.svg" alt="inRange" class="brand-logo" /></a>
-      <a href="#download" class="btn btn-ghost">Download</a>
+      <span style="display:flex;gap:8px">
+        <a href="/sv/" class="btn btn-ghost" hreflang="sv" lang="sv">Svenska</a>
+        <a href="#download" class="btn btn-ghost">Download</a>
+      </span>
     </div>
   </header>
 
@@ -116,7 +136,7 @@
         </a>
         <a href="#features" class="btn btn-ghost">See what's inside →</a>
       </div>
-      <p class="hero-meta">Now on the App Store · Free to download · Wellness companion, not a medical device</p>
+      <p class="hero-meta">Now on the App Store · Free to use · Wellness companion, not a medical device</p>
     </section>
 
     <section id="features" class="values container">
@@ -231,31 +251,89 @@
       </div>
     </section>
 
+    <section id="families" class="pricing container">
+      <div class="pricing-heading">
+        <h2>Made for families</h2>
+        <p class="lede">
+          Live with diabetes yourself and follow someone else? That works. Choose
+          &ldquo;I have diabetes&rdquo; when you start, then connect with the others. You can follow
+          several people, so families where more than one person has diabetes fit right in.
+        </p>
+      </div>
+    </section>
+
     <section id="pricing" class="pricing container">
       <div class="pricing-heading">
-        <h2>Free to download. Premium when you want more.</h2>
+        <h2>Free to use. Premium when you want more.</h2>
         <p class="lede">
-          Try each Premium feature once for free. One subscription covers your whole circle.
+          One subscription covers the family: the people who follow you and the people you
+          follow get Premium too.
         </p>
+      </div>
+      <div class="free-grid">
+        <div class="card">
+          <h3>Free</h3>
+          <ul>
+            <li>Your glucose and Time in Range</li>
+            <li>Challenges and milestones</li>
+            <li>Following and sharing with your circle</li>
+            <li>Everything safety-related, always</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Premium</h3>
+          <ul>
+            <li>Unlimited chat with your coach, who remembers you</li>
+            <li>Meal photos with a carb estimate</li>
+            <li>Insights and a weekly report</li>
+            <li>Try them for free first</li>
+          </ul>
+        </div>
       </div>
       <div class="pricing-grid">
         <div class="card price-card">
           <h3>Monthly</h3>
-          <p class="price-main">$14.99 <span>/ month</span></p>
-          <p class="price-intro">Introductory offer: $8.99 per month for the first 3 months.</p>
+          <p class="price-main"><span data-price="monthly" style="font:inherit;color:inherit">$14.99</span> <span>/ month</span></p>
+          <p class="price-intro">Introductory offer: <span data-price="monthlyIntro">$8.99</span> per month for the first 3 months.</p>
         </div>
         <div class="card price-card">
           <h3>Yearly</h3>
-          <p class="price-main">$119.99 <span>/ year</span></p>
-          <p class="price-intro">Introductory offer: $89.00 for the first year.</p>
+          <p class="price-main"><span data-price="yearly" style="font:inherit;color:inherit">$119.99</span> <span>/ year</span></p>
+          <p class="price-intro">Introductory offer: <span data-price="yearlyIntro">$89.00</span> for the first year.</p>
         </div>
       </div>
       <p class="fine-print pricing-note">
-        Subscribe and everyone who follows you gets Premium too; if a follower subscribes, you get
-        it through them. Subscriptions are sold through the App Store, renew automatically and can
-        be cancelled anytime in your Apple ID settings. There is no free trial. Prices are shown in US dollars and vary by
-        country and include applicable VAT; the App Store shows your local price before you buy.
+        Subscriptions are sold through the App Store, renew automatically and can be cancelled
+        anytime in your Apple ID settings. There is no free trial.
+        <span data-price-only="us">Prices are shown in US dollars and vary by country and include applicable VAT; the App Store shows your local price before you buy.</span>
+        <span data-price-only="se" hidden>Prices are for Sweden, in Swedish kronor, including VAT. The App Store shows your price before you buy.</span>
       </p>
+      <div class="why-sub">
+        <h3>Why a subscription?</h3>
+        <p>
+          The coach and the meal photos run on AI servers, and every chat and every photo costs us
+          money. A subscription pays for that, with no ads and without selling your data.
+          Everything else stays free.
+        </p>
+      </div>
+    </section>
+
+    <section id="testers" class="pricing container">
+      <div class="pricing-heading">
+        <h2>Free for testers</h2>
+        <p class="lede">
+          Testers use all of inRange for free in the test version, as long as they leave at least
+          one piece of feedback a week. Everyone who has helped gets a year of Premium for free.
+        </p>
+        <p><a class="btn btn-ghost" href="/test/?src=home-testers">Become a tester →</a></p>
+      </div>
+    </section>
+
+    <section id="android" class="container">
+      <div class="card android-card">
+        <p><b>Android is coming soon.</b> Sign up and we'll let you know when you can try it.</p>
+        <a class="btn btn-ghost" href="https://reply.getinrange.ai/test?lang=en&amp;src=site-android">Sign up for Android →</a>
+      </div>
     </section>
 
     <section id="download" class="waitlist container">
@@ -318,10 +396,10 @@
       <details>
         <summary>What does it cost?</summary>
         <p>
-          inRange is free to download, and you can try each Premium feature once for free.
+          inRange is free to use, and you can try the Premium features for free first.
           Premium is a monthly or yearly subscription through the App Store — see
-          <a href="#pricing">pricing</a> above. One subscription covers your circle: the people
-          who follow you get Premium too.
+          <a href="#pricing">pricing</a> above. One subscription covers the family: the people
+          who follow you and the people you follow get Premium too.
         </p>
       </details>
       <details>
@@ -333,10 +411,18 @@
         </p>
       </details>
       <details>
+        <summary>Can I have diabetes and follow someone too?</summary>
+        <p>
+          Yes. Choose &ldquo;I have diabetes&rdquo; when you start, then connect with the people you
+          want to follow. You can follow several people, and they can follow you.
+        </p>
+      </details>
+      <details>
         <summary>Android?</summary>
         <p>
-          inRange is available for iPhone and Apple Watch. We'd love to hear from you if you're
-          on Android — drop us a line at <a href="mailto:hello@getinrange.ai">hello@getinrange.ai</a>.
+          Android is coming soon. <a href="https://reply.getinrange.ai/test?lang=en&amp;src=site-android">Sign up</a>
+          and we'll let you know when you can try it. Until then you can follow someone from your
+          browser on Android, using the invite link they send you.
         </p>
       </details>
     </section>
