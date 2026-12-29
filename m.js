@@ -58,6 +58,20 @@
     }
   } catch (e) { /* keep (direct) */ }
   send({ e: 'pv', r: r });
+  // site-fb-feedback (Jonas 2026-12-29): the home page and /sv/ are also counted in Reply's recruitment view,
+  // next to the tester funnel. Same rules: no cookie, nothing stored, only the page and ?src= / utm_source.
+  // Reply keeps a per-day salted hash (thrown away at midnight) and counters; never the raw IP or user agent.
+  if (/^\/(sv\/)?(index\.html)?$/.test(location.pathname)) {
+    try {
+      var q = new URLSearchParams(location.search);
+      var src = (q.get('src') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]+/g, '').slice(0, 40);
+      var sb = new Blob([JSON.stringify({ p: location.pathname, src: src })], { type: 'text/plain' });
+      var RU = 'https://reply.getinrange.ai/site/beacon';
+      if (!(navigator.sendBeacon && navigator.sendBeacon(RU, sb))) {
+        fetch(RU, { method: 'POST', body: sb, mode: 'no-cors', keepalive: true });
+      }
+    } catch (e) { /* statistics must never break the page */ }
+  }
   document.addEventListener('click', function (ev) {
     var a = ev.target && ev.target.closest && ev.target.closest('a[href*="apps.apple.com"]');
     if (!a) return;
