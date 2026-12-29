@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="security-contact" content="security@getinrange.ai" />
+  <meta name="google-site-verification" content="-e9llX-oc1HXdNpBYqb7rHVb9D5eXjnh8JPs7hqgur8" />
+  <title>inRange — din diabeteskompis med spelglädje</title>
+  <meta name="description" content="inRange är en diabeteskompis med spelglädje för dig med typ 1 eller typ 2: roliga utmaningar, milstolpar, en personlig AI-coach och familj och vänner som hejar på dig. Finns i App Store för iPhone och Apple Watch. Inte en medicinteknisk produkt." />
+  <meta name="theme-color" content="#faf5ee" />
+  <meta name="color-scheme" content="light" />
+  <meta name="apple-itunes-app" content="app-id=6788735095" />
+  <link rel="canonical" href="https://getinrange.ai/sv/" />
+  <link rel="alternate" hreflang="en" href="https://getinrange.ai/" />
+  <link rel="alternate" hreflang="sv" href="https://getinrange.ai/sv/" />
+  <link rel="alternate" hreflang="x-default" href="https://getinrange.ai/" />
+
+  <meta property="og:title" content="inRange — gör diabetes lite roligare" />
+  <meta property="og:description" content="En diabeteskompis med utmaningar, milstolpar, en personlig AI-coach och din egen hejarklack. För iPhone och Apple Watch." />
+  <meta property="og:url" content="https://getinrange.ai/sv/" />
+  <meta property="og:locale" content="sv_SE" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://getinrange.ai/og.png?v=20261117" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="inRange: Make Diabetes More Rewarding. Challenges and coach screens on iPhone." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="inRange — gör diabetes lite roligare" />
+  <meta name="twitter:description" content="En diabeteskompis med utmaningar, milstolpar, en personlig AI-coach och din egen hejarklack. För iPhone och Apple Watch." />
+  <meta name="twitter:image" content="https://getinrange.ai/og.png?v=20261117" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Nunito:wght@700;800;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Nunito:wght@700;800;900&amp;display=swap" /></noscript>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    /* Tester CTA at the top of the hero (Jonas 2026-12-28). Solid teal deep -> mid only:
+       --on-teal on --teal-mid is 4.75:1, so no stop drifts into the pale teal under text. */
+    .beta-cta { position: relative; display: inline-flex; align-items: center; gap: 12px; max-width: 100%;
+      margin: 0 auto 28px; padding: 10px 12px 10px 16px; border-radius: 999px; overflow: hidden; isolation: isolate;
+      background: linear-gradient(135deg, var(--teal-deep), var(--teal-mid)); color: var(--on-teal);
+      text-decoration: none; font-weight: 600; font-size: 15px; line-height: 1.25; text-align: left;
+      box-shadow: 0 0 0 4px rgba(42, 167, 167, 0.18), 0 14px 44px -12px rgba(26, 123, 129, 0.65);
+      animation: beta-glow 2.8s ease-in-out infinite; transition: transform 0.15s ease, box-shadow 0.2s ease; }
+    .beta-cta::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 248, 240, 0.26) 50%, transparent 70%);
+      transform: translateX(-110%); animation: beta-shine 3.6s ease-in-out 0.6s infinite; }
+    .beta-cta:hover { transform: translateY(-2px); box-shadow: 0 0 0 6px rgba(42, 167, 167, 0.24), 0 18px 54px -10px rgba(26, 123, 129, 0.75); }
+    .beta-cta:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 4px; }
+    .beta-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--mint);
+      box-shadow: 0 0 0 0 rgba(126, 216, 184, 0.7); animation: beta-ping 1.8s ease-out infinite; }
+    .beta-text { display: flex; flex-wrap: wrap; column-gap: 8px; }
+    .beta-text b { font-weight: 800; letter-spacing: 0.01em; }
+    .beta-text span { font-weight: 500; opacity: 0.92; }
+    .beta-go { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+      background: var(--on-teal); color: var(--teal-deep); font-weight: 800; transition: transform 0.2s ease; }
+    .beta-cta:hover .beta-go { transform: translateX(3px); }
+    @keyframes beta-shine { 0% { transform: translateX(-110%); } 55%, 100% { transform: translateX(110%); } }
+    @keyframes beta-ping { 0% { box-shadow: 0 0 0 0 rgba(126, 216, 184, 0.7); } 80%, 100% { box-shadow: 0 0 0 10px rgba(126, 216, 184, 0); } }
+    @keyframes beta-glow { 50% { box-shadow: 0 0 0 7px rgba(42, 167, 167, 0.12), 0 16px 52px -10px rgba(26, 123, 129, 0.8); } }
+    @media (max-width: 640px) { .beta-cta { font-size: 14px; gap: 10px; } .beta-text span { font-size: 13px; } }
+    @media (prefers-reduced-motion: reduce) { .beta-cta, .beta-cta::after, .beta-dot { animation: none; } .beta-cta::after { display: none; } }
+  </style>
+  <style>
+    /* site-fb-feedback: free, testers, families and Android (Jonas 2026-12-29). */
+    .free-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 640px; margin: 24px auto 20px; text-align: left; }
+    #families { padding-bottom: 0; }
+    #testers { padding-top: 0; }
+    #android { max-width: 640px; margin: 0 auto 40px; }
+    .free-grid h3 { margin-bottom: 6px; }
+    .free-grid ul { margin: 0; padding-left: 18px; }
+    .free-grid li { margin: 4px 0; }
+    .why-sub { max-width: 640px; margin: 20px auto 0; }
+    .android-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; text-align: left; }
+    .android-card p { margin: 0; }
+  </style>
+  <script src="/appstore.js"></script>
+  <script src="/pricing.js" defer></script>
+  <script src="/m.js" defer></script>
+</head>
+<body>
+  <!-- Kortikonerna delar en gradient. Den kan inte bo i CSS: background-clip
+       maskar text, inte SVG-streck, sa stroke maste peka pa en riktig
+       <linearGradient>. Stoppen ar --teal-light och --teal-deep ur styles.css.
+
+       gradientUnits="userSpaceOnUse" ar inte en stilfraga. Default ar
+       objectBoundingBox, och da normaliseras gradienten mot varje elements
+       egen bbox - en exakt lodrat linje som groddens stjalk (M14 26V11) far
+       bredd 0, gradienten blir degenererad och SVG-specen sager att elementet
+       inte ska ritas alls. Stjalken forsvann tyst. Koordinaterna nedan spanner
+       hela viewBoxen, sa alla tre ikoner delar dessutom samma ramp i stallet
+       for att var och en kora hela vagen fran ljus till mork. -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
+    <defs>
+      <linearGradient id="icon-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="28" y2="28">
+        <stop offset="0%" stop-color="#2aa7a7" />
+        <stop offset="100%" stop-color="#0b505b" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="bg-gradient"></div>
+  <div class="bg-blob bg-blob-1"></div>
+  <div class="bg-blob bg-blob-2"></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/sv/" class="brand"><img src="/assets/inrange-wordmark.svg" alt="inRange" class="brand-logo" /></a>
+      <span style="display:flex;gap:8px">
+        <a href="/" class="btn btn-ghost" hreflang="en" lang="en">English</a>
+        <a href="#download" class="btn btn-ghost">Ladda ner</a>
+      </span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <a class="beta-cta" href="/test/sv/?src=home-banner-sv">
+        <span class="beta-dot" aria-hidden="true"></span>
+        <span class="beta-text"><b>Bli testare</b><span>Testa nyheter först och var med och forma inRange</span></span>
+        <span class="beta-go" aria-hidden="true">→</span>
+      </a>
+      <img src="/assets/monster-steady-400.webp" srcset="/assets/monster-steady-200.webp 200w, /assets/monster-steady-400.webp 400w" sizes="(max-width: 640px) 150px, 200px" width="200" height="200" fetchpriority="high" alt="beta, inRanges glukoskompis, med armarna i luften och ett leende" class="hero-monster" />
+      <span class="pill">För iPhone och Apple Watch · Byggd av någon som själv har typ 1</span>
+      <h1>Gör diabetes lite<br /><span class="gradient-text">roligare</span>.</h1>
+      <p class="lede">
+        inRange är en diabeteskompis med spelglädje för dig med typ 1 eller typ 2. Anta roliga
+        utmaningar, fira framstegen, förstå ditt glukos och dela resan med dem som bryr sig om dig.
+      </p>
+      <div class="hero-cta">
+        <a class="appstore-badge when-live" href="https://apps.apple.com/app/id6788735095?pt=1622438&amp;ct=site-hero-sv&amp;mt=8" aria-label="Ladda ner inRange i App Store">
+          <img src="/assets/badges/download-on-the-app-store-black-en.svg" alt="Download on the App Store" width="150" height="50" />
+        </a>
+        <a href="#features" class="btn btn-ghost">Se vad som finns i appen →</a>
+      </div>
+      <p class="hero-meta">Finns i App Store · Gratis att använda · Ett stöd för vardagen, inte en medicinteknisk produkt</p>
+    </section>
+
+    <section id="features" class="values container">
+      <div class="card">
+        <svg class="card-icon" viewBox="0 0 28 28" width="30" height="30" fill="none" stroke="url(#icon-grad)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 4h12v6a6 6 0 0 1-12 0V4Z" />
+          <path d="M8 6H4.5a3.5 3.5 0 0 0 3.8 4.3" />
+          <path d="M20 6h3.5a3.5 3.5 0 0 1-3.8 4.3" />
+          <path d="M14 16v4" />
+          <path d="M9.5 24h9" />
+          <path d="M11 20h6l1 4H10l1-4Z" />
+        </svg>
+        <h3>Utmaningar, belöningar och milstolpar</h3>
+        <p>
+          Time in Range står i fokus. Anta utmaningar som passar dig, samla prestationer, nya
+          nivåer och milstolpar, och få veckostatistik som firar varje vinst. Utan krav på att vara
+          perfekt.
+        </p>
+      </div>
+      <div class="card">
+        <svg class="card-icon" viewBox="0 0 28 28" width="30" height="30" fill="none" stroke="url(#icon-grad)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="10" cy="9" r="3.5" />
+          <circle cx="19.5" cy="10.5" r="2.8" />
+          <path d="M3.5 23c0-3.9 2.9-7 6.5-7s6.5 3.1 6.5 7" />
+          <path d="M16.8 16.6c.8-.4 1.7-.6 2.7-.6 3 0 5 2.6 5 6" />
+        </svg>
+        <h3>Din egen hejarklack</h3>
+        <p>
+          Bjud in familj och vänner med en kod så att de kan följa dig, heja på dig och utmana dig.
+          De får se hur livet med diabetes faktiskt ser ut. Vad du delar väljer du alltid själv.
+        </p>
+      </div>
+      <div class="card">
+        <svg class="card-icon" viewBox="0 0 28 28" width="30" height="30" fill="none" stroke="url(#icon-grad)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6.5 3.5h15A3 3 0 0 1 24.5 6.5v8A3 3 0 0 1 21.5 17.5H12l-5.5 4.5V17.5A3 3 0 0 1 3.5 14.5v-8A3 3 0 0 1 6.5 3.5Z" />
+          <circle cx="9.6" cy="10.5" r="1.2" fill="url(#icon-grad)" stroke="none" />
+          <circle cx="14" cy="10.5" r="1.2" fill="url(#icon-grad)" stroke="none" />
+          <circle cx="18.4" cy="10.5" r="1.2" fill="url(#icon-grad)" stroke="none" />
+        </svg>
+        <h3>En personlig AI-coach, som ni delar</h3>
+        <p>
+          En vänlig AI-coach som lär känna dig genom det du väljer att dela. Chatta i lugn och ro,
+          upptäck mönster och få personliga insikter och vardagstips. De som följer dig kan prata
+          med samma coach för att lära sig hur de bäst stöttar dig.
+        </p>
+      </div>
+      <div class="card">
+        <svg class="card-icon" viewBox="0 0 28 28" width="30" height="30" fill="none" stroke="url(#icon-grad)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9.5A2.5 2.5 0 0 1 6.5 7h3l1.8-2.5h5.4L18.5 7h3A2.5 2.5 0 0 1 24 9.5v11a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 4 20.5v-11Z" />
+          <circle cx="14" cy="15" r="4.5" />
+        </svg>
+        <h3>Fota maten, få en uppskattning av kolhydraterna</h3>
+        <p>
+          Ta en bild och få en AI-uppskattning av måltidens kolhydrater. Uppskattningen kan vara fel
+          och får aldrig användas för insulindosering eller behandlingsbeslut.
+        </p>
+      </div>
+      <div class="card">
+        <svg class="card-icon" viewBox="0 0 28 28" width="30" height="30" fill="none" stroke="url(#icon-grad)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="18" r="6" />
+          <circle cx="11" cy="18" r="1.9" fill="url(#icon-grad)" stroke="none" />
+          <path d="M14.15 9.35A9.2 9.2 0 0 1 19.65 14.85" />
+          <path d="M15.24 6.35A12.4 12.4 0 0 1 22.65 13.76" />
+        </svg>
+        <h3>Apple Hälsa och fler datakällor</h3>
+        <p>
+          Se glukostrender och Time in Range direkt. inRange använder glukos- och insulindata som du
+          redan har i datakällor på nätet, till exempel Apple Hälsa och Nightscout, och Apple Hälsa
+          ger också träning, sömn och puls. inRange ansluter inte till, styr inte och kommunicerar
+          inte med någon medicinteknisk produkt.
+        </p>
+      </div>
+      <div class="card">
+        <svg class="card-icon" viewBox="0 0 28 28" width="30" height="30" fill="none" stroke="url(#icon-grad)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="7" y="7" width="14" height="14" rx="4" />
+          <path d="M10 7l1-4h6l1 4" />
+          <path d="M10 21l1 4h6l1-4" />
+          <path d="M14 11v3l2 1.5" />
+        </svg>
+        <h3>Apple Watch, alltid med dig</h3>
+        <p>
+          Se senaste läget och trenden, chatta med coachen, logga stunder och lägg till
+          komplikationer på urtavlan, till exempel Time in Range.
+        </p>
+      </div>
+    </section>
+
+    <section class="screens container" aria-label="Skärmbilder från inRange">
+      <div class="screens-heading">
+        <span class="pill">I appen</span>
+        <h2>Mer glädje. Mer pepp.<br />Bättre tillsammans.</h2>
+      </div>
+      <div class="screens-row">
+        <img src="/assets/screens/01-home.webp" decoding="async" alt="Hemskärmen: diabetes är ett heltidsjobb, inRange gör det till ett spel du vill vinna" width="598" height="1300" loading="lazy" />
+        <img src="/assets/screens/02-coach.webp" decoding="async" alt="Coachchatten: en coach som förstår dig och ser mönstren" width="598" height="1300" loading="lazy" />
+        <img src="/assets/screens/03-cheers.webp" decoding="async" alt="Hejarop från familj och vänner som följer dig" width="598" height="1300" loading="lazy" />
+        <img src="/assets/screens/04-milestones.webp" decoding="async" alt="Milstolpar: fira varje vinst med veckostatistik, nya nivåer och milstolpar" width="598" height="1300" loading="lazy" />
+        <img src="/assets/screens/05-challenges.webp" decoding="async" alt="Utmaningar: utmana varandra och bygg goda vanor" width="598" height="1300" loading="lazy" />
+        <img src="/assets/screens/06-apple-health.webp" decoding="async" alt="Apple Hälsa: träning, sömn och puls" width="598" height="1300" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="belief container">
+      <div class="belief-inner">
+        <p class="belief-quote">
+          &rdquo;Diabetes är inget projekt man blir klar med. Det följer med hela livet.
+          Du förtjänar någon på din sida som verkligen förstår det.&rdquo;
+        </p>
+        <p class="belief-attrib">— Jonas · grundare · typ 1 sedan 2006</p>
+      </div>
+    </section>
+
+    <section id="families" class="pricing container">
+      <div class="pricing-heading">
+        <h2>Gjord för familjer</h2>
+        <p class="lede">
+          Har du själv diabetes och vill följa någon annan? Det går fint. Välj &rdquo;Jag har
+          diabetes&rdquo; när du börjar och koppla ihop er sedan. Du kan följa flera, så familjer
+          där fler än en har diabetes passar alldeles utmärkt.
+        </p>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing container">
+      <div class="pricing-heading">
+        <h2>Gratis att använda. Premium när du vill ha mer.</h2>
+        <p class="lede">
+          En prenumeration räcker för familjen: de som följer dig och de du följer får också
+          Premium.
+        </p>
+      </div>
+      <div class="free-grid">
+        <div class="card">
+          <h3>Gratis</h3>
+          <ul>
+            <li>Ditt glukos och Time in Range</li>
+            <li>Utmaningar och milstolpar</li>
+            <li>Följa och dela med dina nära</li>
+            <li>Allt som rör säkerhet, alltid</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Premium</h3>
+          <ul>
+            <li>Obegränsad chatt med coachen, som minns dig</li>
+            <li>Matbilder med uppskattade kolhydrater</li>
+            <li>Insikter och veckorapport</li>
+            <li>Prova gratis först</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pricing-grid">
+        <div class="card price-card">
+          <h3>Månad</h3>
+          <p class="price-main"><span data-price="monthly" style="font:inherit;color:inherit">49 kr</span> <span>i månaden</span></p>
+          <p class="price-intro">Introduktionserbjudande: <span data-price="monthlyIntro">29 kr</span> i månaden de första 3 månaderna.</p>
+        </div>
+        <div class="card price-card">
+          <h3>År</h3>
+          <p class="price-main"><span data-price="yearly" style="font:inherit;color:inherit">399 kr</span> <span>om året</span></p>
+          <p class="price-intro">Introduktionserbjudande: <span data-price="yearlyIntro">299 kr</span> det första året.</p>
+        </div>
+      </div>
+      <p class="fine-print pricing-note">
+        Prenumerationen köps i App Store, förnyas automatiskt och kan sägas upp när som helst i
+        inställningarna för ditt Apple-konto. Det finns ingen gratis provperiod.
+        <span data-price-only="se">Priserna gäller i Sverige och är i kronor inklusive moms. App Store visar ditt pris innan du köper.</span>
+        <span data-price-only="us" hidden>Priserna visas i amerikanska dollar, varierar mellan länder och inkluderar moms. App Store visar ditt lokala pris innan du köper.</span>
+      </p>
+      <div class="why-sub">
+        <h3>Varför en prenumeration?</h3>
+        <p>
+          Coachen och matbilderna körs på AI-servrar, och varje chatt och varje bild kostar oss
+          pengar. Prenumerationen betalar för det, utan reklam och utan att vi säljer din data.
+          Allt annat är gratis.
+        </p>
+      </div>
+    </section>
+
+    <section id="testers" class="pricing container">
+      <div class="pricing-heading">
+        <h2>Gratis för testare</h2>
+        <p class="lede">
+          Som testare använder du hela inRange gratis i testversionen, så länge du lämnar minst en
+          kommentar i veckan. Alla som har bidragit får ett års Premium gratis.
+        </p>
+        <p><a class="btn btn-ghost" href="/test/sv/?src=home-testers-sv">Bli testare →</a></p>
+      </div>
+    </section>
+
+    <section id="android" class="container">
+      <div class="card android-card">
+        <p><b>Android kommer snart.</b> Anmäl intresse, så hör vi av oss när du kan prova.</p>
+        <a class="btn btn-ghost" href="https://reply.getinrange.ai/test?lang=sv&amp;src=site-android-sv">Anmäl intresse →</a>
+      </div>
+    </section>
+
+    <section id="download" class="waitlist container">
+      <h2>Skaffa inRange.</h2>
+      <p class="lede">Ladda ner inRange och gör den till din.</p>
+      <a class="appstore-badge" href="https://apps.apple.com/app/id6788735095?pt=1622438&amp;ct=site-download-sv&amp;mt=8" aria-label="Ladda ner inRange i App Store">
+        <img src="/assets/badges/download-on-the-app-store-black-en.svg" alt="Download on the App Store" width="150" height="50" />
+      </a>
+      <p class="fine-print">För iPhone och Apple Watch.</p>
+    </section>
+
+    <section class="faq container" aria-labelledby="free-tools-h">
+      <h2 id="free-tools-h">Gratis verktyg för time in range</h2>
+      <p class="lede">Kalkylatorer som körs i din webbläsare och guider om CGM-mått med källor.</p>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+        <a class="btn btn-ghost" href="/sv/time-in-range-kalkylator/">Time in Range-kalkylator</a>
+        <a class="btn btn-ghost" href="/sv/mmol-till-mg-dl/">mmol/L ↔ mg/dL</a>
+        <a class="btn btn-ghost" href="/sv/gmi-kalkylator/">GMI-kalkylator</a>
+        <a class="btn btn-ghost" href="/sv/guider/">Alla guider →</a>
+        <a class="btn btn-ghost" href="/sv/ordlista/">Ordlista</a>
+      </p>
+    </section>
+
+    <section class="faq container">
+      <h2>Vanliga frågor</h2>
+      <details>
+        <summary>Är det här en medicinteknisk produkt?</summary>
+        <p>
+          Nej. inRange är ett stöd för vardagen, inte en medicinteknisk produkt. Appen ställer inga
+          diagnoser, rekommenderar inga insulindoser, ger inga kritiska larm och ersätter inte
+          vården. AI-insikter kan vara fel. Använd aldrig inRange för behandlingsbeslut eller i en
+          nödsituation. Följ din behandlingsplan och ditt vårdteam.
+        </p>
+      </details>
+      <details>
+        <summary>Vilken glukosdata fungerar med inRange?</summary>
+        <p>
+          inRange använder glukos- och insulindata som du redan har i datakällor på nätet, till
+          exempel Apple Hälsa och Nightscout, och konton för delning av glukosdata som stöds och
+          som du väljer att koppla. Apple Hälsa ger också vardagssammanhang som aktivitet, sömn och
+          puls, och du kan alltid logga värden för hand. Vilken data som finns beror på din
+          uppsättning.
+        </p>
+        <p>
+          inRange ansluter inte till, styr inte och kommunicerar inte med någon medicinteknisk produkt.
+        </p>
+        <p>
+          Läs mer: <a href="/sv/guider/cgm-data-apple-halsa-nightscout/">så når CGM-data appar via Apple Hälsa och Nightscout</a>.
+        </p>
+      </details>
+      <details>
+        <summary>Vad ser de som följer mig?</summary>
+        <p>
+          Bara det du väljer att dela, och bara de du bjuder in med en kod från appen. De som följer
+          dig kan se dina framsteg, heja på dig, föreslå och vara med i utmaningar och prata med din
+          coach för att lära sig hur de kan stötta dig. Du kan ta bort en följare när du vill.
+        </p>
+      </details>
+      <details>
+        <summary>Vad kostar det?</summary>
+        <p>
+          inRange är gratis att använda, och du kan prova Premium gratis först. Premium är en
+          prenumeration per månad eller år via App Store, se <a href="#pricing">priser</a> ovan.
+          En prenumeration räcker för familjen: de som följer dig och de du följer får också Premium.
+        </p>
+      </details>
+      <details>
+        <summary>Var lagras min data?</summary>
+        <p>
+          I EU (Stockholm), för alla. Krypterad både lagrad och under överföring. Säljs aldrig till
+          annonsörer eller andra. Du kan radera allt från appen. Läs mer i vår
+          <a href="/privacy-sv.html">integritetspolicy</a>.
+        </p>
+      </details>
+      <details>
+        <summary>Kan jag ha diabetes själv och följa någon annan?</summary>
+        <p>
+          Ja. Välj &rdquo;Jag har diabetes&rdquo; när du börjar och koppla sedan ihop dig med dem du
+          vill följa. Du kan följa flera, och de kan följa dig.
+        </p>
+      </details>
+      <details>
+        <summary>Android?</summary>
+        <p>
+          Android kommer snart. <a href="https://reply.getinrange.ai/test?lang=sv&amp;src=site-android-sv">Anmäl intresse</a>,
+          så hör vi av oss när du kan prova. Redan nu kan du följa någon i webbläsaren på Android,
+          med inbjudningslänken du får.
+        </p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><img src="/assets/inrange-wordmark.svg" alt="inRange" class="brand-logo" /></div>
+      <nav class="footer-links">
+        <a href="/sv/guider/">Verktyg och guider</a>
+        <a href="/privacy-sv.html">Integritet</a>
+        <a href="/terms-sv.html">Villkor</a>
+        <a href="/security.html">Säkerhet</a>
+        <a href="mailto:hello@getinrange.ai">Kontakt</a>
+      </nav>
+      <p class="footer-copy">© 2026 Inopia AB. Gjord i Stockholm, med passion ❤️ för teknik.</p>
+    </div>
+  </footer>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>
