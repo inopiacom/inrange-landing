@@ -29,13 +29,13 @@
 
   <main class="container" style="max-width:780px;padding:60px 24px 100px">
     <h1 style="font-size:40px;font-weight:800;letter-spacing:-0.02em;margin-bottom:12px">Privacy Policy</h1>
-    <p style="color:var(--fg-2);margin-bottom:8px">Last updated: 2026-12-29</p>
+    <p style="color:var(--fg-2);margin-bottom:8px">Last updated: 2026-12-31</p>
     <p style="color:var(--fg-2);margin-bottom:8px">Effective: 2026-12-13</p>
     <nav aria-label="Language" style="color:var(--fg-2);margin-bottom:40px;line-height:1.9">Language: <strong style="color:var(--fg-1)">English</strong> · <a href="privacy-sv.html" hreflang="sv" lang="sv" style="color:var(--accent-1)">Svenska</a> · <a href="privacy-es.html" hreflang="es" lang="es" style="color:var(--accent-1)">Español</a> · <a href="privacy-de.html" hreflang="de" lang="de" style="color:var(--accent-1)">Deutsch</a> · <a href="privacy-fr.html" hreflang="fr" lang="fr" style="color:var(--accent-1)">Français</a> · <a href="privacy-tr.html" hreflang="tr" lang="tr" style="color:var(--accent-1)">Türkçe</a></nav>
 
     <section style="color:var(--fg-1);line-height:1.7">
 
-      <p>inRange AI (“<strong>inRange</strong>”, “<strong>we</strong>”, “<strong>us</strong>”) is a personal coaching service for people living with Type 1 or Type 2 diabetes. This policy explains what data we collect, why we collect it, how we protect it, and the rights you have. It applies to the inRange iOS app, the inRange web experience at <a href="https://getinrange.ai" style="color:var(--accent-1)">getinrange.ai</a>, and the coaching conversations you have with us over Telegram or in-app.</p>
+      <p>inRange AI (“<strong>inRange</strong>”, “<strong>we</strong>”, “<strong>us</strong>”) is a personal coaching service for people living with Type 1 or Type 2 diabetes. This policy explains what data we collect, why we collect it, how we protect it, and the rights you have. It applies to the inRange iOS and Android apps, the inRange web experience at <a href="https://getinrange.ai" style="color:var(--accent-1)">getinrange.ai</a>, and the coaching conversations you have with us over Telegram or in-app.</p>
 
       <p><strong>Wellness, not medical device.</strong> inRange is a wellness product. We do not diagnose disease, we do not recommend insulin doses, and we are not a substitute for medical care. Nothing in the service should be treated as a critical alert. Always follow the guidance of your healthcare team.</p>
 
@@ -93,6 +93,7 @@
       <p>We share the minimum amount of data needed with the following processors:</p>
       <ul style="margin-left:24px">
         <li><strong>Apple</strong> — Sign in with Apple, StoreKit purchases, HealthKit permissions, push notifications. Governed by Apple’s privacy terms.</li>
+        <li><strong>Google</strong> — Sign in with Google, Google Play Billing purchases, Health Connect permissions, push notifications through Firebase Cloud Messaging, and app integrity checks on Android. Governed by Google’s privacy terms.</li>
         <li><strong>Anthropic (Claude)</strong> — the language model that writes the coach’s replies. It also reads meal photos you send to estimate carbs, and writes short coach texts such as your Home greeting, morning brief and lessons. The context each request needs is sent with that request. Anthropic’s enterprise terms prohibit training on this data and require deletion of inputs within 30 days.</li>
         <li><strong>OpenAI</strong> — answers coach messages if Anthropic is unavailable (GPT), transcribes voice messages (Whisper), creates search vectors of chat messages so the coach can remember earlier conversations, and generates your personal AI-avatar. Input is retained by OpenAI for 30 days for abuse monitoring, then deleted. OpenAI’s terms prohibit training on API data.</li>
         <li><strong>Fly.io</strong> — our infrastructure host in Stockholm, Sweden. Fly.io processes data only to operate the servers.</li>
@@ -148,10 +149,19 @@
       <h2 style="font-size:24px;font-weight:700;margin-top:40px;margin-bottom:16px">10. Automated decision-making</h2>
       <p>The coach uses machine learning to personalise its responses. It does <em>not</em> make legal or similarly significant automated decisions about you. All coach output is advisory and never overrides your own clinical decisions.</p>
 
-      <h2 style="font-size:24px;font-weight:700;margin-top:40px;margin-bottom:16px">11. Changes to this policy</h2>
+      <h2 style="font-size:24px;font-weight:700;margin-top:40px;margin-bottom:16px">11. The Android app (Google Play)</h2>
+      <p>The inRange Android app works like the iOS app and follows this policy in full. Where Android uses Google services instead of Apple ones, this is what happens:</p>
+      <p><strong>Sign in with Google.</strong> On Android you sign in with your Google account. We receive a Google ID token with your Google account ID, your name and your email address. We use them only to create your account and let you sign in again. We never see your Google password.</p>
+      <p><strong>Health Connect.</strong> Only if you allow it in Android&rsquo;s Health Connect, inRange reads these data types: steps, distance, floors climbed, exercise sessions, active calories burned, sleep, heart rate, resting heart rate, respiratory rate, nutrition and blood glucose. inRange only reads, it never writes to Health Connect. The data is sent to your inRange account and used for one thing: to give you context and insights in the app, such as how activity and sleep relate to your glucose. You can turn each permission off at any time in Health Connect, and delete the data together with your account. We never sell Health Connect data, never use it for advertising, never share it with third parties except the processors in Section 4 that we need to run the service, and never use it to train foundation models. The use of information received from Health Connect adheres to the <a href="https://support.google.com/googleplay/android-developer/answer/12991134" style="color:var(--accent-1)">Health Connect Permissions policy</a>, including the Limited Use requirements.</p>
+      <p><strong>Subscriptions through Google Play.</strong> On Android, purchases are handled by Google Play Billing. We receive a purchase token and your subscription status from Google. We never see or store your payment card information.</p>
+      <p><strong>Notifications.</strong> On Android we send notifications through Firebase Cloud Messaging (Google). Google receives a device token and the content of the notification, only to deliver it.</p>
+      <p><strong>App integrity.</strong> To protect your account from modified or counterfeit copies of the app, the Android app sends a short technical signal with its requests: whether the app is the genuine version signed by us, and whether the device is rooted or has a debugger attached. We may also use Google&rsquo;s Play Integrity API, which gives us Google&rsquo;s assessment of the app and the device. These signals contain no health data and are used only for security.</p>
+      <p><strong>Diagnostics.</strong> On Android, the technical logs in Section 1 contain the Android version instead of the iOS version.</p>
+
+      <h2 style="font-size:24px;font-weight:700;margin-top:40px;margin-bottom:16px">12. Changes to this policy</h2>
       <p>When we materially change this policy, we will update the “Last updated” date at the top and, if the change is significant, notify you through the app before it takes effect.</p>
 
-      <h2 style="font-size:24px;font-weight:700;margin-top:40px;margin-bottom:16px">12. Contact</h2>
+      <h2 style="font-size:24px;font-weight:700;margin-top:40px;margin-bottom:16px">13. Contact</h2>
       <p>
         Inopia AB<br>
         Stockholm, Sweden<br>
