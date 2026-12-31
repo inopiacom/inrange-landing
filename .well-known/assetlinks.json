@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ai.getinrange.app",
+      "sha256_cert_fingerprints": [
+        "39:80:69:4A:F8:51:C8:72:76:D7:2C:11:A8:F8:22:5B:0A:19:45:D7:72:81:4D:08:9E:27:4D:B6:4D:36:64:42",
+        "1A:FC:8D:0F:99:4E:17:AF:41:E4:3A:74:42:24:FE:24:82:93:58:C4:9B:17:73:43:7A:5E:BD:AA:78:64:EB:22",
+        "1C:75:1F:A3:D4:C8:D3:78:90:EE:98:25:45:8B:0C:EF:66:77:24:53:B1:7D:B1:69:AA:05:8B:00:2A:B8:34:E9"
+      ]
+    }
+  }
+]
