@@ -29,14 +29,14 @@
 
   <main class="container" style="max-width:780px;padding:60px 24px 100px">
     <h1 style="font-size:40px;font-weight:800;letter-spacing:-0.02em;margin-bottom:12px">Integritetspolicy</h1>
-    <p style="color:var(--fg-2);margin-bottom:8px">Senast uppdaterad: 2026-12-29</p>
+    <p style="color:var(--fg-2);margin-bottom:8px">Senast uppdaterad: 2026-12-31</p>
     <p style="color:var(--fg-2);margin-bottom:8px">Gäller från: 2026-12-13</p>
     <nav aria-label="Språk" style="color:var(--fg-2);margin-bottom:16px;line-height:1.9">Språk: <a href="privacy.html" hreflang="en" lang="en" style="color:var(--accent-1)">English</a> · <strong style="color:var(--fg-1)">Svenska</strong> · <a href="privacy-es.html" hreflang="es" lang="es" style="color:var(--accent-1)">Español</a> · <a href="privacy-de.html" hreflang="de" lang="de" style="color:var(--accent-1)">Deutsch</a> · <a href="privacy-fr.html" hreflang="fr" lang="fr" style="color:var(--accent-1)">Français</a> · <a href="privacy-tr.html" hreflang="tr" lang="tr" style="color:var(--accent-1)">Türkçe</a></nav>
     <p style="color:var(--fg-2);margin-bottom:40px;padding:14px 16px;border-left:3px solid var(--accent-1);line-height:1.6">Den här sidan är en översättning av den engelska integritetspolicyn, version <strong>2026-11-24</strong>. <a href="privacy.html" hreflang="en" lang="en" style="color:var(--accent-1)">Läs det engelska originalet</a>. Om du anser att den här översättningen skiljer sig från den engelska versionen, meddela oss på <a href="mailto:privacy@getinrange.ai" style="color:var(--accent-1)">privacy@getinrange.ai</a> så rättar vi den.</p>
 
     <section style="color:var(--fg-1);line-height:1.7">
 
-      <p>inRange AI (”<strong>inRange</strong>”, ”<strong>vi</strong>”, ”<strong>oss</strong>”) är en personlig coachningstjänst för personer som lever med typ 1- eller typ 2-diabetes. Den här policyn förklarar vilka uppgifter vi samlar in, varför vi samlar in dem, hur vi skyddar dem och vilka rättigheter du har. Den gäller för inRange iOS-app, inRange webbupplevelse på <a href="https://getinrange.ai" style="color:var(--accent-1)">getinrange.ai</a> och de coachningssamtal du har med oss via Telegram eller i appen.</p>
+      <p>inRange AI (”<strong>inRange</strong>”, ”<strong>vi</strong>”, ”<strong>oss</strong>”) är en personlig coachningstjänst för personer som lever med typ 1- eller typ 2-diabetes. Den här policyn förklarar vilka uppgifter vi samlar in, varför vi samlar in dem, hur vi skyddar dem och vilka rättigheter du har. Den gäller för inRange-apparna för iOS och Android, inRange webbupplevelse på <a href="https://getinrange.ai" style="color:var(--accent-1)">getinrange.ai</a> och de coachningssamtal du har med oss via Telegram eller i appen.</p>
 
       <p><strong>Hälsoprodukt (wellness), inte medicinteknisk produkt.</strong> inRange är en wellness-produkt. Vi diagnostiserar inte sjukdom, vi rekommenderar inte insulindoser och vi är inte en ersättning för vård. Inget i tjänsten ska behandlas som ett kritiskt larm. Följ alltid ditt vårdteams vägledning.</p>
 
@@ -94,6 +94,7 @@
       <p>Vi delar den minsta mängd uppgifter som behövs med följande personuppgiftsbiträden:</p>
       <ul style="margin-left:24px">
         <li><strong>Apple</strong> — Logga in med Apple, StoreKit-köp, HealthKit-behörigheter, push-notiser. Regleras av Apples integritetsvillkor.</li>
+        <li><strong>Google</strong> — Logga in med Google, köp via Google Play Billing, Health Connect-behörigheter, push-notiser via Firebase Cloud Messaging och kontroll av appens äkthet på Android. Regleras av Googles integritetsvillkor.</li>
         <li><strong>Anthropic (Claude)</strong> — språkmodellen som skriver coachens svar. Den läser också matfoton du skickar för att uppskatta kolhydrater, och skriver korta coachtexter som hälsningen på Hem, morgonbriefen och lektionerna. Den kontext varje förfrågan behöver skickas med förfrågan. Anthropics företagsvillkor förbjuder träning på dessa uppgifter och kräver att indata raderas inom 30 dagar.</li>
         <li><strong>OpenAI</strong> — svarar på meddelanden till coachen om Anthropic inte är tillgängligt (GPT), gör om röstmeddelanden till text (Whisper), skapar sökvektorer av chattmeddelanden så att coachen kan minnas tidigare samtal, och genererar din personliga AI-avatar. Indata bevaras av OpenAI i 30 dagar för missbruksövervakning och raderas därefter. OpenAI:s villkor förbjuder träning på API-data.</li>
         <li><strong>Fly.io</strong> — vår infrastrukturleverantör i Stockholm, Sverige. Fly.io behandlar uppgifter enbart för att driva servrarna.</li>
@@ -149,10 +150,19 @@
       <h2 style="font-size:24px;font-weight:700;margin-top:40px;margin-bottom:16px">10. Automatiserat beslutsfattande</h2>
       <p>Coachen använder maskininlärning för att personanpassa sina svar. Den fattar <em>inte</em> rättsliga eller liknande betydande automatiserade beslut om dig. All coachutdata är rådgivande och åsidosätter aldrig dina egna kliniska beslut.</p>
 
-      <h2 style="font-size:24px;font-weight:700;margin-top:40px;margin-bottom:16px">11. Ändringar i denna policy</h2>
+      <h2 style="font-size:24px;font-weight:700;margin-top:40px;margin-bottom:16px">11. Android-appen (Google Play)</h2>
+      <p>inRange för Android fungerar som iOS-appen och följer hela den här policyn. Där Android använder Googles tjänster i stället för Apples gäller följande:</p>
+      <p><strong>Logga in med Google.</strong> På Android loggar du in med ditt Google-konto. Vi får en ID-token från Google med ditt Google-konto-ID, ditt namn och din e-postadress. Vi använder dem bara för att skapa ditt konto och låta dig logga in igen. Vi ser aldrig ditt Google-lösenord.</p>
+      <p><strong>Health Connect.</strong> Bara om du tillåter det i Androids Health Connect läser inRange de här datatyperna: steg, distans, våningar, träningspass, förbrukade aktiva kalorier, sömn, puls, vilopuls, andningsfrekvens, näring och blodsocker. inRange läser bara och skriver aldrig till Health Connect. Uppgifterna skickas till ditt inRange-konto och används till en sak: att ge dig sammanhang och insikter i appen, till exempel hur aktivitet och sömn hänger ihop med ditt glukos. Du kan stänga av varje behörighet när som helst i Health Connect och radera uppgifterna tillsammans med ditt konto. Vi säljer aldrig uppgifter från Health Connect, använder dem aldrig för reklam, delar dem aldrig med tredje part utom de personuppgiftsbiträden i avsnitt 4 som vi behöver för att driva tjänsten, och använder dem aldrig för att träna grundmodeller. Användningen av uppgifter från Health Connect följer <a href="https://support.google.com/googleplay/android-developer/answer/12991134" style="color:var(--accent-1)">Googles policy för Health Connect-behörigheter</a>, inklusive kraven på begränsad användning (Limited Use).</p>
+      <p><strong>Prenumerationer via Google Play.</strong> På Android hanteras köp av Google Play Billing. Vi får en köptoken och status för din prenumeration från Google. Vi ser eller sparar aldrig uppgifter om ditt betalkort.</p>
+      <p><strong>Notiser.</strong> På Android skickar vi notiser via Firebase Cloud Messaging (Google). Google får en enhetstoken och notisens innehåll, bara för att kunna leverera den.</p>
+      <p><strong>Appens äkthet.</strong> För att skydda ditt konto mot ändrade eller förfalskade kopior av appen skickar Android-appen en kort teknisk signal med sina anrop: om appen är den äkta versionen som vi har signerat, och om enheten är rootad eller har en felsökare ansluten. Vi kan också använda Googles Play Integrity API, som ger oss Googles bedömning av appen och enheten. Signalerna innehåller inga hälsouppgifter och används bara för säkerhet.</p>
+      <p><strong>Diagnostik.</strong> På Android innehåller de tekniska loggarna i avsnitt 1 Android-versionen i stället för iOS-versionen.</p>
+
+      <h2 style="font-size:24px;font-weight:700;margin-top:40px;margin-bottom:16px">12. Ändringar i denna policy</h2>
       <p>När vi gör väsentliga ändringar i denna policy uppdaterar vi datumet ”Senast uppdaterad” längst upp och, om ändringen är betydande, underrättar vi dig via appen innan den träder i kraft.</p>
 
-      <h2 style="font-size:24px;font-weight:700;margin-top:40px;margin-bottom:16px">12. Kontakt</h2>
+      <h2 style="font-size:24px;font-weight:700;margin-top:40px;margin-bottom:16px">13. Kontakt</h2>
       <p>
         Inopia AB<br>
         Stockholm, Sverige<br>
